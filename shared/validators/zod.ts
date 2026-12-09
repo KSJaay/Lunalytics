@@ -1,5 +1,12 @@
 import { NotificationValidatorError } from '../utils/errors.js';
 
+export interface ValidationError {
+  isValidationError: true;
+  key: string;
+  message: string;
+}
+
+// Successful validation returns parsed data, which can also be truthy.
 export const checkWithZod = (schema: any, value: unknown) => {
   try {
     const data = schema.parse(value);

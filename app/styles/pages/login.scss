@@ -151,12 +151,13 @@
 }
 
 .login-text-forgot-password {
-  text-align: right;
   text-decoration: underline;
   cursor: pointer;
   color: var(--font-light-color);
   font-size: var(--font-sm);
   padding: 12px 5px 12px 0;
+  width: fit-content;
+  justify-self: right;
 
   &:hover {
     color: var(--primary-700);

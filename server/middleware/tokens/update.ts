@@ -20,7 +20,7 @@ const updateApiTokenMiddleware = async (
       isEdit: true,
     });
 
-    if (isInvalid) {
+    if (isInvalid.isValidationError) {
       return response.status(400).send({
         message: isInvalid,
       });

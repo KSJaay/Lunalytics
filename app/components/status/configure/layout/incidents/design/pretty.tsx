@@ -1,12 +1,24 @@
 // import dependencies
 import dayjs from 'dayjs';
 
+interface IncidentMessage {
+  message: string;
+  created_at: number | string;
+  status: string;
+}
+
 const StatusIncidentPretty = ({
   incidents = [],
   size,
   status,
   titleSize = 'XS',
   title,
+}: {
+  incidents?: IncidentMessage[];
+  size: string;
+  status: string;
+  titleSize?: string;
+  title: string;
 }) => {
   const incidentsList = !incidents?.length ? [] : incidents;
 

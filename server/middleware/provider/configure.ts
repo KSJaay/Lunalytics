@@ -30,8 +30,8 @@ const configureProviderMiddleware = async (
       data,
     });
 
-    if (isInvalid) {
-      return response.status(400).json({ error: isInvalid });
+    if (isInvalid.isValidationError) {
+      return response.status(400).json({ error: isInvalid.message });
     }
 
     const providerExists = await fetchProvider(provider);

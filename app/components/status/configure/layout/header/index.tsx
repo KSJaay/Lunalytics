@@ -14,9 +14,12 @@ import StatusConfigureLayoutHeaderStatusOptions from './statusOptions';
 import StatusConfigureLayoutHeaderLogoOptions from './logoOptions';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutHeader = ({ componentId }) => {
-  const swapy = useRef(null);
-  const container = useRef(null);
+const StatusConfigureLayoutHeader = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
+  const container = useRef<HTMLDivElement | null>(null);
 
   const { getComponent, removeComponent, setComponentValue, layoutItems } =
     useStatusPageContext();
@@ -26,29 +29,35 @@ const StatusConfigureLayoutHeader = ({ componentId }) => {
     [componentId, JSON.stringify(layoutItems)]
   );
 
-  const { isMinimized } = component;
-
   useEffect(() => {
-    if (container.current) {
-      swapy.current = createSwapy(container.current);
-
-      swapy.current.onSwap((event) => {
-        const slotMap = event.newSlotItemMap.asArray;
-
-        slotMap.forEach((obj) => {
-          const { slot, item } = obj;
-
-          if (component[item]) {
-            setComponentValue(componentId, item, { position: slot });
-          }
-        });
-      });
+    if (!container.current) {
+      return;
     }
 
+    const swapy = createSwapy(container.current);
+    swapy.onSwap((event) => {
+      const currentComponent = getComponent(componentId);
+      if (!currentComponent || currentComponent.type !== 'header') {
+        return;
+      }
+
+      event.newSlotItemMap.asArray.forEach(({ slot, item }) => {
+        if (item === 'title' || item === 'status') {
+          setComponentValue(componentId, item, { position: slot });
+        }
+      });
+    });
+
     return () => {
-      swapy.current?.destroy();
+      swapy.destroy();
     };
-  }, []);
+  }, [componentId, getComponent, setComponentValue]);
+
+  if (!component || component.type !== 'header') {
+    return null;
+  }
+
+  const { isMinimized } = component;
 
   return (
     <>

@@ -11,14 +11,24 @@ import {
 } from '../../../../../../shared/constants/status';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutHeaderStatusOptions = ({ componentId }) => {
+const StatusConfigureLayoutHeaderStatusOptions = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { setComponentValue, getComponent, layoutItems } =
     useStatusPageContext();
 
-  const { status = {} } = useMemo(
+  const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
   );
+
+  if (!component || component.type !== 'header') {
+    return null;
+  }
+
+  const { status } = component;
 
   return (
     <div style={{ flex: 1 }}>
@@ -46,27 +56,30 @@ const StatusConfigureLayoutHeaderStatusOptions = ({ componentId }) => {
         />
         <Tabs
           label="Title Size"
+          id="header-status-title-size"
           options={statusSizes}
           activeOption={status.titleSize}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'status', { titleSize: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'status', { titleSize: value });
           }}
         />
         <Tabs
           label="Status Size"
+          id="header-status-size"
           options={statusSizes}
           activeOption={status.statusSize}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'status', { statusSize: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'status', { statusSize: value });
           }}
         />
 
         <Tabs
           label="Alignment"
+          id="header-status-alignment"
           options={statusAlignments}
           activeOption={status.alignment}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'status', { alignment: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'status', { alignment: value });
           }}
         />
       </div>

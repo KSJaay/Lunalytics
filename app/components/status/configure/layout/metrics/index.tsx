@@ -16,10 +16,15 @@ import useStatusPageContext from '../../../../../context/status-page';
 import { statusGraphTypes } from '../../../../../../shared/constants/status';
 import { useMemo } from 'react';
 import useGlobalContext from '../../../../../context/global';
+import type { StatusPageLayoutMetricsProps } from '../../../../../../shared/types/context/status-page';
 
 const defaultMonitorObject = { graphType: 'Basic', showPing: true };
 
-const getGraphWithType = (type, monitors, componentId) => {
+const getGraphWithType = (
+  type: string,
+  monitors: StatusPageLayoutMetricsProps['monitors'],
+  componentId: string
+) => {
   if (type === 'Separate') {
     return monitors.map((monitor) => (
       <StatusConfigureLayoutMetricsOptions
@@ -46,28 +51,38 @@ const getGraphWithType = (type, monitors, componentId) => {
   return null;
 };
 
-const StatusConfigureLayoutMetrics = ({ componentId }) => {
+const StatusConfigureLayoutMetrics = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { allMonitors, getMonitor } = useGlobalContext();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
     useStatusPageContext();
+
+  const component = useMemo(
+    () => getComponent(componentId),
+    [componentId, JSON.stringify(layoutItems)]
+  );
+
+  if (!component || component.type !== 'metrics') {
+    return null;
+  }
 
   const {
     monitors,
     graphType,
     isMinimized,
     autoAdd,
-    data: { showName, showPing } = {},
+    data: { showName, showPing },
     title,
-  } = useMemo(
-    () => getComponent(componentId),
-    [componentId, JSON.stringify(layoutItems)]
-  );
+  } = component;
 
-  const updateAutoAdd = (value) => {
+  const updateAutoAdd = (value: boolean) => {
     setComponentValue(componentId, 'autoAdd', value);
   };
 
-  const addSelectedMonitor = (monitorId) => {
+  const addSelectedMonitor = (monitorId: string) => {
     const { name = '' } = getMonitor(monitorId) || {};
     setComponentValue(componentId, 'monitors', [
       ...monitors,
@@ -86,7 +101,7 @@ const StatusConfigureLayoutMetrics = ({ componentId }) => {
     );
   };
 
-  const removeMonitor = (monitorId) => {
+  const removeMonitor = (monitorId: string) => {
     setComponentValue(
       componentId,
       'monitors',
@@ -178,6 +193,7 @@ const StatusConfigureLayoutMetrics = ({ componentId }) => {
 
             <Tabs
               label="Graph type"
+              id="status-graph-type"
               options={statusGraphTypes}
               shortDescription="Change the layout for the metrics graph"
               activeOption={graphType}

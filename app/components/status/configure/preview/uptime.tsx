@@ -7,14 +7,24 @@ import {
   StatusUptimeNerdyGraph,
   StatusUptimePrettyGraph,
 } from '../layout/uptime/graph';
+import type { MonitorProps } from '../../../../../shared/types/monitor';
+import type { ContextStatusIncidentProps } from '../../../../../shared/types/context/status';
+
+interface StatusPageUptimeProps {
+  monitors?: (MonitorProps & { status?: string })[];
+  graphType?: string;
+  statusIndicator?: 'Icon' | 'Text';
+  title?: string;
+  incidents?: ContextStatusIncidentProps[];
+}
 
 const StatusPageUptime = ({
   monitors = [],
   graphType = 'Basic',
   statusIndicator = 'Text',
   title = '',
-  incidents = {},
-}) => {
+  incidents = [],
+}: StatusPageUptimeProps) => {
   const graphTitle = useMemo(() => title?.trim(), [title]);
 
   if (!monitors.length) return null;
@@ -28,7 +38,9 @@ const StatusPageUptime = ({
         {monitors.map((monitor) => {
           if (!monitor) return null;
 
-          const monitorIncidents = incidents[monitor.monitorId] || [];
+          const monitorIncidents = incidents.filter((incident) =>
+            incident.monitorIds.includes(monitor.monitorId)
+          );
 
           if (graphType === 'Pretty') {
             return (

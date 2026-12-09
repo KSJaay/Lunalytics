@@ -3,15 +3,22 @@ import './styles.scss';
 // import dependencies
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
+import type { ContextStatusIncidentProps } from '../../../../../../shared/types/context/status';
 
 dayjs.extend(localizedFormat);
+
+type HistoryIncident = ContextStatusIncidentProps;
+type HistoryDay = HistoryIncident[] | { createdAt: number };
 
 const StatusConfigureLayoutHistoryList = ({
   incidents = [],
   size,
   ...props
-}) => {
-  const incidentsList = [];
+}: {
+  incidents?: HistoryIncident[];
+  size: number;
+} & React.HTMLAttributes<HTMLDivElement>) => {
+  const incidentsList: HistoryDay[] = [];
 
   for (let i = 0; i < size; i++) {
     const today = new Date().setHours(0, 0, 0, 0);
@@ -34,7 +41,11 @@ const StatusConfigureLayoutHistoryList = ({
       <div className="sclh-title">PAST INCIDENTS</div>
 
       {incidentsList.map((incident, index) => {
-        if (incident.length) {
+        if (Array.isArray(incident)) {
+          if (!incident.length) {
+            return null;
+          }
+
           return (
             <div key={index}>
               <div className="sclh-date">
@@ -71,11 +82,9 @@ const StatusConfigureLayoutHistoryList = ({
         return (
           <div key={index}>
             <div className="sclh-date">
-              {dayjs(incident.created_at).format('MMM DD, YYYY')}
+              {dayjs(incident.createdAt).format('MMM DD, YYYY')}
             </div>
-            <div className="sclh-subtitle">
-              {!incident?.title ? 'No incidents reported.' : incident.title}
-            </div>
+            <div className="sclh-subtitle">No incidents reported.</div>
           </div>
         );
       })}

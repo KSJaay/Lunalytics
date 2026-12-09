@@ -36,13 +36,13 @@ const useSingleAuth = () => {
   const handleInput = async (event: InputChangeEvent) => {
     const { id, value } = event.target;
 
-    if (validators.auth[id]) {
+    if (id === 'email' || id === 'username' || id === 'password') {
       const isInvalid = validators.auth[id](value);
 
-      if (isInvalid) {
+      if (isInvalid.isValidationError) {
         return setValues((prev) => ({
           inputs: { ...prev.inputs, [id]: value },
-          errors: { ...prev.errors, ...isInvalid },
+          errors: { ...prev.errors, [id]: isInvalid.message },
         }));
       } else {
         setValues((prev) => ({

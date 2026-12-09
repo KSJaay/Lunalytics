@@ -74,8 +74,9 @@ const SetupForm = () => {
 
       {page.inputs &&
         page.inputs.map((input) => {
-          const { type, id } = input;
-          const validator = setupValidators[id];
+          const type = input.type;
+          const id = 'id' in input ? input.id : '';
+          const validator = id ? setupValidators[id] : undefined;
 
           if (type === 'text' || type === 'password') {
             return (
@@ -86,7 +87,7 @@ const SetupForm = () => {
                 onChange={handleInput}
                 value={inputs[id] || ''}
                 onBlur={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  validator(e.target.value, setErrors, inputs.password)
+                  validator?.(e.target.value, setErrors, inputs.password)
                 }
               />
             );
@@ -102,7 +103,7 @@ const SetupForm = () => {
           }
 
           if (type === 'dropdown') {
-            return <SetupDropdown key={id} id={id} {...input} />;
+            return <SetupDropdown key={id} {...input} />;
           }
         })}
 

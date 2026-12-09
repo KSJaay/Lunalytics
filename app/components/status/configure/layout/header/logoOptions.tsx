@@ -12,14 +12,24 @@ import {
 } from '../../../../../../shared/constants/status';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutHeaderLogoOptions = ({ componentId }) => {
+const StatusConfigureLayoutHeaderLogoOptions = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { getComponent, setComponentValue, layoutItems } =
     useStatusPageContext();
 
-  const { title = {} } = useMemo(
+  const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
   );
+
+  if (!component || component.type !== 'header') {
+    return null;
+  }
+
+  const { title } = component;
 
   return (
     <div style={{ flex: 1 }}>
@@ -47,34 +57,38 @@ const StatusConfigureLayoutHeaderLogoOptions = ({ componentId }) => {
         />
         <Tabs
           label="Logo Size"
+          id="header-logo-size"
           options={statusSizes}
           activeOption={title.logoSize}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'title', { logoSize: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'title', { logoSize: value });
           }}
         />
         <Tabs
           label="Title Size"
+          id="header-title-size"
           options={statusSizes}
           activeOption={title.titleSize}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'title', { titleSize: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'title', { titleSize: value });
           }}
         />
         <Tabs
           label="Rotation"
+          id="header-title-rotation"
           options={statusRotations}
           activeOption={title.rotation}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'title', { rotation: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'title', { rotation: value });
           }}
         />
         <Tabs
           label="Alignment"
+          id="header-title-alignment"
           options={statusAlignments}
           activeOption={title.alignment}
-          onChange={(e: string) => {
-            setComponentValue(componentId, 'title', { alignment: e });
+          onChange={(value) => {
+            setComponentValue(componentId, 'title', { alignment: value });
           }}
         />
       </div>

@@ -21,11 +21,12 @@ const handleRegister = async (
 
     const isInvalidPassword = validators.auth.password(password);
 
-    if (isInvalidPassword) {
-      return setErrors(isInvalidPassword);
+    if (isInvalidPassword.isValidationError) {
+      return setErrors({ password: isInvalidPassword.message });
     }
 
     if (password !== confirmPassword) {
+      console.log('2');
       return setErrors({ confirmPassword: 'Passwords do not match' });
     }
 
@@ -51,7 +52,10 @@ const handleRegister = async (
     navigate('/verify');
   } catch (error: any) {
     if (error?.response?.data?.message) {
-      return setErrors(error?.response?.data?.message);
+      const message = error.response.data.message;
+      return setErrors(
+        typeof message === 'string' ? { general: message } : message
+      );
     }
 
     toast.error('Something went wrong!');

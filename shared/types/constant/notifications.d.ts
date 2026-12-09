@@ -5,9 +5,7 @@ export interface NotificationInputInputType {
     | 'number'
     | 'switch'
     | 'dropdown'
-    | 'group'
-    | 'textarea'
-    | 'empty';
+    | 'textarea';
   isDataField?: boolean;
   key: string;
   title: string;
@@ -23,14 +21,17 @@ export interface NotificationInputInputType {
 
 export interface NotificationGroupLayoutType {
   type: 'group';
-  items: NotificationInputLayoutType[];
+  items: NotificationInputItemType[];
 }
 
-interface NotificationEmptyInputType {
+export interface NotificationEmptyInputType {
   type: 'empty';
 }
 
-export type NotificationInputLayoutType =
-  | NotificationEmptyInputType
+export type NotificationInputItemType =
   | NotificationInputInputType
+  | NotificationEmptyInputType;
+
+export type NotificationInputLayoutType =
+  | NotificationInputItemType
   | NotificationGroupLayoutType;

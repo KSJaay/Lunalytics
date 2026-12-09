@@ -3,7 +3,10 @@ import type {
   NotificationErrorProps,
   NotificationProps,
 } from '../../../../../shared/types/notifications';
-import type { NotificationInputLayoutType } from '../../../../../shared/types/constant/notifications';
+import type {
+  NotificationInputInputType,
+  NotificationInputLayoutType,
+} from '../../../../../shared/types/constant/notifications';
 
 // import local files
 import { getNotificationComponent } from './components';
@@ -20,7 +23,11 @@ const NotificationRenderer = ({
   handleInput: (value: any) => void;
   isEdit: boolean;
 }) => {
-  const componentOnclick = (value: any, key: string, isDataField: boolean) => {
+  const componentOnclick = (
+    value: string | number | boolean,
+    key: string,
+    isDataField: boolean | undefined
+  ) => {
     if (isDataField) {
       handleInput({ key: 'data', value: { ...inputs.data, [key]: value } });
     } else {
@@ -43,13 +50,18 @@ const NotificationRenderer = ({
             key={'group-' + index}
           >
             {component.items.map((component) => {
-              const value = component.isDataField
-                ? inputs.data?.[component.key]
-                : inputs[component.key];
+              if (component.type === 'empty') {
+                return null;
+              }
+
+              const value = getValue(
+                component.isDataField ? inputs.data : inputs,
+                component.key
+              );
               return getNotificationComponent(
                 component,
                 value,
-                errors[component.key],
+                getError(errors, component.key),
                 componentOnclick,
                 isEdit
               );
@@ -58,14 +70,20 @@ const NotificationRenderer = ({
         );
       }
 
-      const value = component.isDataField
-        ? inputs.data?.[component.key]
-        : inputs[component.key];
+      if (component.type === 'empty') {
+        return null;
+      }
+
+      const inputComponent: NotificationInputInputType = component;
+      const value = getValue(
+        inputComponent.isDataField ? inputs.data : inputs,
+        inputComponent.key
+      );
 
       return getNotificationComponent(
-        component,
+        inputComponent,
         value,
-        errors[component.key],
+        getError(errors, inputComponent.key),
         componentOnclick,
         isEdit
       );
@@ -73,6 +91,26 @@ const NotificationRenderer = ({
   );
 
   return Content;
+};
+
+const getValue = <T extends object>(
+  source: T,
+  key: string
+): string | number | boolean | undefined => {
+  const value = source?.[key as keyof T];
+  return typeof value === 'string' ||
+    typeof value === 'number' ||
+    typeof value === 'boolean'
+    ? value
+    : undefined;
+};
+
+const getError = <T extends object>(
+  errors: T,
+  key: string
+): string | undefined => {
+  const value = errors?.[key as keyof T];
+  return typeof value === 'string' ? value : undefined;
 };
 
 export default NotificationRenderer;

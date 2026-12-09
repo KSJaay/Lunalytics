@@ -10,7 +10,11 @@ import StatusConfigureLayoutMetricsTypeNerdy from './type/nerdy';
 import StatusConfigureLayoutMetricsTypePretty from './type/pretty';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const getGraphType = (graphType, title, showPing) => {
+const getGraphType = (
+  graphType: string,
+  title: string,
+  showPing: boolean
+) => {
   if (graphType === 'Basic') {
     return (
       <StatusConfigureLayoutMetricsTypeBasic
@@ -41,13 +45,21 @@ const getGraphType = (graphType, title, showPing) => {
   return null;
 };
 
-const StatusConfigureLayoutMetricsOptions = ({ componentId, monitorId }) => {
+const StatusConfigureLayoutMetricsOptions = ({
+  componentId,
+  monitorId,
+}: {
+  componentId: string;
+  monitorId: string;
+}) => {
   const { getComponentMonitor, setMonitorValue } = useStatusPageContext();
-  const {
-    graphType,
-    title = '',
-    showPing = true,
-  } = getComponentMonitor(componentId, monitorId);
+  const monitor = getComponentMonitor(componentId, monitorId);
+
+  if (!monitor) {
+    return null;
+  }
+
+  const { graphType, title, showPing } = monitor;
 
   return (
     <>
@@ -71,6 +83,7 @@ const StatusConfigureLayoutMetricsOptions = ({ componentId, monitorId }) => {
             <Tabs
               options={['Basic', 'Pretty', 'Nerdy']}
               label="Graph type"
+              id="metric-graph-type"
               activeOption={graphType}
               onChange={(value) =>
                 setMonitorValue(componentId, monitorId, 'graphType', value)
@@ -78,7 +91,7 @@ const StatusConfigureLayoutMetricsOptions = ({ componentId, monitorId }) => {
             />
 
             <Switch
-              title="Show Ping"
+              label="Show Ping"
               shortDescription="Show the last latency of the monitor on the graph"
               checked={showPing}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {

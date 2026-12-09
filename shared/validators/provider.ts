@@ -45,7 +45,7 @@ const zodProviderValidator = zod
     }),
     data: zod
       .object({
-        name: zod.string().min(1, 'common.error.customProviderNameRequired'),
+        name: zod.string().optional(),
       })
       .optional(),
   })

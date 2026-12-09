@@ -6,17 +6,42 @@ import { useMemo } from 'react';
 // import local files
 import StatusPageHeaderStatus from './status';
 import StatusPageHeaderTitle from './title';
+import type { StatusPageLayoutHeaderProps } from '../../../../../../shared/types/context/status-page';
+
+interface StatusPageHeaderProps {
+  title?: StatusPageLayoutHeaderProps['title'];
+  status?: StatusPageLayoutHeaderProps['status'];
+  homepageUrl?: string;
+  logo?: string;
+  titleText?: string;
+  lastUpdated?: string;
+}
 
 const StatusPageHeader = ({
-  title = {},
-  status = {},
+  title = {
+    showLogo: true,
+    showTitle: true,
+    logoSize: 'M',
+    titleSize: 'M',
+    rotation: 'Horizontal',
+    alignment: 'Left',
+    position: 'Left',
+  },
+  status = {
+    showTitle: true,
+    showStatus: true,
+    titleSize: 'M',
+    statusSize: 'XS',
+    alignment: 'Right',
+    position: 'Right',
+  },
   homepageUrl = '/',
   logo = '/logo.svg',
   titleText = 'Lunalytics',
   lastUpdated = new Date().toISOString(),
-}) => {
+}: StatusPageHeaderProps) => {
   const orders = useMemo(() => {
-    const positions = [];
+    const positions: string[] = [];
     if (title.showLogo || title.showTitle) {
       positions.push(title.position);
     }

@@ -5,8 +5,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '@lunalytics/ui';
 
 import { createPostRequest } from '../../services/axios';
+import { observer } from 'mobx-react-lite';
 
-const WorkspaceCreatePage = () => {
+const WorkspaceCreatePage = observer(() => {
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
@@ -83,6 +84,6 @@ const WorkspaceCreatePage = () => {
       </div>
     </div>
   );
-};
+});
 
 export default WorkspaceCreatePage;

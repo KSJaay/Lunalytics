@@ -30,8 +30,7 @@
     "test": "vitest run",
     "test:app": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "npm run cy:open",
-    "cy:run": "npm run build:app && npm run test:db && concurrently -k -s first -n server,cypress -c blue,magenta \"cross-env NODE_ENV=test tsx server/index.ts\" \"cypress open --e2e\"",
+    "test:e2e": "npm run build:app && npm run test:db && concurrently -k -s first -n server,cypress -c blue,magenta \"cross-env NODE_ENV=test tsx server/index.ts\" \"cypress open --e2e\"",
     "test:db": "tsx ./test/shared/setupDatabase.js",
     "test:server": "npm run test:db && cross-env NODE_ENV=test tsx server/index.ts",
     "test:ui": "vitest run --coverage --watch --ui",
@@ -146,5 +145,6 @@
     "vite-plugin-compression2": "2.2.0",
     "vitest": "4.0.4",
     "zod-openapi": "5.4.6"
-  }
+  },
+  "packageManager": "yarn@4.18.1"
 }

@@ -22,17 +22,34 @@ import { affectTextIds } from '../../../../../../shared/constants/incident';
 import useStatusPageContext from '../../../../../context/status-page';
 import useGlobalContext from '../../../../../context/global';
 
-const StatusConfigureLayoutUptime = ({ componentId }) => {
+const StatusConfigureLayoutUptime = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { getMonitor, allMonitors } = useGlobalContext();
 
   const { getComponent, setComponentValue, removeComponent, layoutItems } =
     useStatusPageContext();
 
-  const { title, monitors, graphType, status, statusIndicator, isMinimized } =
-    useMemo(
-      () => getComponent(componentId),
-      [componentId, JSON.stringify(layoutItems)]
-    );
+  const component = useMemo(
+    () => getComponent(componentId),
+    [componentId, JSON.stringify(layoutItems)]
+  );
+
+  if (!component || component.type !== 'uptime') {
+    return null;
+  }
+
+  const {
+    title,
+    monitors,
+    graphType,
+    status,
+    statusIndicator,
+    isMinimized,
+    autoAdd,
+  } = component;
 
   const graphClass = classNames({
     'subg-container': graphType === 'Basic',
@@ -40,7 +57,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
     'sung-container': graphType === 'Nerdy',
   });
 
-  const updateAutoAdd = (value) => {
+  const updateAutoAdd = (value: boolean) => {
     setComponentValue(componentId, 'autoAdd', value);
     if (value) {
       addAllMonitors();
@@ -49,7 +66,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
     }
   };
 
-  const addSelectedMonitor = (monitorId) => {
+  const addSelectedMonitor = (monitorId: string) => {
     setComponentValue(componentId, 'monitors', [...monitors, monitorId]);
   };
 
@@ -61,7 +78,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
     );
   };
 
-  const removeMonitor = (monitorId) => {
+  const removeMonitor = (monitorId: string) => {
     setComponentValue(
       componentId,
       'monitors',
@@ -69,7 +86,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
     );
   };
 
-  const graphTitle = useMemo(() => title?.trim(), [title]);
+  const graphTitle = title.trim();
 
   return (
     <>
@@ -150,7 +167,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
         {!isMinimized && (
           <StatusConfigureMonitor
             componentId={componentId}
-            getValues={getComponent}
+            getValues={() => ({ autoAdd, monitors })}
             updateAutoAdd={updateAutoAdd}
             addSelectedMonitor={addSelectedMonitor}
             addAllMonitors={addAllMonitors}
@@ -172,6 +189,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
               />
               <Tabs
                 label="Incident color"
+                id="uptime-incident-color"
                 options={affectTextIds}
                 activeOption={status}
                 onChange={(value) =>
@@ -181,6 +199,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
               />
               <Tabs
                 label="Graph type"
+                id="uptime-graph-type"
                 options={statusGraphDesigns}
                 activeOption={graphType}
                 onChange={(value) =>
@@ -189,6 +208,7 @@ const StatusConfigureLayoutUptime = ({ componentId }) => {
               />
               <Tabs
                 label="Status indicator"
+                id="uptime-status-indicator"
                 options={statusIndicators}
                 activeOption={statusIndicator}
                 onChange={(value) =>

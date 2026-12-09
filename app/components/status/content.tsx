@@ -7,6 +7,7 @@ import { useMemo } from 'react';
 import { Button } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
 import { IoReloadSharp } from 'react-icons/io5';
+import type { ContextStatusProps } from '../../../shared/types/context/status';
 
 import ActionBar from '../ui/actionBar';
 import useStatusContext from '../../context/status';
@@ -17,13 +18,19 @@ import useStatusPageContext from '../../context/status-page';
 import StatusConfigureAppearance from './configure/appearance';
 import handleCreateOrEditStatusPage from '../../handlers/status/configure/create';
 
-const StatusConfigureContent = ({ currentTab, showActionBar = true }) => {
+const StatusConfigureContent = ({
+  currentTab,
+  showActionBar = true,
+}: {
+  currentTab: string;
+  showActionBar?: boolean;
+}) => {
   const { addStatusPage, activeStatusPage: statusPage } = useStatusContext();
 
   const { resetStatusPage, settings, layoutItems } = useStatusPageContext();
 
   const showSaveActionBar = useMemo(() => {
-    return (
+    return Boolean(statusPage) && (
       JSON.stringify({
         settings,
         layout: layoutItems.map((item) => {
@@ -42,7 +49,7 @@ const StatusConfigureContent = ({ currentTab, showActionBar = true }) => {
     JSON.stringify(statusPage),
   ]);
 
-  const handleUpdate = async (data) => {
+  const handleUpdate = async (data: ContextStatusProps) => {
     addStatusPage(data);
     resetStatusPage(data.settings, data.layout);
   };
@@ -88,7 +95,7 @@ const StatusConfigureContent = ({ currentTab, showActionBar = true }) => {
         ) : null}
       </div>
 
-      {showActionBar ? (
+      {showActionBar && showSaveActionBar && statusPage ? (
         <ActionBar
           position="bottom"
           variant="floating"

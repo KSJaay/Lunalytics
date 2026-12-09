@@ -1,7 +1,21 @@
 // import local files
 import StatusLayoutLineChart from '../../../layout/metrics/type/chart/line';
 
-const StatusPageMetricsBasicGraph = ({ title, showPing, heartbeats = [] }) => {
+interface MetricHeartbeat {
+  date?: string;
+  time?: number;
+  latency: number;
+}
+
+const StatusPageMetricsBasicGraph = ({
+  title,
+  showPing,
+  heartbeats = [],
+}: {
+  title?: string | false;
+  showPing?: boolean;
+  heartbeats?: MetricHeartbeat[];
+}) => {
   if (heartbeats.length === 0)
     return (
       <div className="spmb-graph">

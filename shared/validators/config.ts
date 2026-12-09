@@ -1,5 +1,6 @@
 import * as zod from 'zod';
 import { checkWithZod } from './zod.js';
+import type { ValidationError } from './zod.js';
 
 export interface ConfigValidatorInput {
   nativeSignin?: boolean;
@@ -7,6 +8,7 @@ export interface ConfigValidatorInput {
 }
 
 export interface ConfigValidatorOutput {
+  isValidationError?: false;
   nativeSignin?: boolean;
   register?: boolean;
 }
@@ -21,7 +23,7 @@ const zodConfigValidator = zod.object({
 const ConfigValidator = ({
   nativeSignin,
   register,
-}: ConfigValidatorInput): ConfigValidatorOutput | string =>
+}: ConfigValidatorInput): ConfigValidatorOutput | ValidationError =>
   checkWithZod(zodConfigValidator, { nativeSignin, register });
 
 export default ConfigValidator;

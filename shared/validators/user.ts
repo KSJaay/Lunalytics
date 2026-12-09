@@ -1,5 +1,6 @@
 import * as zod from 'zod';
 import { checkWithZod } from './zod.js';
+import type { ValidationError } from './zod.js';
 
 const defaultAvatars = [
   'Ape',
@@ -55,7 +56,7 @@ const isAvatarValidator = zod.union([
   zod.enum(defaultAvatars),
 ]);
 
-const isAvatar = (avatar: string | null): string | false =>
+const isAvatar = (avatar: string | null): string | ValidationError =>
   checkWithZod(isAvatarValidator, avatar);
 
 export { isAvatar };

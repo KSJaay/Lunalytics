@@ -9,7 +9,10 @@ import {
   RiIndeterminateCircleFill,
 } from '../../../../../icons';
 
-const statusAndText = {
+const statusAndText: Record<
+  'Icon' | 'Text',
+  Record<string, React.ReactNode>
+> = {
   Icon: {
     Operational: <FaCircleCheck />,
     Maintenance: <FaClock />,
@@ -30,9 +33,13 @@ const StatusUptimeNerdyGraph = ({
   monitor = {},
   indicator,
   // incidents = {},
+}: {
+  monitor?: { name?: string; status?: string; created_at?: string };
+  indicator: 'Icon' | 'Text';
+  incidents?: unknown[];
 }) => {
   const iconOrText =
-    statusAndText[indicator][monitor.status] ||
+    statusAndText[indicator][monitor.status ?? 'Operational'] ||
     statusAndText[indicator].Operational;
 
   return (
@@ -48,6 +55,7 @@ const StatusUptimeNerdyGraph = ({
           // const dateString = date.toISOString().split('T')[0];
 
           const statusColor =
+            monitor.created_at &&
             date.getTime() < new Date(monitor.created_at).getTime()
               ? 'gray'
               : 'Operational';

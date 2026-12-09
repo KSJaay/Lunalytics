@@ -7,11 +7,22 @@ import StatusLayoutLineChart from '../../../layout/metrics/type/chart/line';
 
 dayjs.extend(relativeDayjs);
 
+interface MetricHeartbeat {
+  date?: string;
+  time?: number;
+  latency: number;
+}
+
 const StatusPageMetricsNerdyGraph = ({
   title,
   showPing,
   heartbeats = [],
   incidentCount = 0,
+}: {
+  title?: string;
+  showPing?: boolean;
+  heartbeats?: MetricHeartbeat[];
+  incidentCount?: number;
 }) => {
   if (!heartbeats.length) return null;
 

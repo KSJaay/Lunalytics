@@ -6,7 +6,21 @@ import StatusLayoutLineChart from '../../../layout/metrics/type/chart/line';
 
 dayjs.extend(relativeDayjs);
 
-const StatusPageMetricsPrettyGraph = ({ title, showPing, heartbeats = [] }) => {
+interface MetricHeartbeat {
+  date?: string;
+  time?: number;
+  latency: number;
+}
+
+const StatusPageMetricsPrettyGraph = ({
+  title,
+  showPing,
+  heartbeats = [],
+}: {
+  title?: string | false;
+  showPing?: boolean;
+  heartbeats?: MetricHeartbeat[];
+}) => {
   if (!heartbeats.length) return null;
 
   const lastHeartbeat = heartbeats[0];

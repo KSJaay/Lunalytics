@@ -21,7 +21,7 @@ import {
 import { affectTextIds } from '../../../../../shared/constants/incident';
 import useStatusPageContext from '../../../../context/status-page';
 
-const icons = {
+const icons: Record<string, React.ReactNode> = {
   Operational: <FaCircleCheck style={{ width: '32px', height: '32px' }} />,
   Maintenance: <FaClock style={{ width: '32px', height: '32px' }} />,
   Incident: <IoWarning style={{ width: '32px', height: '32px' }} />,
@@ -30,20 +30,30 @@ const icons = {
   ),
 };
 
-const statusText = {
+const statusText: Record<string, string> = {
   Operational: 'All Systems Operational',
   Maintenance: 'Scheduled Maintenance',
   Incident: 'Partially Degraded Service',
   Outage: 'Degraded Service',
 };
 
-const StatusConfigureLayoutStatus = ({ componentId }) => {
+const StatusConfigureLayoutStatus = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
     useStatusPageContext();
-  const { icon, design, size, status, titleSize, isMinimized } = useMemo(
+  const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
   );
+
+  if (!component || component.type !== 'status') {
+    return null;
+  }
+
+  const { icon, design, size, status, titleSize, isMinimized } = component;
 
   return (
     <>
@@ -81,47 +91,52 @@ const StatusConfigureLayoutStatus = ({ componentId }) => {
             <div style={{ flex: 1 }}>
               <Tabs
                 label="Incident color"
+                id="status-incident-color"
                 options={affectTextIds}
                 activeOption={status}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'status', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'status', value)
                 }
                 shortDescription="This is for testing only and will not be saved"
               />
               <Tabs
                 label="Banner size"
+                id="status-banner-size"
                 options={statusSizes}
                 activeOption={size}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'size', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'size', value)
                 }
                 shortDescription="Change the size of the status banner"
               />
               <Tabs
                 label="Title size"
+                id="status-title-size"
                 options={statusSizes}
                 activeOption={titleSize}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'titleSize', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'titleSize', value)
                 }
               />
             </div>
             <div style={{ flex: 1 }}>
               <Tabs
                 label="Show icon"
+                id="status-show-icon"
                 options={['Enable', 'Disable']}
                 activeOption={icon ? 'Enable' : 'Disable'}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'icon', e === 'Enable')
+                onChange={(value) =>
+                  setComponentValue(componentId, 'icon', value === 'Enable')
                 }
                 shortDescription="Show the status icon"
               />
               <Tabs
                 label="Design"
+                id="status-design"
                 options={statusBarDesign}
                 activeOption={design}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'design', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'design', value)
                 }
                 shortDescription="Change the design of the status banner"
               />

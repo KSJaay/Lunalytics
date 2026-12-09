@@ -9,6 +9,7 @@ export type NotificationPlatforms =
   | 'Webhook';
 
 interface NotificationErrors {
+  general?: string;
   id?: string;
   platform?: NotificationPlatforms;
   messageType?: NotificationMessageType;

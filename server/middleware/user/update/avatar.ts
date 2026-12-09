@@ -16,10 +16,15 @@ const userUpdateAvatar = async (request: Request, response: Response) => {
       return response.sendStatus(200);
     }
 
-    const isInvalidAvatar = validators.user.isAvatar(avatar);
+    if (avatar !== null) {
+      const isInvalidAvatar = validators.user.isAvatar(avatar);
 
-    if (!isInvalidAvatar) {
-      return response.status(400).send(isInvalidAvatar);
+      if (
+        typeof isInvalidAvatar !== 'string' &&
+        isInvalidAvatar.isValidationError
+      ) {
+        return response.status(400).send(isInvalidAvatar);
+      }
     }
 
     await updateUserAvatar(user.email, avatar);

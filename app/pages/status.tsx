@@ -2,7 +2,10 @@ import '../components/status/configure/preview/styles.scss';
 
 // import types
 import type { MonitorProps } from '../../shared/types/monitor';
-import type { IncidentProps } from '../../shared/types/incident';
+import type {
+  ContextStatusIncidentProps,
+  ContextStatusProps,
+} from '../../shared/types/context/status';
 
 // import dependencies
 import { useEffect, useState } from 'react';
@@ -19,7 +22,15 @@ import StatusPageIncident from '../components/status/configure/preview/incident'
 import StatusPageMetrics from '../components/status/configure/preview/metrics';
 import StatusConfigureLayoutHistoryList from '../components/status/configure/layout/history/list';
 
-const getMonitorStatus = (incident: IncidentProps, monitor: MonitorProps) => {
+interface StatusPageData extends Omit<ContextStatusProps, 'monitors'> {
+  lastUpdated: string;
+  monitors: Record<string, MonitorProps>;
+}
+
+const getMonitorStatus = (
+  incident: ContextStatusIncidentProps | undefined,
+  monitor: MonitorProps
+) => {
   if (incident?.status && incident?.status !== 'Resolved') {
     return incident?.affect;
   }
@@ -32,7 +43,7 @@ const getMonitorStatus = (incident: IncidentProps, monitor: MonitorProps) => {
 };
 
 const getOverallStatus = (
-  incident: IncidentProps,
+  incident: ContextStatusIncidentProps | undefined,
   monitors: MonitorProps[]
 ) => {
   if (incident?.status && incident?.status !== 'Resolved') {
@@ -47,7 +58,7 @@ const getOverallStatus = (
 };
 
 const StatusPage = ({ id }: { id?: string }) => {
-  const [statusPage, setStatusPage] = useState(null);
+  const [statusPage, setStatusPage] = useState<StatusPageData | null>(null);
   const navigate = useNavigate();
 
   const params = useParams();
@@ -130,7 +141,7 @@ const StatusPage = ({ id }: { id?: string }) => {
   return (
     <div style={{ height: '100vh', overflowY: 'auto' }}>
       <div className="status-page-content">
-        {layout.map((item: any) => {
+        {layout.map((item) => {
           switch (item.type) {
             case 'header': {
               return (
@@ -146,7 +157,7 @@ const StatusPage = ({ id }: { id?: string }) => {
               );
             }
             case 'status': {
-              const incident = statusPage.incidents[0] || {};
+              const incident = statusPage.incidents[0];
               const incidentStatus = getOverallStatus(
                 incident,
                 Object.values(statusPage.monitors)
@@ -176,7 +187,7 @@ const StatusPage = ({ id }: { id?: string }) => {
               );
             }
             case 'incidents': {
-              const incident = statusPage.incidents[0] || null;
+              const incident = statusPage.incidents[0];
 
               if (!incident || incident.status === 'Resolved') return null;
 
@@ -198,9 +209,9 @@ const StatusPage = ({ id }: { id?: string }) => {
                 : item.monitors;
 
               const allMonitors = monitors
-                .map((monitorId) => {
+                .flatMap((monitorId) => {
                   const monitor = statusPage?.monitors[monitorId];
-                  if (!monitor || monitor.paused) return null;
+                  if (!monitor || monitor.paused) return [];
 
                   const monitorIncident = statusPage.incidents.find(
                     (incident) => incident?.monitorIds?.includes(monitorId)
@@ -208,9 +219,8 @@ const StatusPage = ({ id }: { id?: string }) => {
 
                   const status = getMonitorStatus(monitorIncident, monitor);
 
-                  return { ...monitor, status };
+                  return [{ ...monitor, status }];
                 })
-                .filter(Boolean);
 
               return (
                 <StatusPageUptime
@@ -229,9 +239,9 @@ const StatusPage = ({ id }: { id?: string }) => {
                 : item.monitors.map((m) => m.id);
 
               const allMonitors = monitors
-                .map((monitorId) => {
+                .flatMap((monitorId) => {
                   const monitor = statusPage?.monitors[monitorId];
-                  if (!monitor || monitor.paused) return null;
+                  if (!monitor || monitor.paused) return [];
                   const monitorSettings = item.monitors.find(
                     (m) => m.id === monitorId
                   );
@@ -249,9 +259,8 @@ const StatusPage = ({ id }: { id?: string }) => {
                     monitor.graphType = 'Basic';
                     monitor.showPing = false;
                   }
-                  return monitor;
+                  return [monitor];
                 })
-                .filter(Boolean);
 
               return (
                 <StatusPageMetrics

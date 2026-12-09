@@ -10,6 +10,18 @@ import StatusConfigureMonitorItem from './item';
 import useDropdown from '../../../../hooks/useDropdown';
 import useGlobalContext from '../../../../context/global';
 
+interface StatusConfigureMonitorProps {
+  componentId: string;
+  getValues: (componentId: string) => {
+    autoAdd: boolean;
+    monitors: string[];
+  };
+  updateAutoAdd: (value: boolean) => void;
+  addSelectedMonitor: (monitorId: string) => void;
+  addAllMonitors: () => void;
+  removeMonitor: (monitorId: string) => void;
+}
+
 const StatusConfigureMonitor = ({
   componentId,
   getValues,
@@ -17,7 +29,7 @@ const StatusConfigureMonitor = ({
   addSelectedMonitor,
   addAllMonitors,
   removeMonitor,
-}) => {
+}: StatusConfigureMonitorProps) => {
   const { allMonitors, getMonitor } = useGlobalContext();
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
 

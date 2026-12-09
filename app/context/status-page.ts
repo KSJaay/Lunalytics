@@ -3,6 +3,7 @@ import type {
   ContextStatusPageLayoutProps,
   ContextStatusPageProps,
   ContextStatusPageSettingsProps,
+  StatusPageLayoutMetricsMonitorProps,
 } from '../../shared/types/context/status-page';
 
 // import node modules
@@ -16,7 +17,7 @@ import {
 } from '../../shared/constants/status';
 import { defaultStatusComponents } from '../constant/status';
 
-const getUniqueId = (values: Map<string, any>) => {
+const getUniqueId = (values: Map<string, ContextStatusPageLayoutProps>) => {
   let id = uuid();
 
   while (values.get(id)) {
@@ -42,6 +43,7 @@ class StatusPageStore {
       highlight: '#159215ff',
       url: '',
       logo: '',
+      favicon: '',
       title: '',
       homepageUrl: '',
       isPublic: false,
@@ -139,14 +141,16 @@ class StatusPageStore {
       return;
     }
 
+    const currentValue: unknown =
+      component[key as keyof ContextStatusPageLayoutProps];
     const isObject =
-      typeof component[key] === 'object' && !Array.isArray(component[key]);
+      typeof currentValue === 'object' &&
+      currentValue !== null &&
+      !Array.isArray(currentValue);
 
-    if (isObject) {
-      component[key] = { ...component[key], ...value };
-    } else {
-      component[key] = value;
-    }
+    Object.assign(component, {
+      [key]: isObject ? { ...currentValue, ...value } : value,
+    });
 
     this.layout.set(id, component);
   };
@@ -158,26 +162,24 @@ class StatusPageStore {
   getComponentMonitor = (componentId: string, monitorId: string) => {
     const component = this.getComponent(componentId);
 
-    if (!component) {
+    if (!component || component.type !== 'metrics') {
       return null;
     }
 
-    if (component?.monitors) {
-      return component.monitors.find((monitor) => monitor.id === monitorId);
-    }
-
-    return null;
+    return (
+      component.monitors.find((monitor) => monitor.id === monitorId) || null
+    );
   };
 
   setMonitorValue = (
     componentId: string,
     monitorId: string,
-    key: string,
+    key: keyof StatusPageLayoutMetricsMonitorProps,
     value: any
   ) => {
     const component = this.getComponent(componentId);
 
-    if (!component) return;
+    if (!component || component.type !== 'metrics') return;
 
     const monitor = component.monitors.find(
       (monitor) => monitor.id === monitorId
@@ -185,13 +187,7 @@ class StatusPageStore {
 
     if (!monitor) return;
 
-    const monitorIndex = component.monitors.findIndex(
-      (monitor) => monitor.id === monitorId
-    );
-
-    if (monitorIndex !== -1) {
-      component.monitors[monitorIndex][key] = value;
-    }
+    Object.assign(monitor, { [key]: value });
 
     this.layout.set(componentId, component);
   };
@@ -215,15 +211,10 @@ class StatusPageStore {
   };
 
   get layoutItems() {
-    return this.listOfIds
-      .map((id) => {
-        if (this.layout.get(id)) {
-          return JSON.parse(JSON.stringify(this.layout.get(id)));
-        }
-
-        return undefined;
-      })
-      .filter(Boolean);
+    return this.listOfIds.flatMap((id): ContextStatusPageLayoutProps[] => {
+      const component = this.layout.get(id);
+      return component ? [toJS(component)] : [];
+    });
   }
 }
 

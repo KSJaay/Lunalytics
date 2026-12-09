@@ -13,12 +13,11 @@ const handleLogin = async (
   try {
     const { email, password } = inputs;
 
-    const hasInvalidData =
-      validators.auth.email(email) || validators.auth.password(password);
-
-    if (hasInvalidData && hasInvalidData.isValidationError) {
-      const { key, message } = hasInvalidData;
-      return setErrors({ [key]: message });
+    for (const key of ['email', 'password'] as const) {
+      const result = validators.auth[key](inputs[key]);
+      if (result.isValidationError) {
+        return setErrors({ [key]: result.message });
+      }
     }
 
     const query = await createPostRequest('/api/auth/login', {

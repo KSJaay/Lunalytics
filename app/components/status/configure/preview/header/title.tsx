@@ -1,11 +1,25 @@
 // import dependencies
 import classNames from 'classnames';
+import type { StatusPageLayoutHeaderProps } from '../../../../../../shared/types/context/status-page';
 
 const StatusPageHeaderTitle = ({
-  homepageUrl,
-  title = {},
+  homepageUrl = '/',
+  title = {
+    showLogo: true,
+    showTitle: true,
+    logoSize: 'M',
+    titleSize: 'M',
+    rotation: 'Horizontal',
+    alignment: 'Left',
+    position: 'Left',
+  },
   logo = '/logo.svg',
   titleText = 'Lunalytics',
+}: {
+  homepageUrl?: string;
+  title?: StatusPageLayoutHeaderProps['title'];
+  logo?: string;
+  titleText?: string;
 }) => {
   if (!title.showLogo && !title.showTitle) {
     return null;

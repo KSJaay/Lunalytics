@@ -6,12 +6,58 @@ import { toast } from 'react-toastify';
 import { setupData, setupPages } from '../../shared/data/setup';
 import setupValidators from '../../shared/validators/setup';
 
-const SetupFormStateContext = createContext({});
+interface SetupFormInputs extends Record<string, string> {
+  email: string;
+  username: string;
+  password: string;
+  confirmPassword: string;
+  databaseType: string;
+  databaseName: string;
+  websiteUrl: string;
+  migrationType: string;
+  retentionPeriod: string;
+}
+
+interface SetupFormValues {
+  inputs: SetupFormInputs;
+  errors: Record<string, string>;
+}
+
+interface SetupInputEvent {
+  target: {
+    id: string;
+    value: string;
+  };
+}
+
+interface SetupFormContextProps {
+  errors: Record<string, string>;
+  inputs: SetupFormInputs;
+  page: (typeof setupData)[string];
+  handlePageChange: (
+    pageName: string,
+    preSubmit?: (
+      isBasic: string,
+      inputs: Record<string, any>
+    ) => Promise<void>
+  ) => Promise<unknown>;
+  handleBack: () => void;
+  handleInput: (event: SetupInputEvent) => Promise<void>;
+  setErrors: (errors: Record<string, string>) => void;
+}
+
+const SetupFormStateContext = createContext<SetupFormContextProps | null>(null);
 export const SetupFormStateProvider = SetupFormStateContext.Provider;
-const useSetupFormContext = () => useContext(SetupFormStateContext);
+const useSetupFormContext = () => {
+  const context = useContext(SetupFormStateContext);
+  if (!context) {
+    throw new Error('useSetupFormContext must be used within SetupForm');
+  }
+  return context;
+};
 
 export const useSetup = (
-  defaultValues = {
+  defaultValues: SetupFormValues = {
     inputs: {
       email: '',
       username: '',
@@ -42,7 +88,7 @@ export const useSetup = (
     }));
   }, []);
 
-  const handleInput = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInput = async (event: SetupInputEvent) => {
     const { id, value } = event.target;
 
     return setValues((prev) => ({
@@ -86,13 +132,16 @@ export const useSetup = (
     if (page.required) {
       for (let key of page.required) {
         const validator = setupValidators[key];
+        if (!validator) {
+          throw new Error(`Missing setup validator for "${key}"`);
+        }
         const isInvalid = validator(
           values.inputs[key],
           setErrors,
           values.inputs.password
         );
 
-        if (isInvalid?.isValidationError) {
+        if (isInvalid) {
           error = true;
           break;
         }
@@ -109,7 +158,9 @@ export const useSetup = (
   };
 
   const handleBack = () => {
-    return setPage(setupData[page.prev]);
+    if (page.prev && setupData[page.prev]) {
+      setPage(setupData[page.prev]);
+    }
   };
 
   return {

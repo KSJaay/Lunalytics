@@ -1,3 +1,14 @@
+import type {
+  StatusPageLayoutCustomCSSProps,
+  StatusPageLayoutCustomHTMLProps,
+  StatusPageLayoutHeaderProps,
+  StatusPageLayoutHistoryProps,
+  StatusPageLayoutIncidentProps,
+  StatusPageLayoutMetricsProps,
+  StatusPageLayoutStatusProps,
+  StatusPageLayoutUptimeProps,
+} from '../types/context/status-page.js';
+
 const statusSizes = ['XS', 'S', 'M', 'L', 'XL'];
 const statusAlignments = ['Left', 'Center', 'Right'];
 const statusRotations = ['Horizontal', 'Vertical'];
@@ -29,7 +40,7 @@ const statusComponents = {
       alignment: 'Right',
       position: 'Right',
     },
-  },
+  } satisfies Omit<StatusPageLayoutHeaderProps, 'id'>,
   status: {
     type: 'status',
     icon: true,
@@ -37,14 +48,14 @@ const statusComponents = {
     size: 'M',
     titleSize: 'M',
     status: 'Operational',
-  },
+  } satisfies Omit<StatusPageLayoutStatusProps, 'id'>,
   incidents: {
     type: 'incidents',
     design: 'Simple',
     size: 'M',
     titleSize: 'M',
     status: 'Operational',
-  },
+  } satisfies Omit<StatusPageLayoutIncidentProps, 'id'>,
   uptime: {
     type: 'uptime',
     title: '',
@@ -53,7 +64,7 @@ const statusComponents = {
     graphType: 'Basic',
     statusIndicator: 'Text',
     status: 'Operational',
-  },
+  } satisfies Omit<StatusPageLayoutUptimeProps, 'id'>,
   metrics: {
     type: 'metrics',
     title: '',
@@ -61,10 +72,16 @@ const statusComponents = {
     graphType: 'Separate',
     data: { showName: true, showPing: true },
     monitors: [],
-  },
-  history: { type: 'history' },
-  customHTML: { type: 'customHTML', content: '' },
-  customCSS: { type: 'customCSS', content: '' },
+  } satisfies Omit<StatusPageLayoutMetricsProps, 'id'>,
+  history: { type: 'history' } satisfies Omit<StatusPageLayoutHistoryProps, 'id'>,
+  customHTML: {
+    type: 'customHTML',
+    content: '',
+  } satisfies Omit<StatusPageLayoutCustomHTMLProps, 'id'>,
+  customCSS: {
+    type: 'customCSS',
+    content: '',
+  } satisfies Omit<StatusPageLayoutCustomCSSProps, 'id'>,
 };
 
 const defaultStatusValues = {
@@ -76,6 +93,7 @@ const defaultStatusValues = {
   highlight: '#17c964',
   url: '',
   logo: '/logo.svg',
+  favicon: '',
   title: 'Lunalytics',
   homepageUrl: '',
   isPublic: false,

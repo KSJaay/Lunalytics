@@ -9,7 +9,7 @@ import {
   RiIndeterminateCircleFill,
 } from '../../../icons';
 
-const icons = {
+const icons: Record<string, React.ReactNode> = {
   Operational: <FaCircleCheck style={{ width: '32px', height: '32px' }} />,
   Maintenance: <FaClock style={{ width: '32px', height: '32px' }} />,
   Incident: <IoWarning style={{ width: '32px', height: '32px' }} />,
@@ -18,7 +18,7 @@ const icons = {
   ),
 };
 
-const statusText = {
+const statusText: Record<string, string> = {
   Operational: 'All Systems Operational',
   Maintenance: 'Scheduled Maintenance',
   Incident: 'Partially Degraded Service',

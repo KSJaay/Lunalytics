@@ -1,3 +1,37 @@
+import type setupValidators from '../validators/setup.js';
+
+type SetupValidatorKey = keyof typeof setupValidators;
+
+type SetupPageInput =
+  | {
+      id: SetupValidatorKey;
+      title: string;
+      type: 'text' | 'password';
+      placeholder?: string;
+    }
+  | {
+      type: 'checklist';
+    }
+  | {
+      id: SetupValidatorKey;
+      type: 'dropdown';
+      options: Record<string, string>;
+      label?: string;
+    };
+
+export interface SetupPage {
+  number: number;
+  name: string;
+  title: string;
+  subtitle: string;
+  next: string;
+  prev?: string;
+  inputs?: SetupPageInput[];
+  required?: SetupValidatorKey[];
+  hideButton?: boolean;
+  submit?: boolean;
+}
+
 const setupPages = {
   EMAIL_FORM: 'email',
   PASSWORD_FORM: 'password',
@@ -36,7 +70,7 @@ const getSetupKeys = (
   return keys;
 };
 
-const setupData = {
+const setupData: Record<string, SetupPage> = {
   [setupPages.EMAIL_FORM]: {
     number: 1,
     name: 'email',

@@ -10,7 +10,7 @@ import SwitchWithText from '../../../ui/switch';
 
 export const getNotificationComponent = (
   component: NotificationInputInputType,
-  value: string | number | boolean,
+  value: string | number | boolean | undefined,
   error: string | undefined,
   onChange: (
     value: string | number | boolean,
@@ -50,7 +50,7 @@ export const getNotificationComponent = (
           ) : null
         }
         onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-          onChange(event.target.value, key, isDataField);
+          onChange(event.target.value, key, isDataField ?? false);
         }}
       />
     );
@@ -83,7 +83,7 @@ export const getNotificationComponent = (
           ) : null
         }
         onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-          onChange(event.target.value, key, isDataField)
+          onChange(event.target.value, key, isDataField ?? false)
         }
       />
     );
@@ -112,9 +112,9 @@ export const getNotificationComponent = (
               </>
             ) : null
           }
-          checked={value}
+          checked={value === true}
           onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-            onChange(event.target.checked, key, isDataField)
+            onChange(event.target.checked, key, isDataField ?? false)
           }
         />
       </div>
@@ -132,7 +132,7 @@ export const getNotificationComponent = (
               id: item.id,
               text: item.id,
               type: 'item',
-              onClick: () => onChange(item.id, key, isDataField),
+              onClick: () => onChange(item.id, key, isDataField ?? false),
             };
           })}
         >
@@ -155,7 +155,7 @@ export const getNotificationComponent = (
         value={value}
         placeholder='{"Content-Type": "application/json"}'
         onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
-          onChange(e.target.value, key, isDataField);
+          onChange(e.target.value, key, isDataField ?? false);
         }}
         shortDescription={
           subtitle ? (
@@ -178,10 +178,6 @@ export const getNotificationComponent = (
         {value}
       </Textarea>
     );
-  }
-
-  if (type === 'empty') {
-    return <div></div>;
   }
 
   return null;

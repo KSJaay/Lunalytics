@@ -5,14 +5,29 @@ import StatusIncidentBasic from '../layout/incidents/design/basic';
 import StatusIncidentPretty from '../layout/incidents/design/pretty';
 import StatusIncidentSimple from '../layout/incidents/design/simple';
 
+interface StatusPageIncidentProps {
+  incidents?: IncidentMessage[];
+  design?: string;
+  status?: string;
+  size?: string;
+  titleSize?: string;
+  title?: string;
+}
+
+interface IncidentMessage {
+  message: string;
+  created_at: number | string;
+  status: string;
+}
+
 const StatusPageIncident = ({
-  incidents = '',
+  incidents = [],
   design = '',
   status = '',
   size = '',
   titleSize = '',
   title = '',
-}) => {
+}: StatusPageIncidentProps) => {
   if (status === 'Operational') {
     return null;
   }

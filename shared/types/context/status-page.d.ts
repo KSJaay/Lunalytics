@@ -49,7 +49,7 @@ export interface StatusPageLayoutUptimeProps {
   monitors: string[];
   autoAdd: boolean;
   graphType: string;
-  statusIndicator: string;
+  statusIndicator: 'Icon' | 'Text';
   status: string;
   isMinimized?: boolean;
 }
@@ -64,31 +64,33 @@ export interface StatusPageLayoutMetricsProps {
     showName: boolean;
     showPing: boolean;
   };
-  monitors: {
-    id: string;
-    title: string;
-    graphType: string;
-    showPing: boolean;
-  };
+  monitors: StatusPageLayoutMetricsMonitorProps[];
   isMinimized?: boolean;
+}
+
+export interface StatusPageLayoutMetricsMonitorProps {
+  id: string;
+  title: string;
+  graphType: string;
+  showPing: boolean;
 }
 
 export interface StatusPageLayoutHistoryProps {
   id: string;
-  type: string;
+  type: 'history';
   isMinimized?: boolean;
 }
 
 export interface StatusPageLayoutCustomHTMLProps {
   id: string;
-  type: string;
+  type: 'customHTML';
   content: string;
   isMinimized?: boolean;
 }
 
 export interface StatusPageLayoutCustomCSSProps {
   id: string;
-  type: string;
+  type: 'customCSS';
   content: string;
   isMinimized?: boolean;
 }

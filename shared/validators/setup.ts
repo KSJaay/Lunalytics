@@ -8,7 +8,7 @@ const setupValidators = {
     const isInvalid = validators.auth.email(value);
 
     if (isInvalid?.isValidationError) {
-      setErrors(isInvalid);
+      setErrors({ email: isInvalid.message });
       return true;
     }
 
@@ -20,7 +20,7 @@ const setupValidators = {
     const isInvalid = validators.auth.username(value);
 
     if (isInvalid?.isValidationError) {
-      setErrors(isInvalid);
+      setErrors({ username: isInvalid.message });
       return true;
     }
 
@@ -32,7 +32,7 @@ const setupValidators = {
     const isInvalid = validators.auth.password(value);
 
     if (isInvalid?.isValidationError) {
-      setErrors(isInvalid);
+      setErrors({ password: isInvalid.message });
       return true;
     }
 

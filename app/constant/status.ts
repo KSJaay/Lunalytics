@@ -1,4 +1,5 @@
 import { statusComponents } from '../../shared/constants/status.js';
+import type { ContextStatusPageLayoutProps } from '../../shared/types/context/status-page.js';
 
 export const defaultHeartbeats = Array.from({ length: 100 })
   .map((_, i) => ({
@@ -25,7 +26,7 @@ export const defaultIncidents = [
   },
 ];
 
-export const defaultStatusComponents = [
+export const defaultStatusComponents: ContextStatusPageLayoutProps[] = [
   { id: 'default-1', isMinimized: false, ...statusComponents.header },
   { id: 'default-2', isMinimized: false, ...statusComponents.status },
   { id: 'default-3', isMinimized: false, ...statusComponents.uptime },

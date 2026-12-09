@@ -31,12 +31,11 @@ const StatusConfigurePreview = () => {
       title: titleText = 'Lunalytics',
     },
     layoutItems,
-    getComponent,
   } = useStatusPageContext();
 
   const { allMonitors, getMonitor } = useGlobalContext();
 
-  function injectStylesheet(id, content = '') {
+  function injectStylesheet(id: string, content = '') {
     let styleSheet = document.getElementById(id);
 
     if (!styleSheet) {
@@ -65,7 +64,7 @@ const StatusConfigurePreview = () => {
     );
 
     if (statusPreviewContainer) {
-      statusPreviewContainer.scrollTo(0, 0, { behavior: 'smooth' });
+      statusPreviewContainer.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     }
   }, [font, theme, headerBackground, background, textColor, highlight]);
 
@@ -74,13 +73,11 @@ const StatusConfigurePreview = () => {
       {layoutItems.map((item) => {
         switch (item.type) {
           case 'header': {
-            const component = getComponent(item.id);
-
             return (
               <StatusPageHeader
                 key={item.id}
-                title={component.title}
-                status={component.status}
+                title={item.title}
+                status={item.status}
                 homepageUrl={homepageUrl}
                 logo={logo}
                 titleText={titleText}
@@ -88,71 +85,70 @@ const StatusConfigurePreview = () => {
             );
           }
           case 'status': {
-            const component = getComponent(item.id);
-
             return (
               <StatusPageStatus
                 key={item.id}
-                icon={component.icon}
-                design={component.design}
-                size={component.size}
-                status={component.status}
-                titleSize={component.titleSize}
+                icon={item.icon}
+                design={item.design}
+                size={item.size}
+                status={item.status}
+                titleSize={item.titleSize}
               />
             );
           }
           case 'incidents': {
-            const component = getComponent(item.id);
-
             return (
               <StatusPageIncident
                 key={item.id}
                 incidents={defaultIncidents}
-                design={component.design}
-                status={component.status}
-                size={component.size}
-                titleSize={component.titleSize}
+                design={item.design}
+                status={item.status}
+                size={item.size}
+                titleSize={item.titleSize}
               />
             );
           }
           case 'uptime': {
-            const component = getComponent(item.id);
-
-            const allMonitors = component.monitors.map((monitorId) => {
+            const allMonitors = item.monitors.flatMap((monitorId) => {
               const monitor = getMonitor(monitorId);
-              if (!monitor) return null;
-              return { ...monitor, status: component.status };
+              return monitor ? [{ ...monitor, status: item.status }] : [];
             });
 
             return (
               <StatusPageUptime
                 key={item.id}
                 monitors={allMonitors}
-                graphType={component.graphType}
-                statusIndicator={component.statusIndicator}
-                title={component.title}
+                graphType={item.graphType}
+                statusIndicator={item.statusIndicator}
+                title={item.title}
               />
             );
           }
           case 'metrics': {
-            const component = getComponent(item.id);
-
-            const monitorList = component.autoAdd
-              ? Object.values(allMonitors)
-              : component.monitors.map((monitorId) => {
-                  const monitor = allMonitors[monitorId];
-                  if (!monitor) return null;
-                  return monitor;
+            const monitorList = item.autoAdd
+              ? allMonitors
+              : item.monitors.flatMap((monitorSettings) => {
+                  const monitor = getMonitor(monitorSettings.id);
+                  return monitor
+                    ? [
+                        {
+                          ...monitor,
+                          ...monitorSettings,
+                          monitorId: monitorSettings.id,
+                        },
+                      ]
+                    : [];
                 });
 
             return (
               <StatusPageMetrics
                 key={item.id}
                 monitors={monitorList}
-                title={component.title}
-                graphType={component.graphType}
-                showPing={component.data.showPing}
-                showName={component.data.showName}
+                title={item.title}
+                graphType={item.graphType}
+                showPing={item.data.showPing}
+                showName={item.data.showName}
+                heartbeats={{}}
               />
             );
           }
@@ -170,6 +166,8 @@ const StatusConfigurePreview = () => {
             );
           case 'customCSS':
             injectStylesheet(item.id, item.content);
+            return null;
+          default:
             return null;
         }
       })}

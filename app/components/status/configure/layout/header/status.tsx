@@ -7,15 +7,25 @@ import { observer } from 'mobx-react-lite';
 import { PiDotsSixVerticalBold } from '../../../../icons';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutHeaderStatus = ({ componentId }) => {
+const StatusConfigureLayoutHeaderStatus = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { getComponent, layoutItems } = useStatusPageContext();
 
-  const {
-    status: { showTitle, showStatus, titleSize, statusSize, alignment },
-  } = useMemo(
+  const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
   );
+
+  if (!component || component.type !== 'header') {
+    return null;
+  }
+
+  const {
+    status: { showTitle, showStatus, titleSize, statusSize, alignment },
+  } = component;
 
   const date = dayjs().format('HH:mm:ss');
 

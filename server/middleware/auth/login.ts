@@ -16,11 +16,11 @@ const login = async (request: Request, response: Response) => {
   try {
     const { email, password } = request.body;
 
-    const isInvalidAuth =
-      validators.auth.email(email) || validators.auth.password(password);
-
-    if (isInvalidAuth && isInvalidAuth.isValidationError) {
-      throw new UnprocessableError(isInvalidAuth);
+    for (const key of ['email', 'password'] as const) {
+      const result = validators.auth[key](request.body[key]);
+      if (result.isValidationError) {
+        throw new UnprocessableError(result.message);
+      }
     }
 
     const userAgent = request.headers['user-agent'];

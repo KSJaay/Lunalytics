@@ -14,14 +14,24 @@ import dayjs from 'dayjs';
 import { defaultHeartbeats } from '../../../../../../../constant/status';
 import useLocalStorageContext from '../../../../../../../hooks/useLocalstorage';
 
-const StatusLayoutLineChart = ({ heartbeats = defaultHeartbeats }) => {
+interface MetricHeartbeat {
+  date?: string;
+  time?: number;
+  latency: number;
+}
+
+const StatusLayoutLineChart = ({
+  heartbeats = defaultHeartbeats,
+}: {
+  heartbeats?: MetricHeartbeat[];
+}) => {
   const { theme } = useLocalStorageContext();
   const gridColor =
-    theme.type === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
+    theme === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const data = heartbeats
-    .map(({ latency = 0, date = 0, time = 0 } = {}) => {
-      return { latency, time: date || time };
+    .map(({ latency, date, time }) => {
+      return { latency, time: date || time || 0 };
     })
     .reverse();
 

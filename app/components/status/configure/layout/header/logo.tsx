@@ -6,19 +6,29 @@ import { observer } from 'mobx-react-lite';
 import { PiDotsSixVerticalBold } from '../../../../icons';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutHeaderLogo = ({ componentId }) => {
+const StatusConfigureLayoutHeaderLogo = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const {
     settings: { textColor, title = 'Lunalytics', logo = '/logo.svg' },
     getComponent,
     layoutItems,
   } = useStatusPageContext();
 
-  const {
-    title: { showLogo, showTitle, logoSize, rotation, titleSize, alignment },
-  } = useMemo(
+  const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
   );
+
+  if (!component || component.type !== 'header') {
+    return null;
+  }
+
+  const {
+    title: { showLogo, showTitle, logoSize, rotation, titleSize, alignment },
+  } = component;
 
   return (
     <div data-swapy-item="title" className="sclh-logo-container">

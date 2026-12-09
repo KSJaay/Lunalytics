@@ -19,14 +19,24 @@ import {
 import { affectTextIds } from '../../../../../../shared/constants/incident';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutIncidents = ({ componentId }) => {
+const StatusConfigureLayoutIncidents = ({
+  componentId,
+}: {
+  componentId: string;
+}) => {
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
     useStatusPageContext();
 
-  const { design, size, status, titleSize, isMinimized } = useMemo(
+  const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
   );
+
+  if (!component || component.type !== 'incidents') {
+    return null;
+  }
+
+  const { design, size, status, titleSize, isMinimized } = component;
 
   return (
     <>
@@ -87,19 +97,21 @@ const StatusConfigureLayoutIncidents = ({ componentId }) => {
             <div style={{ flex: 1 }}>
               <Tabs
                 label="Incident color"
+                id="incidents-color"
                 options={affectTextIds}
                 activeOption={status}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'status', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'status', value)
                 }
                 shortDescription="This is for testing only and will not be saved"
               />
               <Tabs
                 label="Banner size"
+                id="incidents-banner-size"
                 options={statusSizes}
                 activeOption={size}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'size', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'size', value)
                 }
                 shortDescription="Change the size of the status banner"
               />
@@ -107,19 +119,21 @@ const StatusConfigureLayoutIncidents = ({ componentId }) => {
             <div style={{ flex: 1 }}>
               <Tabs
                 label="Title size"
+                id="incidents-title-size"
                 options={statusSizes}
                 activeOption={titleSize}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'titleSize', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'titleSize', value)
                 }
                 shortDescription="Change the size of the status banner"
               />
               <Tabs
                 label="Design"
+                id="incidents-design"
                 options={statusDesign}
                 activeOption={design}
-                onChange={(e: string) =>
-                  setComponentValue(componentId, 'design', e)
+                onChange={(value) =>
+                  setComponentValue(componentId, 'design', value)
                 }
                 shortDescription="Change the design of the status banner"
               />

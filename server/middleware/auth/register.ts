@@ -27,13 +27,11 @@ const register = async (request: Request, response: Response) => {
     const { email, username, password } = request.body;
     const invite = request?.query?.invite || request?.cookies?.invite;
 
-    const isInvalidAuth =
-      validators.auth.email(email) ||
-      validators.auth.username(username) ||
-      validators.auth.password(password);
-
-    if (isInvalidAuth) {
-      throw new UnprocessableError(isInvalidAuth);
+    for (const key of ['email', 'username', 'password'] as const) {
+      const result = validators.auth[key](request.body[key]);
+      if (result.isValidationError) {
+        throw new UnprocessableError(result.message);
+      }
     }
 
     const data: any = {

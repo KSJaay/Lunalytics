@@ -9,7 +9,10 @@ import {
   RiIndeterminateCircleFill,
 } from '../../../../../icons';
 
-const statusAndText = {
+const statusAndText: Record<
+  'Icon' | 'Text',
+  Record<string, React.ReactNode>
+> = {
   Icon: {
     Operational: <FaCircleCheck />,
     Maintenance: <FaClock />,
@@ -27,9 +30,15 @@ const statusAndText = {
   },
 };
 
-const StatusUptimeBasicGraph = ({ monitor = {}, indicator }) => {
+const StatusUptimeBasicGraph = ({
+  monitor = {},
+  indicator,
+}: {
+  monitor?: { name?: string; status?: string };
+  indicator: 'Icon' | 'Text';
+}) => {
   const iconOrText =
-    statusAndText[indicator][monitor.status] ||
+    statusAndText[indicator][monitor.status ?? 'Operational'] ||
     statusAndText[indicator].Operational;
 
   return (

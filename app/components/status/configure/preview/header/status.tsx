@@ -1,9 +1,23 @@
 // import dependencies
 import dayjs from 'dayjs';
 import classNames from 'classnames';
+import type { StatusPageLayoutHeaderProps } from '../../../../../../shared/types/context/status-page';
 
-const StatusPageHeaderStatus = ({ status = {}, lastUpdated }) => {
-  if (!status.showLogo && !status.showTitle) {
+const StatusPageHeaderStatus = ({
+  status = {
+    showTitle: true,
+    showStatus: true,
+    titleSize: 'M',
+    statusSize: 'XS',
+    alignment: 'Right',
+    position: 'Right',
+  },
+  lastUpdated,
+}: {
+  status?: StatusPageLayoutHeaderProps['status'];
+  lastUpdated: string;
+}) => {
+  if (!status.showStatus && !status.showTitle) {
     return null;
   }
 

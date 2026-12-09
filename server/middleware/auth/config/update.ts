@@ -11,8 +11,8 @@ const updateConfigMiddleware = async (request: Request, response: Response) => {
   try {
     const data = ConfigValidator(request.body);
 
-    if (typeof data === 'string') {
-      return response.status(400).json({ error: data });
+    if (data.isValidationError) {
+      return response.status(400).json({ error: data.message });
     }
 
     if (

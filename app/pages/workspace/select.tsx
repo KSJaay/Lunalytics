@@ -1,22 +1,20 @@
-import { useNavigate } from 'react-router-dom';
-import Loading from '../../components/ui/loading';
-import useFetch from '../../hooks/useFetch';
 import '../../styles/pages/login.scss';
+
+import { FaPlus } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+
+import useFetch from '../../hooks/useFetch';
+import Loading from '../../components/ui/loading';
 import { setClientCookie } from '../../services/cookies';
 import { WORKSPACE_ID_COOKIE } from '../../../shared/constants/cookies';
-import { FaPlus } from 'react-icons/fa';
 import { MdOutlineArrowForward } from 'react-icons/md';
+import { Button } from '@lunalytics/ui';
 
 const WorkspaceSelectPage = () => {
   const navigate = useNavigate();
 
   const { data, isLoading } = useFetch({
     url: '/api/user/workspaces',
-    onSuccess: (data) => {
-      if (data?.length < 1) {
-        return navigate('/workspace/create');
-      }
-    },
     onFailure: (error: any) => {
       if (error.response && error.response.status === 401) {
         return navigate('/login');
@@ -95,35 +93,53 @@ const WorkspaceSelectPage = () => {
               ))}
             </ul>
           ) : (
-            <div>No workspaces found.</div>
-          )}
-          <li
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              backgroundColor: 'var(--accent-800)',
-              padding: '12px 10px',
-              borderRadius: '12px',
-              marginBottom: '10px',
-              cursor: 'pointer',
-              height: '65px',
-              color: 'var(--font-light-color)',
-            }}
-            onClick={() => navigate('/workspace/create')}
-          >
             <div
               style={{
-                width: '40px',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
+                textAlign: 'center',
+                fontSize: 'var(--font-xl)',
+                margin: '50px 0',
               }}
             >
-              <FaPlus size={20} />
+              No workspaces found.
             </div>
-            Add New Workspace
-          </li>
+          )}
+          {data && data.length > 0 ? (
+            <li
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                backgroundColor: 'var(--accent-800)',
+                padding: '12px 10px',
+                borderRadius: '12px',
+                marginBottom: '10px',
+                cursor: 'pointer',
+                height: '65px',
+                color: 'var(--font-light-color)',
+              }}
+              onClick={() => navigate('/workspace/create')}
+            >
+              <div
+                style={{
+                  width: '40px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <FaPlus size={20} />
+              </div>
+              Add New Workspace
+            </li>
+          ) : (
+            <Button
+              fullWidth
+              variant="flat"
+              onClick={() => navigate('/workspace/create')}
+            >
+              Create new workspace
+            </Button>
+          )}
         </div>
       </div>
     </div>

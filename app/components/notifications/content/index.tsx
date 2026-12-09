@@ -49,7 +49,7 @@ export const EmailComponent = ({ type }: { type: string }) => {
         timestamp={new Date().toUTCString()}
         address="example.com"
         type="HTTP"
-        statusCode={504}
+        status={504}
         latency={1832}
         statusMessage="Gateway Timeout"
         dashboardUrl="https://lunalytics.xyz"

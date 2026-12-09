@@ -7,12 +7,25 @@ import useDropdown from '../../hooks/useDropdown';
 import useSetupFormContext from '../../hooks/useSetup';
 import setupValidators from '../../../shared/validators/setup';
 
-const databaseTypes = {
+type DatabaseType = 'better-sqlite3' | 'pg';
+
+const databaseTypes: Record<
+  DatabaseType,
+  { title: string; img: string; value: DatabaseType }
+> = {
   'better-sqlite3': { title: 'SQLite', img: 'sqlite', value: 'better-sqlite3' },
   pg: { title: 'PostgreSQL', img: 'postgresql', value: 'pg' },
 };
 
-const pgInputs = [
+const isDatabaseType = (value: string): value is DatabaseType =>
+  value in databaseTypes;
+
+const pgInputs: {
+  id: keyof typeof setupValidators;
+  title: string;
+  type: string;
+  placeholder: string;
+}[] = [
   {
     id: 'postgresHost',
     title: 'Postgres host',
@@ -79,8 +92,11 @@ DropdownItem.displayName = 'DropdownItem';
 const SetupDatabaseForm = () => {
   const { handleInput, inputs, errors, setErrors } = useSetupFormContext();
   const { dropdownIsOpen, toggleDropdown } = useDropdown(false, 'SQLite');
+  const selectedDatabase = isDatabaseType(inputs.databaseType)
+    ? databaseTypes[inputs.databaseType]
+    : undefined;
 
-  const changeDatabaseType = (value: 'better-sqlite3' | 'pg') => {
+  const changeDatabaseType = (value: string) => {
     handleInput({ target: { id: 'databaseType', value } });
     toggleDropdown();
   };
@@ -101,14 +117,14 @@ const SetupDatabaseForm = () => {
           asInput
         >
           {!inputs['databaseType'] ? 'Select Database' : null}
-          {inputs['databaseType'] && databaseTypes[inputs['databaseType']] ? (
+          {selectedDatabase ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <img
-                src={`/logo/${databaseTypes[inputs['databaseType']].img}.svg`}
-                alt={databaseTypes[inputs['databaseType']].title}
+                src={`/logo/${selectedDatabase.img}.svg`}
+                alt={selectedDatabase.title}
                 style={{ width: '20px', height: '20px' }}
               />
-              <div>{databaseTypes[inputs['databaseType']].title}</div>
+              <div>{selectedDatabase.title}</div>
             </div>
           ) : null}
         </Dropdown.Trigger>

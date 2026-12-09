@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import initSqlJs, { QueryExecResult } from 'sql.js';
+import initSqlJs from 'sql.js';
+import type { QueryExecResult } from 'sql.js';
 import { typeToText } from '../../home/header';
 import Loading from '../../ui/loading';
 

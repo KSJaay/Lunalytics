@@ -2,7 +2,19 @@
 import dayjs from 'dayjs';
 import classNames from 'classnames';
 
-const StatusIncidentBasic = ({ incidents = [], status }) => {
+interface IncidentMessage {
+  message: string;
+  created_at: number | string;
+  status: string;
+}
+
+const StatusIncidentBasic = ({
+  incidents = [],
+  status,
+}: {
+  incidents?: IncidentMessage[];
+  status: string;
+}) => {
   const incidentsList = !incidents?.length ? [] : incidents;
 
   const containerClasses = classNames('sci-content', status);

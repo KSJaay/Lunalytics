@@ -6,13 +6,30 @@ import StatusPageMetricsBasicGraph from './graph/basic';
 import useDropdown from '../../../../../hooks/useDropdown';
 import { defaultHeartbeats } from '../../../../../constant/status';
 
+interface MetricHeartbeat {
+  date?: string;
+  time?: number;
+  latency: number;
+}
+
+interface StatusPageMetricsDropdownProps {
+  monitors: Array<{
+    monitorId: string;
+    name: string;
+  }>;
+  title: string;
+  showName: boolean;
+  showPing: boolean;
+  heartbeats?: Record<string, MetricHeartbeat[]>;
+}
+
 const StatusPageMetricsDropdown = ({
   monitors,
   title,
   showName,
   showPing,
   heartbeats,
-}) => {
+}: StatusPageMetricsDropdownProps) => {
   const { dropdownIsOpen, toggleDropdown, selectedId, handleDropdownSelect } =
     useDropdown(true, monitors[0]?.monitorId);
 
@@ -21,8 +38,8 @@ const StatusPageMetricsDropdown = ({
   const activeMonitor = monitors.find(
     (monitor) => monitor.monitorId === selectedId
   );
-  const activeHeartbeats = heartbeats
-    ? heartbeats[selectedId]
+  const activeHeartbeats = selectedId
+    ? heartbeats?.[selectedId] || defaultHeartbeats
     : defaultHeartbeats;
 
   return (

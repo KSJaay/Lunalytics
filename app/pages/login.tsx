@@ -62,10 +62,14 @@ const Login = () => {
 
     try {
       if (page === 'email') {
+        if (!inputs.email) {
+          return setErrors({ email: 'common.error.emailInvalid' });
+        }
+
         const isInvalid = validators.auth.email(inputs.email);
 
-        if (isInvalid && isInvalid.isValidationError) {
-          return setErrors({ email: isInvalid });
+        if (isInvalid.isValidationError) {
+          return setErrors({ email: isInvalid.message });
         }
 
         const userExists = await createPostRequest('/api/auth/user/exists', {
