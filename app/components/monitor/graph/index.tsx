@@ -87,6 +87,9 @@ const MonitorGraph = ({ monitor }: { monitor: MonitorProps }) => {
             <Tooltip
               formatter={(value) => `${value} ms`}
               labelFormatter={(value) => {
+                if (typeof value !== 'string' && typeof value !== 'number') {
+                  return value;
+                }
                 return dayjs(value)
                   .tz(timezone)
                   .format(`DD MMM YYYY - HH:mm:ss`);

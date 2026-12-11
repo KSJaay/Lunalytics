@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import initSqlJs from 'sql.js';
 import type { QueryExecResult } from 'sql.js';
+import sqlWasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url';
 import { typeToText } from '../../home/header';
 import Loading from '../../ui/loading';
 
@@ -230,7 +231,7 @@ const formatUptimeKumaHeartbeatData = (data: any[]) => {
 };
 
 const SQL = await initSqlJs({
-  locateFile: () => '/sql-wasm.wasm',
+  locateFile: () => sqlWasmUrl,
 });
 
 type SourceType = 'monitors' | 'notifications';

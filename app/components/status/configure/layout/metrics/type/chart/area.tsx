@@ -43,6 +43,9 @@ const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
         <Tooltip
           formatter={(value) => `${value} ms`}
           labelFormatter={(value) => {
+            if (typeof value !== 'string' && typeof value !== 'number') {
+              return value;
+            }
             return dayjs(value).format(`DM/MM/YYYY - HH:mm:ss`);
           }}
           separator=": "

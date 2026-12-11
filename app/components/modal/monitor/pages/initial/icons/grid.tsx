@@ -1,5 +1,5 @@
 // import dependencies
-import { FixedSizeGrid as Grid } from 'react-window';
+import { Grid, type CellComponentProps } from 'react-window';
 
 const limit = 5;
 
@@ -9,16 +9,25 @@ type GridProps = {
   handleInput: (key: string, value: any) => void;
 };
 
-type GridItemProps = {
-  item: { type: string; u: string; n: string; id: string; f?: string };
-  handleInput: (key: string, value: any) => void;
-  style: React.CSSProperties;
+type IconCellProps = {
+  allIcons: (GridProps['icons'][number] & { type: string })[];
+  handleInput: GridProps['handleInput'];
 };
 
-const GridItem = ({ item, style, handleInput }: GridItemProps) => {
+const GridItem = ({
+  ariaAttributes,
+  allIcons,
+  columnIndex,
+  rowIndex,
+  style,
+  handleInput,
+}: CellComponentProps<IconCellProps>) => {
+  const item = allIcons[rowIndex * limit + columnIndex];
+
   if (item?.type === 'custom') {
     return (
       <div
+        {...ariaAttributes}
         className="monitor-select-icon"
         style={style}
         key={item.id}
@@ -44,6 +53,7 @@ const GridItem = ({ item, style, handleInput }: GridItemProps) => {
   if (item?.type === 'selfh.st') {
     return (
       <div
+        {...ariaAttributes}
         className="monitor-select-icon"
         style={style}
         key={item.u}
@@ -72,7 +82,6 @@ const GridItem = ({ item, style, handleInput }: GridItemProps) => {
 const MonitorIconGrid = ({ customIcons, icons, handleInput }: GridProps) => {
   if (!icons) return null;
 
-  const iconsSize = icons.length + customIcons.length;
   const allIcons = [
     ...customIcons.map((icon) => ({ ...icon, type: 'custom' })),
     ...icons.map((icon) => ({ ...icon, type: 'selfh.st' })),
@@ -80,27 +89,20 @@ const MonitorIconGrid = ({ customIcons, icons, handleInput }: GridProps) => {
 
   return (
     <Grid
+      cellComponent={GridItem}
+      cellProps={{ allIcons, handleInput }}
       columnCount={limit}
       columnWidth={100}
-      height={350}
-      rowCount={Math.ceil(iconsSize / limit)}
+      rowCount={Math.ceil(allIcons.length / limit)}
       rowHeight={100}
-      width={500}
-      style={{ overflowX: 'hidden', marginTop: '20px', gap: '10px' }}
-    >
-      {({
-        columnIndex,
-        rowIndex,
-        style,
-      }: {
-        columnIndex: number;
-        rowIndex: number;
-        style: React.CSSProperties;
-      }) => {
-        const item = allIcons[rowIndex * limit + columnIndex];
-        return <GridItem item={item} style={style} handleInput={handleInput} />;
+      style={{
+        width: 500,
+        height: 350,
+        overflowX: 'hidden',
+        marginTop: '20px',
+        gap: '10px',
       }}
-    </Grid>
+    />
   );
 };
 
