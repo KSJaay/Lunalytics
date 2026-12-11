@@ -31,7 +31,7 @@ export default defineConfig({
     env: {
       ownerEmail: 'owner@lunalytics.xyz',
       ownerPassword: 'Lunalytics12345!$#',
-      apiBase: '/api',
     },
+    expose: { apiBase: '/api' },
   },
 });
