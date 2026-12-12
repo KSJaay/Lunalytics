@@ -123,7 +123,7 @@ const SetupForm = () => {
       <div className="auth-form-subtitle">
         For any issues checkout our{' '}
         <a
-          style={{ textDecoration: 'underline' }}
+          className="auth-setup-help-link"
           target="_blank"
           rel="noreferrer"
           href="https://github.com/ksjaay/lunalytics"

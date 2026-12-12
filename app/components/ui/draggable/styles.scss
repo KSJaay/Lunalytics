@@ -1,8 +1,10 @@
 .draggable-item {
   transition: background-color 0.1s ease, box-shadow 0.1s ease,
     transform 0.1s ease;
+  opacity: 1;
 
   &.dragging {
     cursor: grabbing;
+    opacity: 0.8;
   }
 }

@@ -25,7 +25,7 @@ const NotificationsList = ({
   setActiveIncident,
 }: NotificationsListProps) => {
   if (!incidents || incidents.length === 0) {
-    return <div style={{ flex: 1 }}></div>;
+    return <div className="navigation-list-empty"></div>;
   }
 
   return (

@@ -7,7 +7,7 @@ const SettingAbout = () => {
 
   return (
     <div className="settings-about-container">
-      <img src="/logo.svg" style={{ width: '250px' }} />
+      <img src="/logo.svg" className="settings-about-logo" />
 
       <div className="settings-about-title">Lunalytics</div>
       <div className="settings-about-version">Version {version}</div>

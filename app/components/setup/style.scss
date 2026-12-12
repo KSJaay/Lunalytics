@@ -42,3 +42,45 @@
   color: var(--font-light-color);
   font-size: var(--font-sm);
 }
+
+.auth-setup-database-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-setup-database-selected {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-setup-help-link {
+  text-decoration: underline;
+}
+
+.auth-setup-import-loading {
+  padding: 80px 0;
+}
+
+.auth-setup-import-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 16px;
+}
+
+.auth-setup-import-item {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 8px;
+  border: 2px solid var(--accent-600);
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.auth-setup-import-item-subtitle {
+  color: var(--font-light-color);
+}

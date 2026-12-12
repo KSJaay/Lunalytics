@@ -66,7 +66,7 @@ const Notifications = () => {
 
   const content = isDesktop ? (
     <div>
-      <div style={{ padding: '1rem 1rem 7rem 1rem' }}>
+      <div className="sc-page-content">
         <StatusConfigureContent currentTab={activePage} />
       </div>
     </div>

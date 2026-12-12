@@ -61,7 +61,7 @@ const MonitorCertificate = ({
         </div>
 
         <div className="navigation-info-item">
-          <div style={{ alignItems: 'flex-start' }}>
+          <div className="navigation-info-item-start">
             {t('home.info.valid_on')}
           </div>
           <div>{certificate.validOn?.join('\n') || t('common.unknown')}</div>

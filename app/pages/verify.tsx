@@ -27,7 +27,7 @@ const Verify = () => {
 
   return (
     <div className="verify-container">
-      <div style={{ marginBottom: '25px' }}>
+      <div className="verify-logo">
         <StatusLogo size={150} />
       </div>
       <div className="verify-title">Verify your account</div>

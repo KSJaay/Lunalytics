@@ -87,10 +87,10 @@ const HomeStatusPageHeader = ({
 
   return (
     <>
-      <div className="navigation-header-content" style={{ border: 'none' }}>
+      <div className="navigation-header-content navigation-header-content-borderless">
         {isMobile ? (
           <div
-            style={{ padding: '0 12px 0 6px' }}
+            className="navigation-header-back"
             onClick={() => setActiveStatusPage('mobile-reset')}
           >
             <IoArrowBack size={24} />
@@ -125,7 +125,7 @@ const HomeStatusPageHeader = ({
                 )
               }
             >
-              <FaTrashCan style={{ width: '20px', height: '20px' }} />
+              <FaTrashCan className="navigation-header-action-icon" />
             </div>
           ) : null}
           {rightChildren ? (
@@ -147,16 +147,11 @@ const HomeStatusPageHeader = ({
             <div
               id={`status-page-menu-${id.toLowerCase()}-tab`}
               key={id}
-              style={{
-                borderBottom: isActive
-                  ? '4px solid var(--primary-700)'
-                  : '4px solid transparent',
-              }}
-              className="smc-options-item"
+              className={`smc-options-item${isActive ? ' active' : ''}`}
               onClick={() => setActivePage(id)}
             >
-              <div style={{ width: '20px', height: '20px' }}>
-                <Icon style={{ width: '20px', height: '20px' }} />
+              <div className="smc-options-item-icon">
+                <Icon />
               </div>
               <div>{id}</div>
             </div>

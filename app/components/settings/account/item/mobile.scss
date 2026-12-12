@@ -38,6 +38,15 @@
 .settings-account-mobile-item-icon {
   display: flex;
   color: var(--accent-50);
+
+  svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+.settings-account-mobile-item-value {
+  color: var(--accent-200);
 }
 
 @include mobile {

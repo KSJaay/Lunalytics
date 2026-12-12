@@ -1,3 +1,5 @@
+import './components.scss';
+
 // import type definitions
 import type { NotificationInputInputType } from '../../../../../shared/types/constant/notifications';
 
@@ -38,7 +40,7 @@ export const getNotificationComponent = (
               <Trans>{subtitle.text}</Trans>
               {subtitle.link && (
                 <a
-                  style={{ color: 'var(--primary-700)' }}
+                  className="notification-input-link"
                   href={subtitle.link}
                   target="_blank"
                   rel="noreferrer"
@@ -71,7 +73,7 @@ export const getNotificationComponent = (
               <Trans>{subtitle.text}</Trans>
               {subtitle.link && (
                 <a
-                  style={{ color: 'var(--primary-700)' }}
+                  className="notification-input-link"
                   href={subtitle.link}
                   target="_blank"
                   rel="noreferrer"
@@ -91,7 +93,7 @@ export const getNotificationComponent = (
 
   if (type === 'switch') {
     return (
-      <div style={{ padding: '1rem 0 0 0' }} id={key} key={key}>
+      <div className="notification-input-switch" id={key} key={key}>
         <SwitchWithText
           {...props}
           label={title}
@@ -101,7 +103,7 @@ export const getNotificationComponent = (
                 <Trans>{subtitle.text}</Trans>
                 {subtitle.link && (
                   <a
-                    style={{ color: 'var(--primary-700)' }}
+                    className="notification-input-link"
                     href={subtitle.link}
                     target="_blank"
                     rel="noreferrer"
@@ -136,7 +138,7 @@ export const getNotificationComponent = (
             };
           })}
         >
-          <div style={{ width: '100%', textAlign: 'left' }}>
+          <div className="notification-input-dropdown-value">
             {value || props.defaultValue}
           </div>
         </Dropdown>
@@ -163,7 +165,7 @@ export const getNotificationComponent = (
               <Trans>{subtitle.text}</Trans>
               {subtitle.link && (
                 <a
-                  style={{ color: 'var(--primary-700)' }}
+                  className="notification-input-link"
                   href={subtitle.link}
                   target="_blank"
                   rel="noreferrer"

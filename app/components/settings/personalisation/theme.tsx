@@ -18,7 +18,7 @@ const SettingsPersonalisationTheme = ({
     <>
       <div className="settings-subtitle">Theme</div>
 
-      <div style={{ display: 'flex', gap: '10px' }}>
+      <div className="settings-personalisation-options">
         <Tooltip text="Light" color="gray">
           <div
             className={
@@ -30,7 +30,7 @@ const SettingsPersonalisationTheme = ({
           >
             {theme === 'light' && (
               <div className="settings-theme-icon">
-                <FaCircleCheck style={{ width: '24px', height: '24px' }} />
+                <FaCircleCheck />
               </div>
             )}
           </div>
@@ -46,7 +46,7 @@ const SettingsPersonalisationTheme = ({
           >
             {theme === 'dark' && (
               <div className="settings-theme-icon">
-                <FaCircleCheck style={{ width: '24px', height: '24px' }} />
+                <FaCircleCheck />
               </div>
             )}
           </div>
@@ -62,11 +62,11 @@ const SettingsPersonalisationTheme = ({
           >
             {theme === 'system' && (
               <div className="settings-theme-icon">
-                <FaCircleCheck style={{ width: '24px', height: '24px' }} />
+                <FaCircleCheck />
               </div>
             )}
-            <div style={{ position: 'absolute', top: '20%', left: '20%' }}>
-              <LiaSyncSolid style={{ width: '36px', height: '36px' }} />
+            <div className="settings-theme-system-icon">
+              <LiaSyncSolid />
             </div>
           </div>
         </Tooltip>

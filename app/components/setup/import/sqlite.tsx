@@ -1,3 +1,5 @@
+import '../style.scss';
+
 import { useEffect, useState } from 'react';
 import initSqlJs from 'sql.js';
 import type { QueryExecResult } from 'sql.js';
@@ -279,7 +281,7 @@ const SetupImportSQLite = ({ file }: { file: File }) => {
 
   if (!fileContent) {
     return (
-      <div style={{ padding: '80px 0' }}>
+      <div className="auth-setup-import-loading">
         <Loading maxWidth={false} />
       </div>
     );
@@ -300,31 +302,14 @@ const SetupImportSQLite = ({ file }: { file: File }) => {
           </button>
         ))}
       </div>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-          maxHeight: '400px',
-          overflowY: 'auto',
-          paddingRight: '8px',
-          marginBottom: '16px',
-        }}
-      >
+      <div className="auth-setup-import-list">
         {fileContent[source].map((item: any, index: number) => (
           <div
             key={index}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '2px 8px',
-              border: '2px solid var(--accent-600)',
-              borderRadius: '8px',
-              gap: '2px',
-            }}
+            className="auth-setup-import-item"
           >
             <div>{item?.name || 'Unknown'}</div>
-            <div style={{ color: 'var(--font-light-color)' }}>
+            <div className="auth-setup-import-item-subtitle">
               {typeToText[item?.type as keyof typeof typeToText] ||
                 item?.type ||
                 'Unknown'}

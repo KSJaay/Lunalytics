@@ -86,7 +86,7 @@ const HomeMonitorHeader = ({
     <div className="navigation-header-content">
       {isMobile ? (
         <div
-          style={{ padding: '0 12px 0 6px' }}
+          className="navigation-header-back"
           onClick={() => setActiveMonitor('mobile-reset')}
         >
           <IoArrowBack size={24} />

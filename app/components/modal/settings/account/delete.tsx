@@ -1,4 +1,5 @@
 import './avatar.scss';
+import '../styles.scss';
 
 // import dependencies
 import { toast } from 'react-toastify';
@@ -79,21 +80,14 @@ const SettingsAccountDeleteModal = ({
       <Input
         id="settings-delete-account-confirm"
         title={
-          <div style={{ fontWeight: '500', fontSize: '14px' }}>
+          <div className="settings-modal-confirm-label">
             To verify, type{' '}
-            <span style={{ fontWeight: '800' }}>delete account</span> below:
+            <span>delete account</span> below:
           </div>
         }
       />
 
-      <div
-        style={{
-          fontWeight: '500',
-          fontSize: '15px',
-          color: 'var(--red-700)',
-          marginTop: '15px',
-        }}
-      >
+      <div className="settings-modal-warning">
         By continuing, your account will be deleted, along with any access you
         have to Lunalytics.
       </div>

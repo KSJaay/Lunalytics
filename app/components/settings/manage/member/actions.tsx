@@ -45,7 +45,7 @@ const MemberRowActions = ({
             MemberDeclineModal;
           }}
         >
-          <IoMdClose style={{ width: '20px', height: '20px' }} />
+          <IoMdClose className="member-row-action-icon" />
         </div>
         <div
           className={`member-row-body-icon-check ${classes}`}
@@ -58,7 +58,7 @@ const MemberRowActions = ({
             }
           }}
         >
-          <FaCheck style={{ width: '20px', height: '20px' }} />
+          <FaCheck className="member-row-action-icon" />
         </div>
       </>
     );
@@ -76,7 +76,7 @@ const MemberRowActions = ({
           }
         }}
       >
-        <MdEdit style={{ width: '20px', height: '20px' }} />
+        <MdEdit className="member-row-action-icon" />
       </div>
       <div
         id={`decline-${member.displayName}`}
@@ -89,7 +89,7 @@ const MemberRowActions = ({
           }
         }}
       >
-        <FaTrashCan style={{ width: '20px', height: '20px' }} />
+        <FaTrashCan className="member-row-action-icon" />
       </div>
     </>
   );

@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { toast } from 'react-toastify';
 import { Button, Modal } from '@lunalytics/ui';
@@ -57,7 +59,7 @@ const MemberDeclineModal = ({
       size="xs"
     >
       By confirming you will be declining
-      <span style={{ fontWeight: '600' }}> {member.email}</span> request to
+      <span className="settings-modal-member-emphasis"> {member.email}</span> request to
       access the dashboard. Their account will be removed from the database.
     </Modal>
   );

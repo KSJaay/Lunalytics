@@ -41,7 +41,9 @@ const MemberTableRow = ({
 
   const avatarUrl = isImageUrl(member.avatar)
     ? member.avatar
-    : `/icons/${member.avatar}.png`;
+    : !member.avatar
+      ? '/logo.svg'
+      : `/icons/${member.avatar}.png`;
 
   const userAvatar = member.avatar ? (
     <img src={avatarUrl} className="member-row-image" />

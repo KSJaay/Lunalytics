@@ -1,7 +1,9 @@
+import '../styles.scss';
+
 const NotificationIcon = ({ name, icon }: { name: string; icon: string }) => {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-      <img src={`/notifications/${icon}`} style={{ width: '22px' }} />
+    <div className="notification-modal-icon">
+      <img src={`/notifications/${icon}`} className="notification-modal-icon-image" />
       <div>{name}</div>
     </div>
   );

@@ -1,3 +1,5 @@
+import './styles.scss';
+
 import { observer } from 'mobx-react-lite';
 import { FaTrashCan } from 'react-icons/fa6';
 import { Button, Input } from '@lunalytics/ui';
@@ -26,7 +28,7 @@ const StatusConfigureSettings = () => {
           <div className="scc-title">Name and homepage</div>
         </div>
 
-        <div style={{ gap: '12px' }}>
+        <div className="sc-settings-name">
           <div>
             <label className="input-label" id={`text-input-label-status-url`}>
               Status Page URL
@@ -38,40 +40,21 @@ const StatusConfigureSettings = () => {
             </div>
 
             <div
-              className="text-input-container"
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
+              className="text-input-container sc-settings-url"
             >
               <div
-                className="text-input"
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  borderTopRightRadius: '0px',
-                  borderBottomRightRadius: '0px',
-                  color: 'var(--font-light-color)',
-                  width: 'fit-content',
-                  backgroundColor: 'var(--accent-700)',
-                }}
+                className="text-input sc-settings-url-prefix"
               >
                 /status/
               </div>
               <input
                 type="text"
-                className="text-input"
+                className="text-input sc-settings-url-input"
                 id={'status-url'}
                 tabIndex={0}
                 value={settings.url}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   changeValues({ url: e.target.value });
-                }}
-                style={{
-                  borderTopLeftRadius: '0px',
-                  borderBottomLeftRadius: '0px',
                 }}
               />
             </div>
@@ -110,20 +93,10 @@ const StatusConfigureSettings = () => {
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
-          }}
-        >
+        <div className="sc-settings-domains">
           {Array.from({ length: domainSize }).map((_, index) => (
             <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr auto',
-                gap: '12px',
-              }}
+              className="sc-settings-domain"
               key={index}
             >
               <Input
@@ -139,21 +112,12 @@ const StatusConfigureSettings = () => {
                     ],
                   });
                 }}
-                style={{ flex: 1 }}
+                className="sc-settings-domain-input"
                 fullWidth
               />
 
               <div
-                style={{
-                  cursor: 'pointer',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  display: 'flex',
-                  borderRadius: 'var(--radius-md)',
-                  transition: 'var(--transition-base)',
-                  backgroundColor: 'var(--accent-800)',
-                  aspectRatio: '1 / 1',
-                }}
+                className="sc-settings-domain-delete"
                 onClick={() => {
                   changeValues({
                     customDomains: domains.filter((_, i) => i !== index),
@@ -179,12 +143,7 @@ const StatusConfigureSettings = () => {
       <div className="scc-block">
         <div className="scc-title">Toggle settings</div>
 
-        <div
-          style={{
-            display: 'grid',
-            gap: '16px',
-          }}
-        >
+        <div className="sc-settings-toggles">
           <Switch
             label="Publicly available"
             shortDescription="Should the status page be visible users who are not signed into the application."

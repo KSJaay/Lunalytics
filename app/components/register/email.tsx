@@ -48,11 +48,7 @@ const RegisterEmailForm = ({
       <div className="auth-form-footer">
         Already have an account?{' '}
         <a
-          style={{
-            fontWeight: 'bold',
-            color: 'var(--primary-500)',
-            textDecoration: 'underline',
-          }}
+          className="auth-form-footer-link"
           href="/login"
           id="register-email-login-link"
         >

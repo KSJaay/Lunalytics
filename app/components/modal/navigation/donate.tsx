@@ -1,3 +1,5 @@
+import './styles.scss';
+
 // import dependencies
 import { Button, Modal } from '@lunalytics/ui';
 
@@ -29,7 +31,7 @@ const NavigationDonateModal = ({ closeModal }: NavigationDonateModalProps) => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div className="navigation-left-support-prices">
             <div className="navigation-left-support-price">
               <div className="navigation-left-support-price-title">
                 Full Supporter
@@ -45,13 +47,7 @@ const NavigationDonateModal = ({ closeModal }: NavigationDonateModalProps) => {
               </Button>
             </div>
             <div className="navigation-left-support-price">
-              <div
-                style={{
-                  fontSize: 'var(--font-2xl)',
-                  fontWeight: 600,
-                  paddingBottom: '4px',
-                }}
-              >
+              <div className="navigation-left-support-price-title">
                 Limited Supporter
               </div>
               <div className="navigation-left-support-price-subtitle">$25</div>

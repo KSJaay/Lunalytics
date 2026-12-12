@@ -42,10 +42,9 @@ const GridItem = ({
         <img
           src={item.u}
           alt={item.n}
-          style={{ width: '40px', height: '40px' }}
-          className="monitor-select-icon"
+          className="monitor-select-icon monitor-icon-select-image"
         />
-        <div style={{ textAlign: 'center' }}>{item.n}</div>
+        <div className="monitor-icon-select-name">{item.n}</div>
       </div>
     );
   }
@@ -68,10 +67,9 @@ const GridItem = ({
         <img
           src={`https://cdn.jsdelivr.net/gh/selfhst/icons/${item.f}/${item.u}.${item.f}`}
           alt={item.n}
-          style={{ width: '40px', height: '40px' }}
-          className="monitor-select-icon"
+          className="monitor-select-icon monitor-icon-select-image"
         />
-        <div style={{ textAlign: 'center' }}>{item.n}</div>
+        <div className="monitor-icon-select-name">{item.n}</div>
       </div>
     );
   }
@@ -95,13 +93,8 @@ const MonitorIconGrid = ({ customIcons, icons, handleInput }: GridProps) => {
       columnWidth={100}
       rowCount={Math.ceil(allIcons.length / limit)}
       rowHeight={100}
-      style={{
-        width: 500,
-        height: 350,
-        overflowX: 'hidden',
-        marginTop: '20px',
-        gap: '10px',
-      }}
+      className="monitor-icon-select-grid"
+      style={{ overflowX: 'hidden' }}
     />
   );
 };

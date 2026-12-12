@@ -1,0 +1,57 @@
+.sc-settings-name {
+  gap: 12px;
+}
+
+.sc-settings-url {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-input.sc-settings-url-prefix {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  color: var(--font-light-color);
+  width: fit-content;
+  background-color: var(--accent-700);
+}
+
+.text-input.sc-settings-url-input {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.sc-settings-domains {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sc-settings-domain {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.sc-settings-domain-input .luna-input {
+  flex: 1;
+}
+
+.sc-settings-domain-delete {
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border-radius: var(--radius-md);
+  transition: var(--transition-base);
+  background-color: var(--accent-800);
+  aspect-ratio: 1 / 1;
+}
+
+.sc-settings-toggles {
+  display: grid;
+  gap: 16px;
+}

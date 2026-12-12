@@ -31,7 +31,7 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
   const { status } = component;
 
   return (
-    <div style={{ flex: 1 }}>
+    <div className="scl-options-column">
       <div className="sclh-options-title">Service Status</div>
       <div className="sclh-options-list">
         <Switch

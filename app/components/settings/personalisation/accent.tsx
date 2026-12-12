@@ -14,7 +14,7 @@ const SettingsPersonalisationAccent = ({
   return (
     <>
       <div className="settings-subtitle">Accent</div>
-      <div style={{ display: 'flex', gap: '10px' }}>
+      <div className="settings-personalisation-options">
         {colors.map((colorName) => {
           const classes = classNames(
             'settings-accent-container',
@@ -38,7 +38,7 @@ const SettingsPersonalisationAccent = ({
             >
               {color === colorName && (
                 <div className="settings-theme-icon">
-                  <FaCircleCheck style={{ width: '24px', height: '24px' }} />
+                  <FaCircleCheck />
                 </div>
               )}
             </div>

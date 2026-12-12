@@ -35,6 +35,78 @@
   min-height: 0;
   padding: pxToRem(12);
   gap: pxToRem(10);
+
+  &.visible {
+    display: block;
+  }
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.menu-main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 2px solid var(--accent-600);
+  margin-bottom: 12px;
+}
+
+.menu-main-header-button {
+  cursor: pointer;
+}
+
+.menu-main-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+}
+
+.menu-side-panel {
+  background-color: var(--accent-900);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-side-title {
+  padding-bottom: 8px;
+  color: var(--font-light-color);
+}
+
+.menu-side-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &.active {
+    background-color: var(--accent-800);
+  }
+}
+
+.menu-side-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 2px solid var(--accent-600);
+}
+
+.menu-side-header-button {
+  cursor: pointer;
+}
+
+.menu-side-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 @include tablet {

@@ -1,3 +1,5 @@
+import './styles.scss';
+
 // import dependencies
 import {
   AreaChart,
@@ -17,12 +19,11 @@ const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
   const gridColor = 'rgba(255,255,255,0.1)';
 
   return (
-    <ResponsiveContainer style={{ marginLeft: '-16px' }}>
+    <ResponsiveContainer className="status-layout-chart status-layout-chart-area">
       <AreaChart data={heartbeats}>
         <XAxis
           type="category"
           dataKey="time"
-          style={{ fill: 'var(--accent-200)' }}
           tick={{ fontSize: 12 }}
           tickFormatter={(value) => {
             return dayjs(value).format('HH:mm');
@@ -35,9 +36,8 @@ const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
             value: 'respTime (ms)',
             angle: -90,
             position: 'insideLeft',
-            style: { textAnchor: 'middle' },
+            className: 'status-layout-chart-axis-label',
           }}
-          style={{ fill: 'var(--accent-200)' }}
         />
         <CartesianGrid vertical={false} stroke={gridColor} />
         <Tooltip
@@ -49,14 +49,6 @@ const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
             return dayjs(value).format(`DM/MM/YYYY - HH:mm:ss`);
           }}
           separator=": "
-          contentStyle={{
-            backgroundColor: 'var(--accent-800)',
-            border: '1px solid var(--accent-600)',
-            padding: '10px',
-            borderRadius: '5px',
-            fontSize: '0.8rem',
-            color: 'var(--font-color)',
-          }}
         />
         <Area
           type="monotone"

@@ -68,7 +68,7 @@ const SettingsAccountDesktopItem = ({
 
   return (
     <div className={classes}>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div className="settings-account-item-content">
         <div className="settings-account-item-title">{title}</div>
         {!description && (
           <div className="settings-account-item-info">

@@ -51,7 +51,7 @@ const StatusConfigureLayoutHeaderLogo = ({
 
       {showTitle || showLogo ? (
         <div className="sclh-title-handle-button">
-          <PiDotsSixVerticalBold style={{ width: '24px', height: '24px' }} />
+          <PiDotsSixVerticalBold />
         </div>
       ) : null}
     </div>

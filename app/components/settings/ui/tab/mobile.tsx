@@ -1,3 +1,5 @@
+import './tab.scss';
+
 import type { SettingsTabNames } from './desktop';
 
 // import dependencies
@@ -16,11 +18,11 @@ const tabs = (isAdmin: boolean) => [
     items: [
       {
         name: 'Account',
-        icon: <FaUserCircle style={{ width: '25px', height: '25px' }} />,
+        icon: <FaUserCircle />,
       },
       {
         name: 'Appearance',
-        icon: <IoColorPalette style={{ width: '25px', height: '25px' }} />,
+        icon: <IoColorPalette />,
       },
     ],
   },
@@ -30,25 +32,25 @@ const tabs = (isAdmin: boolean) => [
       ? [
           {
             name: 'API Token',
-            icon: <IoKey style={{ width: '25px', height: '25px' }} />,
+            icon: <IoKey />,
           },
           {
             name: 'Manage Team',
-            icon: <FaUsers style={{ width: '25px', height: '25px' }} />,
+            icon: <FaUsers />,
           },
           {
             name: 'About',
-            icon: <IoMdHelpCircle style={{ width: '25px', height: '25px' }} />,
+            icon: <IoMdHelpCircle />,
           },
         ]
       : [
           {
             name: 'Manage Team',
-            icon: <FaUsers style={{ width: '25px', height: '25px' }} />,
+            icon: <FaUsers />,
           },
           {
             name: 'About',
-            icon: <IoMdHelpCircle style={{ width: '25px', height: '25px' }} />,
+            icon: <IoMdHelpCircle />,
           },
         ],
   },
@@ -71,8 +73,8 @@ const SettingsMobileTabs = ({
           onClick={() => handleTabChange(item.name as SettingsTabNames)}
         >
           {item.icon}
-          <div style={{ flex: 1 }}>{item.name}</div>
-          <FaChevronRight style={{ width: '20px', height: '20px' }} />
+          <div className="settings-mobile-tab-label">{item.name}</div>
+          <FaChevronRight className="settings-mobile-tab-arrow" />
         </div>
       );
     });

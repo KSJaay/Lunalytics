@@ -57,14 +57,14 @@ const StatusConfigureLayoutIncidents = ({
             }
           >
             {isMinimized ? (
-              <FiMaximize style={{ width: '20px', height: '20px' }} />
+              <FiMaximize />
             ) : (
-              <FiMinimize style={{ width: '20px', height: '20px' }} />
+              <FiMinimize />
             )}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-            <FaTrashCan style={{ width: '20px', height: '20px' }} />
+            <FaTrashCan />
           </div>
         </div>
 
@@ -94,7 +94,7 @@ const StatusConfigureLayoutIncidents = ({
 
         {!isMinimized && (
           <div className="status-configure-incidents-options">
-            <div style={{ flex: 1 }}>
+            <div className="scl-options-column">
               <Tabs
                 label="Incident color"
                 id="incidents-color"
@@ -116,7 +116,7 @@ const StatusConfigureLayoutIncidents = ({
                 shortDescription="Change the size of the status banner"
               />
             </div>
-            <div style={{ flex: 1 }}>
+            <div className="scl-options-column">
               <Tabs
                 label="Title size"
                 id="incidents-title-size"

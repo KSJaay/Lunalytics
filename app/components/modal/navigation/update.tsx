@@ -1,3 +1,5 @@
+import './styles.scss';
+
 // import dependencies
 import { Button, Modal } from '@lunalytics/ui';
 
@@ -12,45 +14,22 @@ const NavigationUpdateModal = ({
 }: NavigationUpdateModalProps) => {
   return (
     <Modal onClose={closeModal} size="sm" height="sm">
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          height: '100%',
-          gap: '10px',
-        }}
-      >
-        <div style={{ fontSize: 'var(--font-2xl)', fontWeight: 700 }}>
+      <div className="navigation-update-container">
+        <div className="navigation-update-title">
           New Update Available
         </div>
 
-        <div
-          style={{
-            flex: 1,
-            gap: '10px',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: '#44684e',
-              borderRadius: '12px',
-              padding: '10px 0',
-            }}
-          >
-            <img src="/panda/book.png" style={{ width: '200px' }} />
+        <div className="navigation-update-content">
+          <div className="navigation-update-image">
+            <img src="/panda/book.png" />
           </div>
-          <div style={{ fontSize: 'var(--font-lg)' }}>
+          <div className="navigation-update-description">
             Looking at the books here and it looks like we&#39;ve been cooking
-            up update <span style={{ fontWeight: 600 }}>{version}</span> for
+            up update <span className="navigation-update-version">{version}</span> for
             you! Please have a read through our{' '}
             <a
               href="https://github.com/KSJaay/Lunalytics/releases"
-              style={{ color: 'var(--primary-700)' }}
+              className="navigation-update-link"
               target="_blank"
               rel="noreferrer"
             >
@@ -60,14 +39,7 @@ const NavigationUpdateModal = ({
           </div>
         </div>
 
-        <div
-          style={{
-            marginTop: '1rem',
-            marginBottom: '1rem',
-            display: 'flex',
-            justifyContent: 'flex-end',
-          }}
-        >
+        <div className="navigation-update-button">
           <Button
             color="blue"
             variant="flat"

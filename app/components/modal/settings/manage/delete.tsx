@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { toast } from 'react-toastify';
 import { Button, Modal } from '@lunalytics/ui';
@@ -47,7 +49,7 @@ const MemberDeleteModal = ({
       size="xs"
     >
       By confirming you will be removing
-      <span style={{ fontWeight: '600' }}> {member.email}</span> from the
+      <span className="settings-modal-member-emphasis"> {member.email}</span> from the
       accessing the dashboard. Their account will be removed from the database.
     </Modal>
   );

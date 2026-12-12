@@ -44,14 +44,11 @@ const StatusPageMetricsDropdown = ({
 
   return (
     <div className="spm-container">
-      <div style={{ display: 'flex', gap: '12px' }}>
-        <div
-          className="spm-title"
-          style={{ flex: 1, display: 'flex', alignItems: 'center' }}
-        >
+      <div className="spm-dropdown-header">
+        <div className="spm-title spm-dropdown-title">
           {title}
         </div>
-        <div>
+        <div className="spm-dropdown-select">
           <Dropdown.Container
             position="left"
             isOpen={dropdownIsOpen}
@@ -61,7 +58,6 @@ const StatusPageMetricsDropdown = ({
               isOpen={dropdownIsOpen}
               toggleDropdown={toggleDropdown}
               asInput
-              style={{ width: '250px' }}
             >
               <div className="status-page-metrics-dropdown-trigger">
                 {activeMonitor?.name}

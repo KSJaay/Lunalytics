@@ -47,13 +47,7 @@ const MonitorConfigureDockerModal = ({
     <>
       {pageId === 'basic' ? (
         <div>
-          <div
-            style={{
-              display: 'grid',
-              gap: '16px',
-              gridTemplateColumns: '1fr auto',
-            }}
-          >
+          <div className="monitor-configure-docker-search">
             <Input
               id="input-socket-path"
               title={'Socket Path'}
@@ -66,15 +60,7 @@ const MonitorConfigureDockerModal = ({
               placeholder="/var/run/docker.sock"
               subtitle="The socket path to the Docker daemon. For example: /var/run/docker.sock"
             />
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'center',
-                height: '100%',
-                paddingBottom: '4px',
-              }}
-            >
+            <div className="monitor-configure-docker-search-button">
               <Button onClick={onSearch}>
                 <MdSearch size={20} />
                 <div>Search</div>
@@ -83,18 +69,15 @@ const MonitorConfigureDockerModal = ({
           </div>
 
           {isLoading ? (
-            <Loading
-              style={{ width: '100%', height: '100%', margin: '50px 0' }}
-            />
+            <Loading className="loading max-width monitor-configure-docker-loading" />
           ) : null}
           {isError || !containers?.length ? (
-            <div style={{ margin: '25px 0' }}>
+            <div className="monitor-configure-docker-error">
               <Alert
                 status="error"
                 description="Unable to find any Docker containers. Please make sure the Docker daemon is running and you have the necessary permissions to access it."
                 title="Missing Containers"
                 variant="border"
-                style={{ backgroundColor: 'var(--accent-900)' }}
               />
             </div>
           ) : null}
@@ -103,7 +86,7 @@ const MonitorConfigureDockerModal = ({
               <div className="monitor-configure-docker-header">
                 <div>Container Name</div>
                 <div>Image</div>
-                <div style={{ textAlign: 'right', paddingRight: '12px' }}>
+                <div className="monitor-configure-docker-header-actions">
                   Actions
                 </div>
               </div>
@@ -125,21 +108,12 @@ const MonitorConfigureDockerModal = ({
                         {container.platform}
                       </div>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <div className="monitor-configure-docker-item-image">
                       {container.image}
                     </div>
-                    <div
-                      style={{ display: 'flex', justifyContent: 'flex-end' }}
-                    >
+                    <div className="monitor-configure-docker-item-actions">
                       {inputs.url === container.name ? (
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            color: 'var(--green-700)',
-                            paddingRight: '8px  ',
-                          }}
-                        >
+                        <div className="monitor-configure-docker-item-selected">
                           Selected
                         </div>
                       ) : (
@@ -179,16 +153,7 @@ const MonitorConfigureDockerModal = ({
       ) : null}
 
       {pageId === 'advanced' ? (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 'var(--font-xl)',
-            color: 'var(--font-light-color)',
-            fontWeight: 500,
-          }}
-        >
+        <div className="monitor-configure-advanced-empty">
           Nothing to see here, maybe there will be more stuff here in the future
         </div>
       ) : null}

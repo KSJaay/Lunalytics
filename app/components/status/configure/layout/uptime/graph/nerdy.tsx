@@ -65,21 +65,9 @@ const StatusUptimeNerdyGraph = ({
       </div>
       <div className="sung-footer">
         <div>90 days ago</div>
-        <div
-          style={{
-            flex: 1,
-            backgroundColor: 'var(--accent-600)',
-            height: '2px',
-          }}
-        ></div>
+        <div className="sung-footer-line"></div>
         <div>100% uptime</div>
-        <div
-          style={{
-            flex: 1,
-            backgroundColor: 'var(--accent-600)',
-            height: '2px',
-          }}
-        ></div>
+        <div className="sung-footer-line"></div>
         <div>Today</div>
       </div>
     </div>

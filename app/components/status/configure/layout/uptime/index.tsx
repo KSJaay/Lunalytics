@@ -101,26 +101,20 @@ const StatusConfigureLayoutUptime = ({
             }
           >
             {isMinimized ? (
-              <FiMaximize style={{ width: '20px', height: '20px' }} />
+              <FiMaximize />
             ) : (
-              <FiMinimize style={{ width: '20px', height: '20px' }} />
+              <FiMinimize />
             )}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-            <FaTrashCan style={{ width: '20px', height: '20px' }} />
+            <FaTrashCan />
           </div>
         </div>
 
         <div className={graphClass}>
           {graphTitle && (
-            <div
-              style={{
-                fontSize: 'var(--font-2xl)',
-                fontWeight: '700',
-                paddingLeft: '4px',
-              }}
-            >
+            <div className="scl-uptime-title">
               {graphTitle}
             </div>
           )}
@@ -177,7 +171,7 @@ const StatusConfigureLayoutUptime = ({
 
         {!isMinimized && (
           <div className="sclh-content">
-            <div style={{ flex: 1 }}>
+            <div className="scl-options-column">
               <Input
                 title="Title"
                 placeholder="Monitors"

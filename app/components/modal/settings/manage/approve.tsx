@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
@@ -59,9 +61,9 @@ const MemberApproveModal = ({
       size="xs"
     >
       By continuing you will be allowing{' '}
-      <span style={{ fontWeight: '600' }}>{member.email} </span> to{' '}
-      <span style={{ fontWeight: '600' }}>access</span> the dashboard. The user
-      will have access to view the monitors.
+      <span className="settings-modal-member-emphasis">{member.email} </span> to{' '}
+      <span className="settings-modal-member-emphasis">access</span> the
+      dashboard. The user will have access to view the monitors.
     </Modal>
   );
 };

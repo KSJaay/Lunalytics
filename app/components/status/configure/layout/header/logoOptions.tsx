@@ -32,7 +32,7 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
   const { title } = component;
 
   return (
-    <div style={{ flex: 1 }}>
+    <div className="scl-options-column">
       <div className="sclh-options-title">Title & Logo</div>
       <div className="sclh-options-list">
         <Switch

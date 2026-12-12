@@ -1,3 +1,5 @@
+import './styles.scss';
+
 // import dependencies
 import {
   AreaChart,
@@ -36,12 +38,11 @@ const StatusLayoutLineChart = ({
     .reverse();
 
   return (
-    <ResponsiveContainer style={{ marginLeft: '16px' }}>
+    <ResponsiveContainer className="status-layout-chart status-layout-chart-line">
       <AreaChart data={data}>
         <XAxis
           type="category"
           dataKey="time"
-          style={{ fill: 'var(--accent-200)' }}
           tick={{ fontSize: 12 }}
           tickFormatter={(value) => {
             return dayjs(value).format('HH:mm');
@@ -50,7 +51,6 @@ const StatusLayoutLineChart = ({
           interval="preserveStartEnd"
         />
         <YAxis
-          style={{ fill: 'var(--accent-200)' }}
           orientation="right"
           axisLine={false}
           tickLine={false}
@@ -66,14 +66,6 @@ const StatusLayoutLineChart = ({
             return dayjs(value).format(`DD/MM/YYYY - HH:mm:ss`);
           }}
           separator=": "
-          contentStyle={{
-            backgroundColor: 'var(--accent-900)',
-            border: '1px solid var(--accent-700)',
-            padding: '10px',
-            borderRadius: '5px',
-            fontSize: '0.8rem',
-            color: 'var(--font-color)',
-          }}
         />
         <Area
           type="monotone"

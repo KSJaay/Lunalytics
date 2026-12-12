@@ -1,3 +1,5 @@
+import '../delete.scss';
+
 // import dependencies
 import { Button, Modal } from '@lunalytics/ui';
 
@@ -36,11 +38,11 @@ const StatusDeleteModal = ({
       size="xs"
     >
       By continuing you will be deleting{' '}
-      <span style={{ fontWeight: '600', color: 'var(--primary-700)' }}>
+      <span className="modal-delete-name">
         {title} status page
       </span>{' '}
       , along with all data related with this status page.{' '}
-      <span style={{ fontWeight: '600' }}>This action cannot be undone.</span>
+      <span className="modal-delete-warning">This action cannot be undone.</span>
     </Modal>
   );
 };

@@ -58,7 +58,7 @@ const MonitorParentSelect = ({
               >
                 <img
                   src={monitor?.icon?.url}
-                  style={{ width: '20px', height: '20px' }}
+                  className="monitor-parent-select-icon"
                 />
                 {monitor.name}
               </Dropdown.Item>

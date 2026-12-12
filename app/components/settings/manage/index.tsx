@@ -30,8 +30,7 @@ const ManageTeam = () => {
   if (isLoading) {
     return (
       <div
-        style={{ overflow: 'auto' }}
-        className="settings-account-container"
+        className="settings-account-container settings-account-loading"
         id="manage"
       />
     );
@@ -39,8 +38,7 @@ const ManageTeam = () => {
 
   return (
     <div
-      style={{ overflowY: 'auto', overflowX: 'hidden' }}
-      className="settings-account-container"
+      className="settings-account-container settings-account-scroll"
       id="manage"
     >
       {/* <div className="sat-header">
@@ -68,14 +66,7 @@ const ManageTeam = () => {
       </div> */}
 
       {hasPermission(MemberPermissionBits.CREATE_INVITE) ? (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            alignItems: 'center',
-            paddingBottom: '15px',
-          }}
-        >
+        <div className="settings-create-action settings-create-action-centered">
           <Button
             variant="flat"
             color="primary"

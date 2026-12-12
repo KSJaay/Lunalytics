@@ -58,16 +58,10 @@ const SettingsAccountAvatar = () => {
     <div className="settings-account-avatar-container">
       {userAvatar}
       <div className="settings-account-avatar-info">
-        <div
-          style={{
-            fontSize: '24px',
-            fontWeight: 'bold',
-            wordBreak: 'break-all',
-          }}
-        >
+        <div className="settings-account-avatar-name">
           {displayName}
         </div>
-        <div style={{ fontSize: '18px' }}>
+        <div className="settings-account-avatar-role">
           {userPermissionNames[permission]}
         </div>
       </div>

@@ -77,40 +77,21 @@ const Menu = observer(
               />
             )}
             <div
-              className="menu-main-content"
-              style={{
-                display: isMobileWindow && !activeItem ? 'none' : 'block',
-              }}
+              className={`menu-main-content ${isMobileWindow && !activeItem ? 'hidden' : 'visible'}`}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '10px 6px',
-                  borderBottom: '2px solid var(--accent-600)',
-                  marginBottom: '12px',
-                }}
-              >
+              <div className="menu-main-header">
                 {isMobileWindow ? (
-                  <div onClick={backButton} style={{ cursor: 'pointer' }}>
+                  <div onClick={backButton} className="menu-main-header-button">
                     <IoArrowBack size={20} />
                   </div>
                 ) : null}
                 {activeItem?.title || 'Select an item'}
-                <div onClick={closeSettings} style={{ cursor: 'pointer' }}>
+                <div onClick={closeSettings} className="menu-main-header-button">
                   <IoMdClose size={20} />
                 </div>
               </div>
 
-              <div
-                style={{
-                  flex: 1,
-                  minHeight: 0,
-                  overflowY: 'auto',
-                  display: 'flex',
-                }}
-              >
+              <div className="menu-main-body">
                 <ActiveComponent />
               </div>
             </div>

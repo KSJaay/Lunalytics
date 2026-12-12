@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { useState } from 'react';
 import { toast } from 'react-toastify';
@@ -73,27 +75,17 @@ const MemberPermissionsModal = ({
       onClose={onClose}
       size="md"
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="settings-modal-permissions">
         <div>
           <div className="input-label">User Permissions</div>
           <div className="input-short-description">
             Permissions are used to restrict what the user can access.
           </div>
-          <div
-            style={{
-              gap: '10px',
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '15px 0 20px 0',
-            }}
-          >
+          <div className="settings-modal-permissions-list">
             {permissionsWithDescription.map((permission) => (
               <div
                 key={permission.title}
-                style={{
-                  borderBottom: '1px solid var(--accent-700)',
-                  paddingBottom: '10px',
-                }}
+                className="settings-modal-permissions-item"
               >
                 <SwitchWithText
                   key={permission.title}
