@@ -46,6 +46,13 @@ const handleRegister = async (
     toast.success('You have been successfully registered!');
 
     if (query.status === 201) {
+      const redirect_url = sessionStorage.getItem('redirect_url');
+
+      if (redirect_url) {
+        sessionStorage.removeItem('redirect_url');
+        return navigate(redirect_url);
+      }
+
       return navigate('/home');
     }
 

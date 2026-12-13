@@ -15,13 +15,7 @@ const WorkspaceSelectPage = () => {
 
   const { data, isLoading } = useFetch({
     url: '/api/user/workspaces',
-    onFailure: (error: any) => {
-      if (error.response && error.response.status === 401) {
-        return navigate('/login');
-      }
-
-      return navigate('/error');
-    },
+    onFailure: () => navigate('/error'),
   });
 
   if (isLoading) {

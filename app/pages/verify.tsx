@@ -18,6 +18,13 @@ const Verify = () => {
         return toast.error('Your account has not been verified yet.');
       }
 
+      const redirectUrl = sessionStorage.getItem('redirect_url');
+
+      if (redirectUrl) {
+        sessionStorage.removeItem('redirect_url');
+        return navigate(redirectUrl);
+      }
+
       return navigate('/home');
     } catch (error) {
       console.log(error);
