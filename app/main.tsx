@@ -17,6 +17,7 @@ import WorkspaceJoinPage from './pages/workspace/join';
 import WorkspaceSelectPage from './pages/workspace/select';
 import WorkspacePrefetcher from './routes/workspacePrefetcher';
 import SetupImport from './pages/setupImport';
+import WorkspaceSelector from './routes/workspaceSelector';
 
 const Home = React.lazy(() => import('./pages/home'));
 const Settings = React.lazy(() => import('./pages/settings'));
@@ -152,7 +153,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               path="/workspace/create"
               element={
                 <React.Suspense fallback={<Loading />}>
-                  <WorkspaceCreatePage />
+                  <WorkspaceSelector>
+                    <WorkspaceCreatePage />
+                  </WorkspaceSelector>
                 </React.Suspense>
               }
             />
@@ -160,7 +163,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               path="/workspace/join"
               element={
                 <React.Suspense fallback={<Loading />}>
-                  <WorkspaceJoinPage />
+                  <WorkspaceSelector>
+                    <WorkspaceJoinPage />
+                  </WorkspaceSelector>
                 </React.Suspense>
               }
             />
@@ -168,7 +173,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               path="/workspace/select"
               element={
                 <React.Suspense fallback={<Loading />}>
-                  <WorkspaceSelectPage />
+                  <WorkspaceSelector>
+                    <WorkspaceSelectPage />
+                  </WorkspaceSelector>
                 </React.Suspense>
               }
             />
