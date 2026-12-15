@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { toast } from 'react-toastify';
 import { Button, Modal } from '@lunalytics/ui';
@@ -9,9 +11,13 @@ import { createPostRequest } from '../../../../services/axios';
 const MemberDeleteModal = ({
   member,
   onClose,
+  onSuccess,
+  applicationUser = false,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: () => void;
+  applicationUser?: boolean;
 }) => {
   const { removeUser } = useTeamContext();
 
@@ -21,13 +27,13 @@ const MemberDeleteModal = ({
         email: member.email,
       });
 
-      removeUser(member.email);
+      if (onSuccess) onSuccess();
+      else removeUser(member.email);
 
       toast.success('User has been removed successfully.');
       onClose();
-    } catch (error) {
-      console.log(error);
-      toast.error("Error declining user's request.");
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || "Error removing user.");
     }
   };
 
@@ -47,8 +53,9 @@ const MemberDeleteModal = ({
       size="xs"
     >
       By confirming you will be removing
-      <span style={{ fontWeight: '600' }}> {member.email}</span> from the
-      accessing the dashboard. Their account will be removed from the database.
+      <span className="settings-modal-member-emphasis"> {member.email}</span> from the
+      application. Their account will be removed from the database.
+      {applicationUser && ' Their workspace memberships and API tokens will also be removed.'}
     </Modal>
   );
 };

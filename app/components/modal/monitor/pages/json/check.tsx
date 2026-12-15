@@ -45,13 +45,13 @@ const MonitorJsonQueryCheck = ({
           href="https://jsonata.org/"
           target="_blank"
           rel="noreferrer"
-          style={{ color: 'var(--primary-700)' }}
+          className="monitor-json-check-link"
         >
           jsonata
         </a>{' '}
         syntax to check the response body.
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="monitor-json-check-inputs">
         <Input
           id="http-json-key-input"
           placeholder="$.body.name"

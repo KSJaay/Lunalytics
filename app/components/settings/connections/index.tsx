@@ -27,13 +27,12 @@ const SettingsAuthentication = () => {
 
   return (
     <div
-      style={{ overflowY: 'auto', overflowX: 'hidden' }}
-      className="settings-account-container"
+      className="settings-account-container settings-account-scroll"
       id="manage"
     >
       <div className="sat-header">
-        <div style={{ flex: 1 }}>
-          <div className="settings-subtitle" style={{ margin: '0px' }}>
+        <div className="settings-header-content">
+          <div className="settings-subtitle settings-header-subtitle">
             Connections
           </div>
           <div className="sat-subheader">

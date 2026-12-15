@@ -26,6 +26,13 @@ const handleLogin = async (
     });
 
     if (query.status === 200) {
+      const redirect_url = sessionStorage.getItem('redirect_url');
+
+      if (redirect_url) {
+        sessionStorage.removeItem('redirect_url');
+        return navigate(redirect_url);
+      }
+
       return navigate('/workspace/select');
     }
   } catch (error: any) {

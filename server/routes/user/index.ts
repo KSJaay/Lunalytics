@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import initialiseBaseRoute from './base.js';
-import initialiseExistsRoute from './exists.js';
 import initialiseWorkspacesRoute from './workspaces.js';
 import initialiseConnectionsRoute from './connections.js';
 import initialiseUpdateAvatarRoute from './update-avatar.js';
@@ -19,7 +18,6 @@ import initialiseTransferOwnershipRoute from './transfer-ownership.js';
 const userRouter = Router();
 
 initialiseBaseRoute(userRouter);
-initialiseExistsRoute(userRouter);
 initialiseWorkspacesRoute(userRouter);
 initialiseConnectionsRoute(userRouter);
 initialiseUpdateAvatarRoute(userRouter);

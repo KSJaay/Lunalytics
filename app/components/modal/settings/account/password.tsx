@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { useState } from 'react';
 import { Button, Input, Modal } from '@lunalytics/ui';
@@ -116,9 +118,9 @@ const SettingsAccountPasswordModal = ({
             }
           >
             {values.showPassword ? (
-              <IoMdEyeOff style={{ width: '25px', height: '25px' }} />
+              <IoMdEyeOff className="settings-modal-password-icon" />
             ) : (
-              <IoMdEye style={{ width: '25px', height: '25px' }} />
+              <IoMdEye className="settings-modal-password-icon" />
             )}
           </div>
         }
@@ -142,9 +144,9 @@ const SettingsAccountPasswordModal = ({
             }
           >
             {values.showNewPassword ? (
-              <IoMdEyeOff style={{ width: '25px', height: '25px' }} />
+              <IoMdEyeOff className="settings-modal-password-icon" />
             ) : (
-              <IoMdEye style={{ width: '25px', height: '25px' }} />
+              <IoMdEye className="settings-modal-password-icon" />
             )}
           </div>
         }

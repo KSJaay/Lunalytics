@@ -1,3 +1,28 @@
+.notification-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.notification-modal-actions-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.notification-modal-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notification-modal-icon-image {
+  width: 22px;
+}
+
+.notification-modal-platform-icon {
+  width: 20px;
+}
+
 .json-format {
   white-space: pre;
   font-family: Consolas, monospace;

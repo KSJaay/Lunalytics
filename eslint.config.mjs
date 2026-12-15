@@ -37,4 +37,15 @@ export default [
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
+  {
+    files: ['test/e2e/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.mocha,
+        ...globals.chai,
+        Cypress: 'readonly',
+        cy: 'readonly',
+      },
+    },
+  },
 ];

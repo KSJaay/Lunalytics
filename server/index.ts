@@ -58,6 +58,7 @@ const init = async () => {
     .use(express.json())
     .use(express.urlencoded({ extended: true }))
     .disable('x-powered-by')
+    .set('query parser', 'extended')
     .set('trust proxy', trustProxy ?? false)
     .use(cookieParser())
     .use(isDemo)

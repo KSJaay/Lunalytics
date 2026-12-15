@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
@@ -144,16 +146,16 @@ const SettingsAuthenticationConfigureModal = ({
         iconRight={
           <div onClick={() => setShowPassword((prev) => !prev)}>
             {showPassword ? (
-              <IoMdEyeOff style={{ width: '25px', height: '25px' }} />
+              <IoMdEyeOff className="settings-modal-password-icon" />
             ) : (
-              <IoMdEye style={{ width: '25px', height: '25px' }} />
+              <IoMdEye className="settings-modal-password-icon" />
             )}
           </div>
         }
         isRequired
       />
 
-      <div style={{ margin: '20px 0 10px 0' }}>
+      <div className="settings-modal-authentication-redirect">
         <Alert
           status="warning"
           title="Redirect URL"

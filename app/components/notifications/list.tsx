@@ -18,7 +18,7 @@ const NotificationList = ({
     useNotificationContext();
 
   if (!notifications || !notifications?.length) {
-    return <div style={{ flex: 1 }}></div>;
+    return <div className="navigation-list-empty"></div>;
   }
 
   return (
@@ -40,7 +40,7 @@ const NotificationList = ({
                 src={`/notifications/${
                   notificationsIcons[notification.platform]?.icon
                 }`}
-                style={{ width: '40px', height: '40px' }}
+                className="navigation-notification-icon"
               />
             </div>
             <div className="content">

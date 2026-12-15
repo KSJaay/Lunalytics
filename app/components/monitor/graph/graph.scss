@@ -10,6 +10,24 @@
   padding: 1rem 1.75rem;
 }
 
+.monitor-chart-content .recharts-cartesian-axis-tick-labels {
+  fill: var(--accent-200);
+}
+
+.monitor-chart-axis-label {
+  text-anchor: middle;
+}
+
+.monitor-chart-content .recharts-default-tooltip {
+  // Recharts applies its default background, border and padding inline.
+  background-color: var(--accent-800) !important;
+  border: 1px solid var(--accent-600) !important;
+  padding: 10px !important;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  color: var(--font-color);
+}
+
 .monitor-chart-container {
   background-color: var(--accent-800);
   border-radius: pxToRem(16);
@@ -28,6 +46,11 @@
 
 .monitor-chart-dropdown-container {
   display: none;
+}
+
+.monitor-chart-dropdown-icon {
+  width: 25px;
+  height: 25px;
 }
 
 // monitor-chart-graph-ping > mcgp

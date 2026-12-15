@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { createRoute } from '../../utils/createRoute.js';
 import { fetchApplicationUsers } from '../../database/queries/admin.js';
+import { userHasPermission } from '../../middleware/hasPermission.js';
+import { UserPermissionBits } from '../../../shared/permissions/bitFlags.js';
 
 const initialiseRoute = (router: Router) => {
   createRoute(router, {
@@ -14,6 +16,7 @@ const initialiseRoute = (router: Router) => {
     validations: {},
     responses: [],
     middlewares: [
+      userHasPermission(UserPermissionBits.MANAGE_TEAM),
       async (_request, response) => {
         const users = await fetchApplicationUsers();
 

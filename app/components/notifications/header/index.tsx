@@ -81,7 +81,7 @@ const HomeNotificationHeader = ({
     <div className="navigation-header-content">
       {isMobile ? (
         <div
-          style={{ padding: '0 12px 0 6px' }}
+          className="navigation-header-back"
           onClick={() => setActiveNotification('mobile-reset')}
         >
           <IoArrowBack size={24} />
@@ -121,7 +121,7 @@ const HomeNotificationHeader = ({
                 )
               }
             >
-              <FaTrashCan style={{ width: '20px', height: '20px' }} />
+              <FaTrashCan className="navigation-header-action-icon" />
             </div>
           </>
         ) : null}

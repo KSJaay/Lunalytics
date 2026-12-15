@@ -22,6 +22,29 @@
   padding-left: 8px;
 }
 
+.spm-dropdown-header {
+  display: flex;
+  gap: 12px;
+}
+
+.spm-dropdown-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.spm-dropdown-select .dropdown-trigger {
+  width: 250px;
+}
+
+.spm-graph-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--font-lg);
+  color: var(--font-light-color);
+}
+
 .spm-graph {
   padding: 8px 8px 8px 0;
   height: 140px;

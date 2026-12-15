@@ -10,7 +10,7 @@ const StatusPageList = ({ statusPages }) => {
   const { activeStatusPage, setActiveStatusPage } = useStatusContext();
 
   if (!statusPages || statusPages.length === 0) {
-    return <div style={{ flex: 1 }}></div>;
+    return <div className="navigation-list-empty"></div>;
   }
 
   return (

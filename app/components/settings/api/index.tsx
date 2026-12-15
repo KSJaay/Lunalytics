@@ -32,8 +32,7 @@ const ManageApiTokens = () => {
 
   return (
     <div
-      style={{ overflowY: 'auto', overflowX: 'hidden' }}
-      className="settings-account-container"
+      className="settings-account-container settings-account-scroll"
       id="manage"
     >
       {/* <div className="sat-header">
@@ -58,13 +57,7 @@ const ManageApiTokens = () => {
         </div>
       </div> */}
 
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          paddingBottom: '15px',
-        }}
-      >
+      <div className="settings-create-action">
         <Button
           id="settings-api-create-token-button"
           variant="flat"
@@ -80,7 +73,7 @@ const ManageApiTokens = () => {
       {!allTokens?.length ? (
         <div className="content-empty">
           <div className="content-empty-icon">
-            <IoKey style={{ width: '64px', height: '64px' }} />
+            <IoKey className="settings-empty-icon" />
           </div>
           <div className="content-empty-text">No tokens found</div>
         </div>

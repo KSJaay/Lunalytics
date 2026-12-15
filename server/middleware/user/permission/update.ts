@@ -20,7 +20,11 @@ const permissionUpdateMiddleware = async (
       return response.status(400).send({ message: 'Email is required' });
     }
 
-    if (!permission || !isValidBitFlags(permission)) {
+    if (
+      typeof permission !== 'number' ||
+      !Number.isInteger(permission) ||
+      !isValidBitFlags(permission)
+    ) {
       return response
         .status(400)
         .send({ message: 'Invalid permission format' });

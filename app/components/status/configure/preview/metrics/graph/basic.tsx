@@ -23,15 +23,7 @@ const StatusPageMetricsBasicGraph = ({
           <div className="spmb-title">{title}</div>
         </div>
         <div className="spm-graph">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              fontSize: 'var(--font-lg)',
-              color: 'var(--font-light-color)',
-            }}
-          >
+          <div className="spm-graph-empty">
             No heartbeats available
           </div>
         </div>

@@ -16,14 +16,10 @@ const SettingsProviderAuthentication = ({ integration }) => {
 
   return (
     <div className="settings-auth-provider" key={integration.id}>
-      <div style={{ padding: '12px' }}>
+      <div className="settings-auth-provider-icon">
         <img
           src={integration.icon}
-          style={{
-            backgroundColor:
-              integration.name === 'GitHub' ? 'var(--white)' : undefined,
-          }}
-          className="settings-auth-provider-img"
+          className={`settings-auth-provider-img${integration.name === 'GitHub' ? ' github' : ''}`}
         />
       </div>
       <div className="settings-auth-provider-title">{integration.name}</div>

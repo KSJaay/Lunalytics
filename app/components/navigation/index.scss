@@ -93,6 +93,20 @@
       overflow: hidden;
     }
 
+    .navigation-monitor-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        width: 35px;
+      }
+    }
+
+    .navigation-list-empty {
+      flex: 1;
+    }
+
     .pill-container {
       display: flex;
       justify-content: center;
@@ -136,6 +150,19 @@
   display: flex;
   align-items: center;
   padding: 0 1rem;
+}
+
+.navigation-header-content-borderless {
+  border: none;
+}
+
+.navigation-header-back {
+  padding: 0 12px 0 6px;
+}
+
+.navigation-header-action-icon {
+  width: 20px;
+  height: 20px;
 }
 
 .navigation-header-title {

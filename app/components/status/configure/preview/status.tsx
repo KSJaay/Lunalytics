@@ -10,12 +10,10 @@ import {
 } from '../../../icons';
 
 const icons: Record<string, React.ReactNode> = {
-  Operational: <FaCircleCheck style={{ width: '32px', height: '32px' }} />,
-  Maintenance: <FaClock style={{ width: '32px', height: '32px' }} />,
-  Incident: <IoWarning style={{ width: '32px', height: '32px' }} />,
-  Outage: (
-    <RiIndeterminateCircleFill style={{ width: '32px', height: '32px' }} />
-  ),
+  Operational: <FaCircleCheck />,
+  Maintenance: <FaClock />,
+  Incident: <IoWarning />,
+  Outage: <RiIndeterminateCircleFill />,
 };
 
 const statusText: Record<string, string> = {

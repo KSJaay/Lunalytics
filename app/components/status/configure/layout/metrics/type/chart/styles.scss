@@ -1,0 +1,33 @@
+.status-layout-chart-line {
+  margin-left: 16px;
+}
+
+.status-layout-chart-area {
+  margin-left: -16px;
+}
+
+.status-layout-chart .recharts-cartesian-axis-tick-labels {
+  fill: var(--accent-200);
+}
+
+.status-layout-chart-axis-label {
+  text-anchor: middle;
+}
+
+.status-layout-chart .recharts-default-tooltip {
+  // Recharts applies its default background, border and padding inline.
+  padding: 10px !important;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  color: var(--font-color);
+}
+
+.status-layout-chart-area .recharts-default-tooltip {
+  background-color: var(--accent-800) !important;
+  border: 1px solid var(--accent-600) !important;
+}
+
+.status-layout-chart-line .recharts-default-tooltip {
+  background-color: var(--accent-900) !important;
+  border: 1px solid var(--accent-700) !important;
+}

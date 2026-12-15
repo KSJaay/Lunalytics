@@ -72,14 +72,14 @@ const StatusConfigureLayoutHeader = ({
             }
           >
             {isMinimized ? (
-              <FiMaximize style={{ width: '20px', height: '20px' }} />
+              <FiMaximize />
             ) : (
-              <FiMinimize style={{ width: '20px', height: '20px' }} />
+              <FiMinimize />
             )}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-            <FaTrashCan style={{ width: '20px', height: '20px' }} />
+            <FaTrashCan />
           </div>
         </div>
 
@@ -94,7 +94,7 @@ const StatusConfigureLayoutHeader = ({
         </div>
 
         {!isMinimized && (
-          <div style={{ display: 'flex', gap: '50px' }}>
+          <div className="sclh-options">
             <StatusConfigureLayoutHeaderLogoOptions componentId={componentId} />
             <StatusConfigureLayoutHeaderStatusOptions
               componentId={componentId}

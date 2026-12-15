@@ -14,60 +14,42 @@ import { Button, Modal } from '@lunalytics/ui';
 const components = [
   {
     name: 'Header',
-    icon: (size: number) => (
-      <TbLayoutNavbarInactive
-        style={{ width: `${size}px`, height: `${size}px` }}
-      />
-    ),
+    icon: <TbLayoutNavbarInactive />,
     type: 'header',
   },
   {
     name: 'Status',
-    icon: (size: number) => (
-      <PiBroadcast style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <PiBroadcast />,
     type: 'status',
   },
   {
     name: 'Incidents',
-    icon: (size: number) => (
-      <IoWarning style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <IoWarning />,
     type: 'incidents',
   },
   {
     name: 'Uptime',
-    icon: (size: number) => (
-      <FaSignal style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <FaSignal />,
     type: 'uptime',
   },
   {
     name: 'Metrics',
-    icon: (size: number) => (
-      <BsGraphUp style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <BsGraphUp />,
     type: 'metrics',
   },
   {
     name: 'History',
-    icon: (size: number) => (
-      <MdHistory style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <MdHistory />,
     type: 'history',
   },
   {
     name: 'Custom HTML',
-    icon: (size: number) => (
-      <FaHtml5 style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <FaHtml5 />,
     type: 'customHTML',
   },
   {
     name: 'Custom CSS',
-    icon: (size: number) => (
-      <FaCss3Alt style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <FaCss3Alt />,
     type: 'customCSS',
   },
 ];
@@ -120,7 +102,7 @@ const StatusConfigureAddModal = ({
                 setActiveComponent(component.type);
               }}
             >
-              <div className="scma-item-icon">{component.icon(28)}</div>
+              <div className="scma-item-icon">{component.icon}</div>
               <div className="scma-item-name">{component.name}</div>
             </div>
           );

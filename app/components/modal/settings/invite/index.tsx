@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { useState } from 'react';
 import { toast } from 'react-toastify';
@@ -77,7 +79,7 @@ const CreateInviteModal = ({ closeModal }: { closeModal: () => void }) => {
       onClose={closeModal}
       size="md"
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="settings-modal-permissions">
         <CreateInviteMaxUses setMaxUses={setMaxUses} maxUses={maxUses} />
         <CreateInviteExpiry expiryId={expiryId} setExpiryId={setExpiryId} />
 

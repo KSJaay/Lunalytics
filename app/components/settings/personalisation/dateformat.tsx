@@ -16,7 +16,7 @@ const SettingsPersonalisationDateformat = ({
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
 
   return (
-    <div style={{ flex: 1 }}>
+    <div className="settings-personalisation-format">
       <div className="settings-subtitle">Date Format</div>
       <Dropdown.Container
         position="center"

@@ -21,7 +21,7 @@ const StatusConfigureLayoutHistory = ({ componentId, incidents = [] }) => {
 
       <div className="scl-menu">
         <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-          <FaTrashCan style={{ width: '20px', height: '20px' }} />
+          <FaTrashCan />
         </div>
       </div>
 
@@ -29,7 +29,6 @@ const StatusConfigureLayoutHistory = ({ componentId, incidents = [] }) => {
         <StatusConfigureLayoutHistoryList
           incidents={incidents}
           size={3}
-          style={{ maxWidth: '100%' }}
         />
       </div>
     </div>

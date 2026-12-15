@@ -42,7 +42,7 @@ const StatusConfigureMonitor = ({
   return (
     <div className="scm-container">
       <div className="input-label">Monitors</div>
-      <div className="input-short-description" style={{ marginTop: '-12px' }}>
+      <div className="input-short-description scm-description">
         Select monitors to display on the status block.
       </div>
       {!autoAdd && dropdownOptions.length > 0 && (
@@ -77,7 +77,7 @@ const StatusConfigureMonitor = ({
       )}
 
       {!autoAdd && monitors.length > 0 ? (
-        <div style={{ marginTop: '12px' }}>
+        <div className="scm-list">
           {monitors.map((monitorId) => (
             <StatusConfigureMonitorItem
               key={monitorId}

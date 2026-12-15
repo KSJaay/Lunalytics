@@ -3,6 +3,7 @@ import { generateHash, verifyPassword } from '../../utils/hashPassword.js';
 import {
   AuthorizationError,
   ConflictError,
+  MissingDatabaseConnectionError,
 } from '../../../shared/utils/errors.js';
 import { createUserSession } from './session.js';
 import { oldPermsToFlags } from '../../../shared/permissions/oldPermsToFlags.js';
@@ -136,6 +137,7 @@ export const getUserByEmail = async (email: string) => {
       'displayName',
       'avatar',
       'isVerified',
+      'isOwner',
       'created_at',
       'sso',
       'settings',
@@ -205,9 +207,29 @@ export const updateUserAvatar = async (email: string, avatar: string) => {
 export const declineAccess = async (email: string) => {
   const client = await database.connect();
 
-  await client?.('user_session').where({ email }).del();
+  if (!client) throw new MissingDatabaseConnectionError();
 
-  return client?.('user').where({ email }).del();
+  return client.transaction(async (trx) => {
+    const user = await trx('user').where({ email }).first('isOwner');
+    if (!user) throw new AuthorizationError('User does not exist');
+    if (user.isOwner) throw new ConflictError('The application owner cannot be removed.');
+    const ownedWorkspace = await trx('workspace').where({ ownerId: email }).first('id');
+    if (ownedWorkspace) {
+      throw new ConflictError('Transfer workspace ownership before removing this user.');
+    }
+
+    const memberships = await trx('member').where({ email }).select('workspaceId');
+    await trx('member').where({ email }).del();
+    await trx('user_session').where({ email }).del();
+    await trx('api_token').where({ email }).del();
+    await trx('user').where({ email }).del();
+
+    for (const { workspaceId } of memberships) {
+      const count = await trx('member').where({ workspaceId }).count({ count: '*' }).first();
+      if (!count) throw new Error('Could not count workspace members');
+      await trx('workspace').where({ id: workspaceId }).update({ memberCount: Number(count.count) });
+    }
+  });
 };
 
 export const approveAccess = async (email: string) => {
@@ -224,7 +246,7 @@ export const approveAccess = async (email: string) => {
 
 export const updateUserPermission = async (
   email: string,
-  permission: string
+  permission: number
 ) => {
   const client = await database.connect();
   const userExists = await client?.('user').where({ email }).first();

@@ -5,6 +5,23 @@
   margin-bottom: 10px;
 }
 
+.settings-personalisation-options,
+.settings-appearance-preview {
+  display: flex;
+  gap: 10px;
+}
+
+.settings-personalisation-formats {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.settings-personalisation-format,
+.settings-appearance-input {
+  flex: 1;
+}
+
 .settings-appearance-container {
   display: flex;
   flex-direction: column;
@@ -56,6 +73,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  > button {
+    margin-left: 10px;
+  }
 }
 
 .settings-theme {
@@ -87,6 +108,22 @@
   top: -3px;
   right: -3px;
   color: var(--primary-700);
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.settings-theme-system-icon {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 .settings-accent-container {

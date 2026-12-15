@@ -81,7 +81,7 @@ services:
 
 Make sure you have the following applications installed before starting:
 
-- [Nodejs](https://nodejs.org/en/download/) (v22.14.0 or higher)
+- [Node.js](https://nodejs.org/en/download/) (Node 26+)
 - Npm or [Yarn](https://classic.yarnpkg.com/lang/en/docs/install/#windows-stable)
 - [Git](https://git-scm.com/)
 

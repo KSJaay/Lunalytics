@@ -7,7 +7,10 @@ export const fetchApplicationUsers = async () => {
     'displayName',
     'email',
     'avatar',
-    'created_at'
+    'created_at',
+    'isVerified',
+    'isOwner',
+    'permission'
   );
 
   return users || [];

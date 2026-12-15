@@ -6,6 +6,12 @@
   justify-content: space-between;
 }
 
+.checkbox-text {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+
 .checkbox-switch {
   display: flex;
   justify-content: center;

@@ -44,7 +44,7 @@ const IncidentContent = () => {
     <div className="icp-container">
       <IncidentContentHeader incident={incident} />
 
-      <div style={{ marginTop: '-0.5rem' }}>
+      <div className="icp-details">
         <Input
           title="Title"
           subtitle="Breif description (maximum of 100 characters)"

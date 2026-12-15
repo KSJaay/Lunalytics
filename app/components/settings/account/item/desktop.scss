@@ -7,6 +7,11 @@
   margin-bottom: pxToRem(8);
 }
 
+.settings-account-item-content {
+  display: flex;
+  flex-direction: column;
+}
+
 .settings-account-item-buttons {
   display: flex;
   flex-direction: column;

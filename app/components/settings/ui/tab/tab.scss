@@ -45,9 +45,23 @@
   border-bottom: 2px solid var(--accent-800);
   gap: 10px;
 
+  > svg:first-child {
+    width: 25px;
+    height: 25px;
+  }
+
   &:last-child {
     border-bottom: none;
   }
+}
+
+.settings-mobile-tab-label {
+  flex: 1;
+}
+
+.settings-mobile-tab-arrow {
+  width: 20px;
+  height: 20px;
 }
 
 .settings-mobile-tab-title {

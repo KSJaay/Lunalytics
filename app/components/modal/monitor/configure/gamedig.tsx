@@ -75,16 +75,7 @@ const MonitorConfigureGamedigModal = ({
       ) : null}
 
       {pageId === 'advanced' ? (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 'var(--font-xl)',
-            color: 'var(--font-light-color)',
-            fontWeight: 500,
-          }}
-        >
+        <div className="monitor-configure-advanced-empty">
           Nothing to see here, maybe there will be more stuff here in the future
         </div>
       ) : null}

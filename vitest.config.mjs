@@ -16,12 +16,6 @@ export default defineConfig({
     testTimeout: 10_000,
     hookTimeout: 15_000,
     pool: 'threads',
-    poolOptions: {
-      threads: {
-        singleThread: false,
-        isolate: true,
-      },
-    },
     coverage: {
       provider: 'v8',
       include: ['server/**/*.{js,ts}', 'shared/**/*.{js,ts}'],

@@ -17,6 +17,10 @@
   overflow-y: auto;
 }
 
+.sc-page-content {
+  padding: 1rem 1rem 7rem 1rem;
+}
+
 // status modal configure > smc
 .smc-title {
   text-align: center;
@@ -40,6 +44,16 @@
   gap: 0.5rem;
   cursor: pointer;
   transition: all 0.2s;
+
+  &.active {
+    border-bottom-color: var(--primary-700);
+  }
+}
+
+.smc-options-item-icon,
+.smc-options-item-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .text-input-container {

@@ -91,7 +91,7 @@ const HomeIncidentHeader = ({
     <div className="navigation-header-content">
       {isMobile ? (
         <div
-          style={{ padding: '0 12px 0 6px' }}
+          className="navigation-header-back"
           onClick={() => setActiveIncident('mobile-reset')}
         >
           <IoArrowBack size={24} />
@@ -122,7 +122,7 @@ const HomeIncidentHeader = ({
                 )
               }
             >
-              <MdArchive style={{ width: '20px', height: '20px' }} />
+              <MdArchive className="navigation-header-action-icon" />
             </div>
             <div
               id="incident-header-delete-button"
@@ -135,7 +135,7 @@ const HomeIncidentHeader = ({
                 )
               }
             >
-              <FaTrashCan style={{ width: '20px', height: '20px' }} />
+              <FaTrashCan className="navigation-header-action-icon" />
             </div>
           </>
         ) : null}

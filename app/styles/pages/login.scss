@@ -68,6 +68,12 @@
   text-align: center;
 }
 
+.auth-form-footer-link {
+  font-weight: bold;
+  color: var(--primary-500);
+  text-decoration: underline;
+}
+
 .auth-see-password {
   cursor: pointer;
   transition: 0.2s all ease-in;
@@ -101,6 +107,32 @@
   z-index: 1;
 }
 
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-header {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.login-header-logo {
+  width: 50px;
+  margin-bottom: 12px;
+}
+
+.login-header-title {
+  font-size: var(--font-xl);
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.login-header-description {
+  font-size: var(--font-sm);
+  color: var(--font-light-color);
+}
+
 .divider {
   margin-top: 1.5rem;
 }
@@ -127,6 +159,82 @@
   &:hover {
     background: var(--accent-500);
   }
+}
+
+.provider-btn-icon {
+  width: 25px;
+}
+
+.workspace-select-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workspace-select-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 550px;
+  overflow-y: auto;
+  background-color: var(--accent-800);
+  border-radius: 12px;
+  padding: 0 10px;
+}
+
+.workspace-select-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--accent-500);
+  position: relative;
+}
+
+.workspace-select-item-icon {
+  width: 40px;
+  background-color: var(--accent-900);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.workspace-select-item-arrow {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.workspace-select-empty {
+  text-align: center;
+  font-size: var(--font-xl);
+  margin: 50px 0;
+}
+
+.workspace-select-add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--accent-800);
+  padding: 12px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  height: 65px;
+  color: var(--font-light-color);
+}
+
+.workspace-select-add-icon {
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.workspace-create-buttons {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
 }
 
 .centered-text-with-lines {

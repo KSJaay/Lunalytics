@@ -9,6 +9,38 @@
   justify-content: center;
 }
 
+.settings-account-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.settings-account-loading {
+  overflow: auto;
+}
+
+.settings-create-action {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 15px;
+}
+
+.settings-create-action-centered {
+  align-items: center;
+}
+
+.settings-empty-icon {
+  width: 64px;
+  height: 64px;
+}
+
+.settings-header-content {
+  flex: 1;
+}
+
+.settings-header-subtitle {
+  margin: 0;
+}
+
 .settings-close {
   position: absolute;
   top: pxToRem(12);
@@ -39,6 +71,34 @@
     color: var(--accent-100);
     border-color: var(--accent-200);
   }
+}
+
+.settings-close-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.settings-mobile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.settings-mobile-header {
+  display: flex;
+  margin: 16px 0 8px 0;
+  gap: 4px;
+}
+
+.settings-back-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.settings-mobile-title {
+  font-weight: var(--weight-semibold);
+  color: var(--font-color);
+  font-size: var(--font-3xl);
 }
 
 .settings-manage-invites-header {
@@ -142,6 +202,14 @@
   height: 36px;
   padding: 3px;
   border-radius: 6px;
+
+  &.github {
+    background-color: var(--white);
+  }
+}
+
+.settings-auth-provider-icon {
+  padding: 12px;
 }
 
 .settings-auth-provider-title {

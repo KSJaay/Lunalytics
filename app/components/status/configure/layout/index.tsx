@@ -123,7 +123,7 @@ const StatusConfigureLayout = () => {
         }
       })}
 
-      <div style={{ display: 'flex', gap: '12px', marginTop: 'auto' }}>
+      <div className="scl-actions">
         <Button
           id="status-configure-layout-reorder-button"
           fullWidth

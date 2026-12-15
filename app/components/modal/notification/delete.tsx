@@ -1,3 +1,5 @@
+import '../delete.scss';
+
 // import dependencies
 import { Button, Modal } from '@lunalytics/ui';
 import { useTranslation } from 'react-i18next';
@@ -36,11 +38,11 @@ const NotificationDeleteModal = ({
       size="xs"
     >
       {t('notification.delete_modal_start')}{' '}
-      <span style={{ fontWeight: '600', color: 'var(--primary-700)' }}>
+      <span className="modal-delete-name">
         {name} {t('common.notification')}
       </span>{' '}
       {t('notification.delete_modal_middle')}{' '}
-      <span style={{ fontWeight: '600' }}>
+      <span className="modal-delete-warning">
         {t('notification.delete_modal_end')}
       </span>
     </Modal>

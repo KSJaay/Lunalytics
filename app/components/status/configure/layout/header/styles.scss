@@ -6,6 +6,11 @@
   justify-content: space-between;
 }
 
+.sclh-options {
+  display: flex;
+  gap: 50px;
+}
+
 .sclh-item {
   flex: 1;
   border-radius: var(--radius-md);
@@ -77,6 +82,12 @@
   display: flex;
   align-items: center;
   flex: 0 !important;
+}
+
+.sclh-status-handle-button svg,
+.sclh-title-handle-button svg {
+  width: 24px;
+  height: 24px;
 }
 
 .sclh-status-title {

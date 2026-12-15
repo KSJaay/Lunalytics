@@ -78,11 +78,11 @@ const SettingsAccountMobileItem = ({
         {title}
       </div>
       <div className="settings-account-mobile-item-description">
-        <div style={{ color: 'var(--accent-200)' }}>{user[id]}</div>
+        <div className="settings-account-mobile-item-value">{user[id]}</div>
 
         {canEdit && (
           <div className="settings-account-mobile-item-icon">
-            <FaChevronRight style={{ width: '25px', height: '25px' }} />
+            <FaChevronRight />
           </div>
         )}
       </div>

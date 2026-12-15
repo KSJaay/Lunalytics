@@ -67,7 +67,7 @@ const WorkspaceCreatePage = observer(() => {
           Join Workspace
         </div>
 
-        <div style={{ display: 'flex', gap: '12px', flexDirection: 'column' }}>
+        <div className="workspace-create-buttons">
           <Button
             variant="flat"
             color="gray"

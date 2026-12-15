@@ -1,3 +1,5 @@
+import './uptime.scss';
+
 import { useState, type ReactNode } from 'react';
 
 type Column<T> = {
@@ -62,20 +64,13 @@ export function Table<T extends Record<string, any>>({
               <button
                 id={`monitor-table-header-sort-${String(col.key)}`}
                 type="button"
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  font: 'inherit',
-                  cursor: 'pointer',
-                  color: 'inherit',
-                }}
+                className="monitor-uptime-sort"
                 onClick={() => handleSort(col.key)}
                 aria-label={`Sort by ${col.label}`}
               >
                 {col.label}
                 {sortKey === col.key ? (
-                  <span style={{ marginLeft: 6 }}>
+                  <span className="monitor-uptime-sort-indicator">
                     {sortDirection === 'asc' ? '◮' : '⧨'}
                   </span>
                 ) : null}

@@ -139,7 +139,7 @@ const StatusPage = ({ id }: { id?: string }) => {
   }
 
   return (
-    <div style={{ height: '100vh', overflowY: 'auto' }}>
+    <div className="status-page-scroll">
       <div className="status-page-content">
         {layout.map((item) => {
           switch (item.type) {

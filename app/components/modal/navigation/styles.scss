@@ -1,0 +1,55 @@
+.navigation-update-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+.navigation-update-title {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+}
+
+.navigation-update-content {
+  flex: 1;
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.navigation-update-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #44684e;
+  border-radius: 12px;
+  padding: 10px 0;
+
+  img {
+    width: 200px;
+  }
+}
+
+.navigation-update-description {
+  font-size: var(--font-lg);
+}
+
+.navigation-update-version {
+  font-weight: 600;
+}
+
+.navigation-update-link {
+  color: var(--primary-700);
+}
+
+.navigation-update-button {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.navigation-left-support-prices {
+  display: flex;
+  gap: 16px;
+}

@@ -34,7 +34,7 @@ const SettingsPersonalisation = () => {
         <SettingsPersonalisationTheme theme={theme} setTheme={setTheme} />
         <SettingsPersonalisationAccent color={color} setColor={setColor} />
 
-        <div style={{ display: 'flex', gap: '15px', margin: '15px 0px' }}>
+        <div className="settings-personalisation-formats">
           <SettingsPersonalisationTimeformat
             timeformat={timeformat}
             setTimeformat={setTimeformat}
