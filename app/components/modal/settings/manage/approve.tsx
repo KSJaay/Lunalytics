@@ -12,9 +12,13 @@ import useTeamContext from '../../../../context/team';
 const MemberApproveModal = ({
   member,
   onClose,
+  onSuccess,
+  applicationUser = false,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: () => void;
+  applicationUser?: boolean;
 }) => {
   const { updateUserVerified } = useTeamContext();
 
@@ -24,7 +28,8 @@ const MemberApproveModal = ({
         email: member.email,
       });
 
-      updateUserVerified(member.email);
+      if (onSuccess) onSuccess();
+      else updateUserVerified(member.email);
 
       toast.success('User request approved successfully.');
       onClose();
@@ -61,9 +66,10 @@ const MemberApproveModal = ({
       size="xs"
     >
       By continuing you will be allowing{' '}
-      <span className="settings-modal-member-emphasis">{member.email} </span> to{' '}
-      <span className="settings-modal-member-emphasis">access</span> the
-      dashboard. The user will have access to view the monitors.
+      <span className="settings-modal-member-emphasis">{member.email} </span>
+      {applicationUser
+        ? 'to access the application.'
+        : 'to access your workspace.'}
     </Modal>
   );
 };

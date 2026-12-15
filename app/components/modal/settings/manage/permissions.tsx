@@ -13,13 +13,22 @@ import { createPostRequest } from '../../../../services/axios';
 import { MemberPermissionBits } from '../../../../../shared/permissions/bitFlags';
 import { permissionsWithDescription } from '../../../../constant/permissions';
 import useUserContext from '../../../../context/user';
+import type { ConstantPermissionsProp } from '../../../../../shared/types/constant';
 
 const MemberPermissionsModal = ({
   member,
   onClose,
+  onSuccess,
+  permissions = permissionsWithDescription,
+  canAssignAdministrator = true,
+  exclusiveAdministrator = false,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: (permission: number) => void;
+  permissions?: ConstantPermissionsProp[];
+  canAssignAdministrator?: boolean;
+  exclusiveAdministrator?: boolean;
 }) => {
   const [perms, setPermission] = useState(member?.permission);
   const { updateUserPermission } = useTeamContext();
@@ -32,7 +41,8 @@ const MemberPermissionsModal = ({
         permission: perms,
       });
 
-      updateUserPermission(member.email, perms);
+      if (onSuccess) onSuccess(perms);
+      else updateUserPermission(member.email, perms);
 
       toast.success('User permissions updated successfully.');
       onClose();
@@ -52,6 +62,18 @@ const MemberPermissionsModal = ({
   };
 
   const changePermission = (isChecked: boolean, permission: number) => {
+    if (
+      exclusiveAdministrator &&
+      permission === MemberPermissionBits.ADMINISTRATOR
+    ) {
+      setPermission(
+        isChecked
+          ? MemberPermissionBits.ADMINISTRATOR
+          : perms & ~MemberPermissionBits.ADMINISTRATOR
+      );
+      return;
+    }
+
     if (isChecked) {
       setPermission(perms | permission);
     } else {
@@ -82,7 +104,7 @@ const MemberPermissionsModal = ({
             Permissions are used to restrict what the user can access.
           </div>
           <div className="settings-modal-permissions-list">
-            {permissionsWithDescription.map((permission) => (
+            {permissions.map((permission) => (
               <div
                 key={permission.title}
                 className="settings-modal-permissions-item"
@@ -102,7 +124,14 @@ const MemberPermissionsModal = ({
                     perms === MemberPermissionBits.ADMINISTRATOR ||
                     perms & MemberPermissionBits.ADMINISTRATOR
                   }
-                  disabled={!hasPermission(permission.permission)}
+                  disabled={
+                    !hasPermission(permission.permission) ||
+                    (permission.permission === MemberPermissionBits.ADMINISTRATOR &&
+                      !canAssignAdministrator) ||
+                    (exclusiveAdministrator &&
+                      permission.permission !== MemberPermissionBits.ADMINISTRATOR &&
+                      !!(perms & MemberPermissionBits.ADMINISTRATOR))
+                  }
                 />
               </div>
             ))}

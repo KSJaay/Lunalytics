@@ -20,7 +20,10 @@ import useMemberContext from '../../context/member';
 import LeftNavigationSettings from './left/settings';
 import NotificationPreview from '../notifications/preview';
 import { FaCog, FaHome, MdNotifications, PiBroadcast } from '../icons';
-import { MemberPermissionBits } from '../../../shared/permissions/bitFlags';
+import {
+  MemberPermissionBits,
+  UserPermissionBits,
+} from '../../../shared/permissions/bitFlags';
 import LeftNavigationAdminPanel from './left/adminPanel';
 
 const actionTabs = [
@@ -68,6 +71,7 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
 
   const {
     user: { avatar, displayName },
+    hasPermission,
   } = useUserContext();
 
   const { member } = useMemberContext();
@@ -110,6 +114,32 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
     return <Preview key={key}>{content}</Preview>;
   });
 
+  const dropdownItems = hasPermission(UserPermissionBits.ADMINISTRATOR)
+    ? [
+        {
+          id: 'admin',
+          text: 'Admin Panel',
+          type: 'item',
+          onClick: () => {
+            openSettings(<LeftNavigationAdminPanel />);
+          },
+        },
+        {
+          id: 'logout',
+          text: 'Logout',
+          type: 'item',
+          onClick: () => (window.location.href = '/api/auth/logout'),
+        },
+      ]
+    : [
+        {
+          id: 'logout',
+          text: 'Logout',
+          type: 'item',
+          onClick: () => (window.location.href = '/api/auth/logout'),
+        },
+      ];
+
   return (
     <aside className="left-navigation-container">
       <div className="left-navigation-logo">
@@ -128,22 +158,7 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
           <FaCog size={28} />
         </div>
         <Dropdown
-          items={[
-            {
-              id: 'admin',
-              text: 'Admin Panel',
-              type: 'item',
-              onClick: () => {
-                openSettings(<LeftNavigationAdminPanel />);
-              },
-            },
-            {
-              id: 'logout',
-              text: 'Logout',
-              type: 'item',
-              onClick: () => (window.location.href = '/api/auth/logout'),
-            },
-          ]}
+          items={dropdownItems}
           position="right"
           hideIcon
           className="navigation-avatar-dropdown"

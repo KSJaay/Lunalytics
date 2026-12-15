@@ -11,9 +11,13 @@ import { createPostRequest } from '../../../../services/axios';
 const MemberDeleteModal = ({
   member,
   onClose,
+  onSuccess,
+  applicationUser = false,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: () => void;
+  applicationUser?: boolean;
 }) => {
   const { removeUser } = useTeamContext();
 
@@ -23,13 +27,13 @@ const MemberDeleteModal = ({
         email: member.email,
       });
 
-      removeUser(member.email);
+      if (onSuccess) onSuccess();
+      else removeUser(member.email);
 
       toast.success('User has been removed successfully.');
       onClose();
-    } catch (error) {
-      console.log(error);
-      toast.error("Error declining user's request.");
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || "Error removing user.");
     }
   };
 
@@ -50,7 +54,8 @@ const MemberDeleteModal = ({
     >
       By confirming you will be removing
       <span className="settings-modal-member-emphasis"> {member.email}</span> from the
-      accessing the dashboard. Their account will be removed from the database.
+      application. Their account will be removed from the database.
+      {applicationUser && ' Their workspace memberships and API tokens will also be removed.'}
     </Modal>
   );
 };

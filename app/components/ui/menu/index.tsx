@@ -20,7 +20,7 @@ const Menu = observer(
         id: string;
         title: string;
         component?: React.FC;
-        isModal: boolean;
+        isModal?: boolean;
       }>;
     }>;
   }) => {

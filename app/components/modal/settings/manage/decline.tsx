@@ -11,9 +11,11 @@ import { createPostRequest } from '../../../../services/axios';
 const MemberDeclineModal = ({
   member,
   onClose,
+  onSuccess,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: () => void;
 }) => {
   const { removeUser } = useTeamContext();
 
@@ -23,13 +25,13 @@ const MemberDeclineModal = ({
         email: member.email,
       });
 
-      removeUser(member.email);
+      if (onSuccess) onSuccess();
+      else removeUser(member.email);
 
       toast.success('User request declined successfully.');
       onClose();
-    } catch (error) {
-      console.log(error);
-      toast.error("Error declining user's request.");
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || "Error declining user's request.");
     }
   };
 

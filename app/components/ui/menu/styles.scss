@@ -37,7 +37,7 @@
   gap: pxToRem(10);
 
   &.visible {
-    display: block;
+    display: flex;
   }
 
   &.hidden {
