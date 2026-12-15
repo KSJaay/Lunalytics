@@ -129,11 +129,13 @@ describe('server/database/queries/user', () => {
     it('returns the user without password and parses settings', async () => {
       await seedUser({
         email: 'fetch@test.local',
+        isOwner: true,
         settings: { theme: 'dark' },
       });
       const user = await getUserByEmail('fetch@test.local');
       expect(user.email).toBe('fetch@test.local');
       expect(user.password).toBeUndefined();
+      expect(user.isOwner).toBe(1);
       expect(user.settings).toEqual({ theme: 'dark' });
     });
 
@@ -236,14 +238,14 @@ describe('server/database/queries/user', () => {
   describe('updateUserPermission', () => {
     it('updates the permission flag', async () => {
       const u = await seedUser();
-      await updateUserPermission(u.email, '5');
+      await updateUserPermission(u.email, 5);
       const client = await database.connect();
       const row = await client!('user').where({ email: u.email }).first();
       expect(row.permission).toBe(5);
     });
 
     it('throws when user does not exist', async () => {
-      await expect(updateUserPermission('nope@x', '1')).rejects.toBeInstanceOf(
+      await expect(updateUserPermission('nope@x', 1)).rejects.toBeInstanceOf(
         AuthorizationError
       );
     });

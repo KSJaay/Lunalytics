@@ -1,4 +1,5 @@
-const API = (path) => `${Cypress.env('apiBase') || '/api'}${path}`;
+const API = (path) => `${Cypress.expose('apiBase') || '/api'}${path}`;
+const WORKSPACE_ID_COOKIE = 'lunalytics_workspace_id';
 
 Cypress.Commands.add('clickOutside', () => {
   return cy.get('body').click(0, 0);
@@ -72,9 +73,12 @@ Cypress.Commands.add('deleteUserAccount', (email, password) => {
 Cypress.Commands.add('verifyUser', (email, password, verifyUsername) => {
   cy.loginUser(email, password);
 
-  cy.visit('/settings');
+  cy.visit('/home');
 
-  cy.get('[id="manage-team-tab"]').click();
+  cy.get('[id="nav-left-avatar-button"]').click();
+  cy.contains('Admin Panel').should('be.visible').click();
+
+  cy.get(`[id="manage-team"]`);
 
   cy.get(`[id="accept-${verifyUsername}"]`).click();
 
@@ -91,12 +95,28 @@ Cypress.Commands.add('apiLogin', (email, password) => {
         body: { email, password },
         failOnStatusCode: true,
       });
+
+      cy.request('GET', API('/user/workspaces')).then(
+        ({ body: workspaces }) => {
+          expect(workspaces).to.be.an('array');
+          if (workspaces.length) {
+            expect(workspaces[0].id).to.be.a('string').and.not.be.empty;
+            cy.setCookie(WORKSPACE_ID_COOKIE, workspaces[0].id);
+          } else {
+            cy.request('POST', API('/workspace/create'), {
+              name: 'Test workspace',
+            });
+          }
+        }
+      );
+
+      cy.getCookie(WORKSPACE_ID_COOKIE).should('exist');
     },
     {
       validate: () => {
         cy.request({
           method: 'GET',
-          url: API('/user'),
+          url: API('/workspace/members/@me'),
           failOnStatusCode: false,
         })
           .its('status')

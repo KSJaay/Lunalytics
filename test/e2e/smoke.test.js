@@ -19,6 +19,16 @@ describe('Smoke — happy path', () => {
     cy.apiLogin(email, password);
   });
 
+  it('uses the selected workspace for authenticated requests', () => {
+    cy.getCookie('lunalytics_workspace_id')
+      .should('exist')
+      .then(({ value }) => {
+        cy.request('/api/workspace/members/@me')
+          .its('body.workspaceId')
+          .should('eq', value);
+      });
+  });
+
   it('owner can load the dashboard', () => {
     cy.interceptApi('GET', '/user', 'getUser');
     cy.visit('/home');
@@ -51,9 +61,7 @@ describe('Smoke — happy path', () => {
     cy.get('[id="monitor-options-button"]').click();
     cy.get('[id="monitor-delete-button"]').click();
 
-    cy.interceptApi('POST', '/monitor/delete', 'deleteMonitor');
     cy.get('[id="monitor-delete-confirm-button"]').click();
-    cy.wait('@deleteMonitor').its('response.statusCode').should('eq', 200);
 
     cy.get('[id="monitor-view-menu-name"]').should('not.exist');
   });

@@ -1,5 +1,6 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeAll, afterAll } from 'vitest';
 import net from 'net';
+import nock from 'nock';
 
 import tcpStatusCheck from '../../../server/tools/tcpPing.js';
 
@@ -14,6 +15,9 @@ const monitor = {
 } as any;
 
 describe('server/tools/tcpPing', () => {
+  beforeAll(() => nock.restore());
+  afterAll(() => nock.activate());
+
   afterEach(
     () =>
       new Promise<void>((resolve) =>

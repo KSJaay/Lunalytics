@@ -1,9 +1,25 @@
 import loginDetails from './setup/fixtures/login.json';
 
 describe('Auth', () => {
+  let workspaceId;
+
+  before(() => {
+    cy.apiLogin(loginDetails.ownerUser.email, loginDetails.ownerUser.password);
+    cy.getCookie('lunalytics_workspace_id')
+      .should('exist')
+      .then(({ value }) => {
+        workspaceId = value;
+      });
+  });
+
+  beforeEach(() => {
+    cy.setCookie('lunalytics_workspace_id', workspaceId);
+  });
+
   context('Signin tests', () => {
     before(() => {
       cy.clearCookies();
+      cy.setCookie('lunalytics_workspace_id', workspaceId);
 
       cy.registerUser(
         loginDetails.email,
@@ -12,6 +28,7 @@ describe('Auth', () => {
       );
 
       cy.clearCookies();
+      cy.setCookie('lunalytics_workspace_id', workspaceId);
 
       cy.verifyUser(
         loginDetails.ownerUser.email,
@@ -24,7 +41,6 @@ describe('Auth', () => {
 
     after(() => {
       cy.clearCookies();
-      cy.deleteUserAccount(loginDetails.email, loginDetails.password);
     });
 
     it('Signin with invalid email shows error', () => {
@@ -59,6 +75,8 @@ describe('Auth', () => {
       );
 
       cy.url().should('eq', 'http://localhost:2308/home');
+
+      cy.deleteUserAccount(loginDetails.email, loginDetails.password);
     });
   });
 
@@ -68,6 +86,7 @@ describe('Auth', () => {
 
     after(() => {
       cy.clearCookies();
+      cy.setCookie('lunalytics_workspace_id', workspaceId);
 
       cy.verifyUser(
         loginDetails.ownerUser.email,
@@ -76,8 +95,6 @@ describe('Auth', () => {
       );
 
       cy.clearCookies();
-
-      cy.deleteUserAccount(userEmail, loginDetails.password);
     });
 
     it('Register with invalid email shows error', () => {
@@ -173,6 +190,8 @@ describe('Auth', () => {
       cy.get('[id="auth-button"]').click();
 
       cy.url().should('eq', 'http://localhost:2308/verify');
+
+      cy.deleteUserAccount(userEmail, loginDetails.password);
     });
   });
 });
