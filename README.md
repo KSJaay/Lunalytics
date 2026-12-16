@@ -129,7 +129,9 @@ pm2 monit
 
 ## ☁️ One-Click Deploy
 
-[![Deploy on RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/Lunalytics/)
+[![Deploy on RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/Lunalytics/) [![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-lunalytics/)
+
+The Simafri button is a step-by-step guide rather than a one-click deploy: it runs the Docker image on a managed VPS with Docker Compose, creates the owner account before the instance goes public, serves it over HTTPS with Caddy and backs up the `data` folder.
 
 ## 🎯 Roadmap
 
