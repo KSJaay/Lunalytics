@@ -18,6 +18,13 @@ const Verify = () => {
         return toast.error('Your account has not been verified yet.');
       }
 
+      const redirectUrl = sessionStorage.getItem('redirect_url');
+
+      if (redirectUrl) {
+        sessionStorage.removeItem('redirect_url');
+        return navigate(redirectUrl);
+      }
+
       return navigate('/home');
     } catch (error) {
       console.log(error);
@@ -27,7 +34,7 @@ const Verify = () => {
 
   return (
     <div className="verify-container">
-      <div style={{ marginBottom: '25px' }}>
+      <div className="verify-logo">
         <StatusLogo size={150} />
       </div>
       <div className="verify-title">Verify your account</div>

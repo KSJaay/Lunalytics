@@ -72,16 +72,11 @@ const StatusConfigurCreateModal = ({
           return (
             <div
               key={id}
-              style={{
-                borderBottom: isActive
-                  ? '4px solid var(--primary-700)'
-                  : '4px solid transparent',
-              }}
-              className="smc-options-item"
+              className={`smc-options-item${isActive ? ' active' : ''}`}
               onClick={() => setActivePage(id)}
             >
-              <div style={{ width: '20px', height: '20px' }}>
-                <Icon style={{ width: '20px', height: '20px' }} />
+              <div className="smc-options-item-icon">
+                <Icon />
               </div>
               <div>{id}</div>
             </div>

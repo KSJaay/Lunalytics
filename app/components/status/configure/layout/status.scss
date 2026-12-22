@@ -112,6 +112,11 @@
   font-size: var(--font-xl);
   font-weight: 700;
 
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+
   &.XS {
     font-size: var(--font-md);
   }

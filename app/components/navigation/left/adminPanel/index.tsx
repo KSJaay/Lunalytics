@@ -6,10 +6,14 @@ import { BsRocketTakeoffFill, BsShieldLockFill } from 'react-icons/bs';
 // import local files
 import Menu from '../../../ui/menu';
 import ManageWorkspaces from './workspaces';
-import useMemberContext from '../../../../context/member';
+import useUserContext from '../../../../context/user';
 import SettingsAuthentication from '../../../settings/authentication';
-import { UserPermissionBits } from '../../../../../shared/permissions/bitFlags';
+import {
+  MemberPermissionBits,
+  UserPermissionBits,
+} from '../../../../../shared/permissions/bitFlags';
 import ManageUsers from './users';
+import useMemberContext from '../../../../context/member';
 
 const adminTabs = [
   {
@@ -38,15 +42,17 @@ const adminTabs = [
       {
         id: 'manage-team',
         title: 'Manage Users',
-        permission: UserPermissionBits.MANAGE_TEAM,
+        permission: MemberPermissionBits.MANAGE_TEAM,
         component: ManageUsers,
         icon: <FaUsers />,
+        needsMemberPermissions: true,
       },
     ],
   },
 ];
 
 const LeftNavigationAdminPanel = observer(() => {
+  const { hasPermission } = useUserContext();
   const { member } = useMemberContext();
 
   const filteredTabs = adminTabs
@@ -56,7 +62,11 @@ const LeftNavigationAdminPanel = observer(() => {
           return true;
         }
 
-        return member?.role.hasPermission(item.permission);
+        if (item.needsMemberPermissions) {
+          return member?.role.hasPermission(item.permission);
+        }
+
+        return hasPermission(item.permission);
       });
 
       return { ...tab, items: filteredItems };

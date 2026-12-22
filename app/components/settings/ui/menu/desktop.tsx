@@ -32,7 +32,7 @@ const SettingsDesktop = ({
   return (
     <>
       <div className="settings-close" onClick={() => handleKeydown(null, true)}>
-        <IoMdClose style={{ width: '20px', height: '20px' }} />
+        <IoMdClose className="settings-close-icon" />
       </div>
       <SettingsTab
         tab={tab}

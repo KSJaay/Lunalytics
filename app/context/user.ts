@@ -11,10 +11,12 @@ import { MemberPermissionBits } from '../../shared/permissions/bitFlags';
 class UserStore {
   user: Record<string, any>;
   userRole: Role | null;
+  hasFetched: boolean | undefined;
 
   constructor() {
     this.user = {};
     this.userRole = null;
+    this.hasFetched = false;
 
     makeObservable(this, {
       user: observable,
@@ -28,11 +30,13 @@ class UserStore {
   setUser = (user: ContextUserProps) => {
     this.user = user;
     this.userRole = new Role('user', user.permission);
+    this.hasFetched = true;
   };
 
   updateUser = (data: ContextUserProps) => {
     this.user = data;
     this.userRole = new Role('user', data.permission);
+    this.hasFetched = true;
   };
 
   updateUsingKey = (key: keyof ContextUserProps, value: any) => {
@@ -41,6 +45,8 @@ class UserStore {
     if (key === 'permission') {
       this.userRole = new Role('user', value);
     }
+
+    this.hasFetched = true;
   };
 
   hasPermission = (permission: number) => {

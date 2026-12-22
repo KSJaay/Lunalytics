@@ -41,7 +41,7 @@ const Trigger = ({
       {children}
       {showIcon && (
         <div className={iconClasses}>
-          {icon || <FaChevronUp style={{ width: '18px', height: '18px' }} />}
+          {icon || <FaChevronUp className="select-trigger-default-icon" />}
         </div>
       )}
     </div>

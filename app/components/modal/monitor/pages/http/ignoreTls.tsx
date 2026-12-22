@@ -9,7 +9,7 @@ const MonitorHttpIgnoreTls = ({
   checkboxValue?: boolean;
 }) => {
   return (
-    <div style={{ padding: '1rem 0' }}>
+    <div className="monitor-http-ignore-tls">
       <SwitchWithText
         label="Ignore TLS"
         shortDescription="Ignore TLS certificate validation for the monitor."

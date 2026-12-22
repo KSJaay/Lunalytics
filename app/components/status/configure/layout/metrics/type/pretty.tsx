@@ -26,7 +26,7 @@ const StatusConfigureLayoutMetricsTypePretty = ({ showPing, showTitle }) => {
             </div>
           ) : null}
 
-          <div className="sclm-content" style={{ flex: 1 }}>
+          <div className="sclm-content sclm-content-flex">
             <StatusLayoutLineChart />
           </div>
         </div>

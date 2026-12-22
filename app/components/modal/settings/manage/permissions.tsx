@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { useState } from 'react';
 import { toast } from 'react-toastify';
@@ -11,13 +13,22 @@ import { createPostRequest } from '../../../../services/axios';
 import { MemberPermissionBits } from '../../../../../shared/permissions/bitFlags';
 import { permissionsWithDescription } from '../../../../constant/permissions';
 import useUserContext from '../../../../context/user';
+import type { ConstantPermissionsProp } from '../../../../../shared/types/constant';
 
 const MemberPermissionsModal = ({
   member,
   onClose,
+  onSuccess,
+  permissions = permissionsWithDescription,
+  canAssignAdministrator = true,
+  exclusiveAdministrator = false,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: (permission: number) => void;
+  permissions?: ConstantPermissionsProp[];
+  canAssignAdministrator?: boolean;
+  exclusiveAdministrator?: boolean;
 }) => {
   const [perms, setPermission] = useState(member?.permission);
   const { updateUserPermission } = useTeamContext();
@@ -30,7 +41,8 @@ const MemberPermissionsModal = ({
         permission: perms,
       });
 
-      updateUserPermission(member.email, perms);
+      if (onSuccess) onSuccess(perms);
+      else updateUserPermission(member.email, perms);
 
       toast.success('User permissions updated successfully.');
       onClose();
@@ -50,6 +62,18 @@ const MemberPermissionsModal = ({
   };
 
   const changePermission = (isChecked: boolean, permission: number) => {
+    if (
+      exclusiveAdministrator &&
+      permission === MemberPermissionBits.ADMINISTRATOR
+    ) {
+      setPermission(
+        isChecked
+          ? MemberPermissionBits.ADMINISTRATOR
+          : perms & ~MemberPermissionBits.ADMINISTRATOR
+      );
+      return;
+    }
+
     if (isChecked) {
       setPermission(perms | permission);
     } else {
@@ -73,27 +97,17 @@ const MemberPermissionsModal = ({
       onClose={onClose}
       size="md"
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="settings-modal-permissions">
         <div>
           <div className="input-label">User Permissions</div>
           <div className="input-short-description">
             Permissions are used to restrict what the user can access.
           </div>
-          <div
-            style={{
-              gap: '10px',
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '15px 0 20px 0',
-            }}
-          >
-            {permissionsWithDescription.map((permission) => (
+          <div className="settings-modal-permissions-list">
+            {permissions.map((permission) => (
               <div
                 key={permission.title}
-                style={{
-                  borderBottom: '1px solid var(--accent-700)',
-                  paddingBottom: '10px',
-                }}
+                className="settings-modal-permissions-item"
               >
                 <SwitchWithText
                   key={permission.title}
@@ -110,7 +124,14 @@ const MemberPermissionsModal = ({
                     perms === MemberPermissionBits.ADMINISTRATOR ||
                     perms & MemberPermissionBits.ADMINISTRATOR
                   }
-                  disabled={!hasPermission(permission.permission)}
+                  disabled={
+                    !hasPermission(permission.permission) ||
+                    (permission.permission === MemberPermissionBits.ADMINISTRATOR &&
+                      !canAssignAdministrator) ||
+                    (exclusiveAdministrator &&
+                      permission.permission !== MemberPermissionBits.ADMINISTRATOR &&
+                      !!(perms & MemberPermissionBits.ADMINISTRATOR))
+                  }
                 />
               </div>
             ))}

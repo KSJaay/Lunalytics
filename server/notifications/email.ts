@@ -1,4 +1,7 @@
-import nodemailer from 'nodemailer';
+import nodemailer, {
+  type SendMailOptions,
+  type SMTPSentMessageInfo,
+} from 'nodemailer';
 import NotificationBase from './base.js';
 import {
   EmailTemplateMessages,
@@ -96,8 +99,8 @@ class Email extends NotificationBase {
 
   async sendNotification(
     notification: NotificationEmail,
-    emailOptions: nodemailer.SendMailOptions
-  ): Promise<nodemailer.SentMessageInfo> {
+    emailOptions: SendMailOptions
+  ): Promise<SMTPSentMessageInfo> {
     const transporter = nodemailer.createTransport({
       host: notification.token,
       port: notification.data?.port || 587,

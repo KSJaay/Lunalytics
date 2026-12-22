@@ -85,7 +85,7 @@ const StatusConfigureContent = ({
                   <div>{window.location.href}</div>
                 </div>
               </div>
-              <div style={{ overflow: 'auto' }}>
+              <div className="sppw-content">
                 <div className="status-page-preview-content">
                   <StatusConfigurePreview />
                 </div>

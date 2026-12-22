@@ -2,12 +2,7 @@ import { IoMdClose } from 'react-icons/io';
 
 const Title = ({ text }: { text: string }) => {
   return (
-    <div
-      style={{
-        paddingBottom: '8px',
-        color: 'var(--font-light-color)',
-      }}
-    >
+    <div className="menu-side-title">
       {text}
     </div>
   );
@@ -17,23 +12,18 @@ const Item = ({
   item,
   activeItemId,
   onClick,
+  id,
 }: {
   item: { title: string; id: string; icon?: React.ReactNode };
   activeItemId?: string;
   onClick: () => void;
+  id?: string;
 }) => {
   return (
     <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '10px',
-        backgroundColor: item.id === activeItemId ? 'var(--accent-800)' : '',
-        padding: '10px',
-        borderRadius: '8px',
-        cursor: 'pointer',
-      }}
+      className={`menu-side-item${item.id === activeItemId ? ' active' : ''}`}
       onClick={onClick}
+      id={id}
     >
       {item?.icon}
       {item.title}
@@ -60,27 +50,11 @@ const MenuSidePanel = ({
   closeSettings?: () => void;
 }) => {
   return (
-    <div
-      style={{
-        backgroundColor: 'var(--accent-900)',
-        padding: '12px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '10px',
-      }}
-    >
+    <div className="menu-side-panel">
       {isMobile ? (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '10px 6px',
-            borderBottom: '2px solid var(--accent-600)',
-          }}
-        >
+        <div className="menu-side-header">
           {activeItemTitle || 'Settings'}
-          <div onClick={closeSettings} style={{ cursor: 'pointer' }}>
+          <div onClick={closeSettings} className="menu-side-header-button">
             <IoMdClose size={20} />
           </div>
         </div>
@@ -89,19 +63,14 @@ const MenuSidePanel = ({
       {items.map((section, index) => (
         <div key={index}>
           <Title text={section.title} />
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-            }}
-          >
+          <div className="menu-side-items">
             {section.items.map((item, itemIndex) => (
               <Item
                 key={itemIndex}
                 item={item}
                 activeItemId={activeItemId}
                 onClick={() => onItemClick(item.id)}
+                id={item.id}
               />
             ))}
           </div>

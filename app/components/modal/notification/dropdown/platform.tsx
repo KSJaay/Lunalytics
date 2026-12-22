@@ -67,7 +67,7 @@ const NotificationModalPlatform = ({
               >
                 <img
                   src={`/notifications/${notification.icon}`}
-                  style={{ width: '20px' }}
+                  className="notification-modal-platform-icon"
                 />
                 <div>{notification.name}</div>
               </Dropdown.Item>

@@ -17,10 +17,7 @@ const LoginForm = ({
   const navigate = useNavigate();
 
   return (
-    <form
-      style={{ display: 'flex', flexDirection: 'column' }}
-      onSubmit={onSubmit}
-    >
+    <form className="login-form" onSubmit={onSubmit}>
       {children}
 
       {showForgottenPasswordCta ? (

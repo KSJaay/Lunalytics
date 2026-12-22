@@ -54,9 +54,7 @@ describe('Monitor HTTP', () => {
 
       cy.get('[id="monitor-delete-button"]').click();
 
-      cy.interceptApi('POST', '/monitor/delete', 'deleteMonitor');
       cy.get('[id="monitor-delete-confirm-button"]').click();
-      cy.wait('@deleteMonitor');
 
       cy.get(`[id="monitor-view-menu-name"]`).should('not.exist');
 

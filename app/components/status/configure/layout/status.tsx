@@ -22,12 +22,10 @@ import { affectTextIds } from '../../../../../shared/constants/incident';
 import useStatusPageContext from '../../../../context/status-page';
 
 const icons: Record<string, React.ReactNode> = {
-  Operational: <FaCircleCheck style={{ width: '32px', height: '32px' }} />,
-  Maintenance: <FaClock style={{ width: '32px', height: '32px' }} />,
-  Incident: <IoWarning style={{ width: '32px', height: '32px' }} />,
-  Outage: (
-    <RiIndeterminateCircleFill style={{ width: '32px', height: '32px' }} />
-  ),
+  Operational: <FaCircleCheck />,
+  Maintenance: <FaClock />,
+  Incident: <IoWarning />,
+  Outage: <RiIndeterminateCircleFill />,
 };
 
 const statusText: Record<string, string> = {
@@ -68,14 +66,14 @@ const StatusConfigureLayoutStatus = ({
             }
           >
             {isMinimized ? (
-              <FiMaximize style={{ width: '20px', height: '20px' }} />
+              <FiMaximize />
             ) : (
-              <FiMinimize style={{ width: '20px', height: '20px' }} />
+              <FiMinimize />
             )}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-            <FaTrashCan style={{ width: '20px', height: '20px' }} />
+            <FaTrashCan />
           </div>
         </div>
 
@@ -88,7 +86,7 @@ const StatusConfigureLayoutStatus = ({
 
         {!isMinimized && (
           <div className="scs-options">
-            <div style={{ flex: 1 }}>
+            <div className="scl-options-column">
               <Tabs
                 label="Incident color"
                 id="status-incident-color"
@@ -119,7 +117,7 @@ const StatusConfigureLayoutStatus = ({
                 }
               />
             </div>
-            <div style={{ flex: 1 }}>
+            <div className="scl-options-column">
               <Tabs
                 label="Show icon"
                 id="status-show-icon"

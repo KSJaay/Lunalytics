@@ -94,7 +94,7 @@ const NotificationRender = ({ isEdit = false }: { isEdit: boolean }) => {
         isEdit={isEdit}
       />
 
-      <div style={{ paddingTop: '1rem' }}>
+      <div className="notification-enabled">
         <SwitchWithText
           label={t('notification.input.enabled_title')}
           shortDescription={t('notification.input.enabled_description')}

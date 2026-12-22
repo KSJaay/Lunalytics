@@ -1,3 +1,5 @@
+import './styles.scss';
+
 // import type definitions
 import type { NotificationProps } from '../../../../shared/types/notifications';
 
@@ -73,20 +75,14 @@ const NotificationModal = ({
     <Modal
       title={isEdit ? 'Edit Notification' : 'Add Notification'}
       actions={
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            width: '100%',
-          }}
-        >
+        <div className="notification-modal-actions">
           <div>
             <Button color="gray" variant="flat" onClick={testNotification}>
               Test
             </Button>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="notification-modal-actions-buttons">
             <Button color="red" variant="flat" onClick={closeModal}>
               Cancel
             </Button>

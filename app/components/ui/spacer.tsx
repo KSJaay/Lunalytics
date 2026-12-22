@@ -1,5 +1,7 @@
+import './spacer.scss';
+
 const Spacer = ({ size = 0 }: { size: number }) => (
-  <div style={{ height: `${size}px`, color: '#ffffff00', userSelect: 'none' }}>
+  <div className="spacer" style={{ height: `${size}px` }}>
     Hidden text
   </div>
 );

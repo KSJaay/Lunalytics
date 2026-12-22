@@ -20,29 +20,13 @@ const LoginLayout = ({
     <div className="login-page">
       <div className="login-card">
         <div className="login-header-design" />
-        <header style={{ marginBottom: '1rem', textAlign: 'center' }}>
-          <img
-            src="/logo.svg"
-            style={{ width: '50px', marginBottom: '12px' }}
-          />
-          <h1
-            style={{
-              fontSize: 'var(--font-xl)',
-              fontWeight: 'bold',
-              marginBottom: '8px',
-            }}
-            id="auth-title"
-          >
+        <header className="login-header">
+          <img src="/logo.svg" className="login-header-logo" />
+          <h1 className="login-header-title" id="auth-title">
             {title}
           </h1>
           {subtitle ? (
-            <div
-              style={{
-                fontSize: 'var(--font-sm)',
-                color: 'var(--font-light-color)',
-              }}
-              id="auth-subtitle"
-            >
+            <div className="login-header-description" id="auth-subtitle">
               {subtitle}
             </div>
           ) : null}
@@ -65,7 +49,7 @@ const LoginLayout = ({
                     <img
                       src={provider.icon}
                       alt={provider.name}
-                      style={{ width: '25px' }}
+                      className="provider-btn-icon"
                     />
                   </a>
                 );

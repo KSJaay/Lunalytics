@@ -56,17 +56,10 @@ const MonitorIconSelect = ({
       <Popover
         color="var(--lunaui-accent-900)"
         trigger={
-          <div
-            style={{
-              display: 'flex',
-              gap: '8px',
-              alignItems: 'center',
-              fontWeight: 500,
-            }}
-          >
+          <div className="monitor-icon-select-trigger">
             <img
               src={inputs?.icon?.url}
-              style={{ width: '30px', height: '30px' }}
+              className="monitor-icon-select-trigger-image"
             />
             <div>{inputs?.icon?.name}</div>
           </div>
@@ -81,13 +74,13 @@ const MonitorIconSelect = ({
             }}
           />
 
-          <div style={{ padding: '12px 0 0 5px' }}>
+          <div className="monitor-icon-select-attribution">
             Some of the following icons are provided by{' '}
             <a
               href="https://selfh.st"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--primary-700)' }}
+              className="monitor-icon-select-attribution-link"
             >
               Selfh.st
             </a>

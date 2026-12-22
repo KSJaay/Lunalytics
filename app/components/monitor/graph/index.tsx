@@ -66,7 +66,6 @@ const MonitorGraph = ({ monitor }: { monitor: MonitorProps }) => {
             <XAxis
               type="category"
               dataKey="date"
-              style={{ fill: 'var(--accent-200)' }}
               tick={{ fontSize: 12 }}
               tickFormatter={(value) => {
                 return dayjs(value).tz(timezone).format('HH:mm');
@@ -79,27 +78,21 @@ const MonitorGraph = ({ monitor }: { monitor: MonitorProps }) => {
                 value: 'respTime (ms)',
                 angle: -90,
                 position: 'insideLeft',
-                style: { textAnchor: 'middle' },
+                className: 'monitor-chart-axis-label',
               }}
-              style={{ fill: 'var(--accent-200)' }}
             />
             <CartesianGrid vertical={false} stroke={gridColor} />
             <Tooltip
               formatter={(value) => `${value} ms`}
               labelFormatter={(value) => {
+                if (typeof value !== 'string' && typeof value !== 'number') {
+                  return value;
+                }
                 return dayjs(value)
                   .tz(timezone)
                   .format(`DD MMM YYYY - HH:mm:ss`);
               }}
               separator=": "
-              contentStyle={{
-                backgroundColor: 'var(--accent-800)',
-                border: '1px solid var(--accent-600)',
-                padding: '10px',
-                borderRadius: '5px',
-                fontSize: '0.8rem',
-                color: 'var(--font-color)',
-              }}
             />
             <Area
               type="monotone"

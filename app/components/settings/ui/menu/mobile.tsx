@@ -31,8 +31,8 @@ const SettingsMobile = ({
   );
 
   return (
-    <div style={{ display: 'flex', flex: 1, flexDirection: 'column' }}>
-      <div style={{ display: 'flex', margin: '16px 0 8px 0', gap: '4px' }}>
+    <div className="settings-mobile">
+      <div className="settings-mobile-header">
         <div
           className="settings-back-button"
           onClick={() => {
@@ -43,15 +43,9 @@ const SettingsMobile = ({
             setPage('homepage');
           }}
         >
-          <IoArrowBack style={{ width: '30px', height: '30px' }} />
+          <IoArrowBack className="settings-back-icon" />
         </div>
-        <div
-          style={{
-            fontWeight: 'var(--weight-semibold)',
-            color: 'var(--font-color)',
-            fontSize: 'var(--font-3xl)',
-          }}
-        >
+        <div className="settings-mobile-title">
           Settings
         </div>
       </div>

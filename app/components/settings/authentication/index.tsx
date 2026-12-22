@@ -71,8 +71,7 @@ const SettingsAuthentication = () => {
 
   return (
     <div
-      style={{ overflowY: 'auto', overflowX: 'hidden' }}
-      className="settings-account-container"
+      className="settings-account-container settings-account-scroll"
       id="manage"
     >
       {/* <div className="sat-header">

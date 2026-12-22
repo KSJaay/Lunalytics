@@ -34,14 +34,14 @@ const StatusConfigureLayoutCustomHTML = ({ componentId }) => {
             }
           >
             {isMinimized ? (
-              <FiMaximize style={{ width: '20px', height: '20px' }} />
+              <FiMaximize />
             ) : (
-              <FiMinimize style={{ width: '20px', height: '20px' }} />
+              <FiMinimize />
             )}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-            <FaTrashCan style={{ width: '20px', height: '20px' }} />
+            <FaTrashCan />
           </div>
         </div>
 

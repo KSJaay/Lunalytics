@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { useState } from 'react';
 import { toast } from 'react-toastify';
@@ -114,7 +116,7 @@ const SettingsApiConfigureModal = ({
       onClose={closeModal}
       size="md"
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="settings-modal-permissions">
         <Input
           title="Token Name"
           id="name"
@@ -132,21 +134,11 @@ const SettingsApiConfigureModal = ({
           <div className="input-short-description">
             Permissions are used to restrict what the token can access.
           </div>
-          <div
-            style={{
-              gap: '10px',
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '15px 0 20px 0',
-            }}
-          >
+          <div className="settings-modal-permissions-list">
             {permissionsWithDescription.map((permission) => (
               <div
                 key={permission.title}
-                style={{
-                  borderBottom: '1px solid var(--accent-700)',
-                  paddingBottom: '10px',
-                }}
+                className="settings-modal-permissions-item"
               >
                 <SwitchWithText
                   key={permission.title}

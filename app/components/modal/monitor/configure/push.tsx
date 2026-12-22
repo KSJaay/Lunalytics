@@ -47,7 +47,7 @@ const MonitorConfigurePushModal = ({
   return (
     <>
       {pageId === 'basic' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+        <div className="monitor-configure-push-basic">
           <Input
             id="input-url"
             title="Push Token"
@@ -84,16 +84,7 @@ const MonitorConfigurePushModal = ({
       ) : null}
 
       {pageId === 'advanced' ? (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 'var(--font-xl)',
-            color: 'var(--font-light-color)',
-            fontWeight: 500,
-          }}
-        >
+        <div className="monitor-configure-advanced-empty">
           Nothing to see here, maybe there will be more stuff here in the future
         </div>
       ) : null}

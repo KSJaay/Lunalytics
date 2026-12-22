@@ -1,3 +1,5 @@
+import './style.scss';
+
 // import dependencies
 import { Input } from '@lunalytics/ui';
 
@@ -80,7 +82,7 @@ const DropdownItem = ({
       <img
         src={`/logo/${img}.svg`}
         alt={title}
-        style={{ width: '20px', height: '20px' }}
+        className="auth-setup-database-icon"
       />
       <div>{title}</div>
     </Dropdown.Item>
@@ -118,11 +120,11 @@ const SetupDatabaseForm = () => {
         >
           {!inputs['databaseType'] ? 'Select Database' : null}
           {selectedDatabase ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="auth-setup-database-selected">
               <img
                 src={`/logo/${selectedDatabase.img}.svg`}
                 alt={selectedDatabase.title}
-                style={{ width: '20px', height: '20px' }}
+                className="auth-setup-database-icon"
               />
               <div>{selectedDatabase.title}</div>
             </div>

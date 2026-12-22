@@ -1,3 +1,5 @@
+import '../styles.scss';
+
 // import dependencies
 import { toast } from 'react-toastify';
 import { Button, Modal } from '@lunalytics/ui';
@@ -9,9 +11,11 @@ import { createPostRequest } from '../../../../services/axios';
 const MemberDeclineModal = ({
   member,
   onClose,
+  onSuccess,
 }: {
   member: any;
   onClose: () => void;
+  onSuccess?: () => void;
 }) => {
   const { removeUser } = useTeamContext();
 
@@ -21,13 +25,13 @@ const MemberDeclineModal = ({
         email: member.email,
       });
 
-      removeUser(member.email);
+      if (onSuccess) onSuccess();
+      else removeUser(member.email);
 
       toast.success('User request declined successfully.');
       onClose();
-    } catch (error) {
-      console.log(error);
-      toast.error("Error declining user's request.");
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || "Error declining user's request.");
     }
   };
 
@@ -57,7 +61,7 @@ const MemberDeclineModal = ({
       size="xs"
     >
       By confirming you will be declining
-      <span style={{ fontWeight: '600' }}> {member.email}</span> request to
+      <span className="settings-modal-member-emphasis"> {member.email}</span> request to
       access the dashboard. Their account will be removed from the database.
     </Modal>
   );

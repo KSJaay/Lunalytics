@@ -10,6 +10,27 @@
   top: pxToRem(10);
   right: pxToRem(10);
   gap: pxToRem(12);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.scl-options-column {
+  flex: 1;
+}
+
+.scl-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.scl-uptime-title {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  padding-left: 4px;
 }
 
 .scl-bin {

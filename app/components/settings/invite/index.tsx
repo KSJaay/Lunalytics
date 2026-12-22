@@ -57,8 +57,7 @@ const ManageInvites = () => {
 
   return (
     <div
-      style={{ overflowY: 'auto', overflowX: 'hidden' }}
-      className="settings-account-container"
+      className="settings-account-container settings-account-scroll"
       id="invite"
     >
       {/* <div className="sat-header">
@@ -83,13 +82,7 @@ const ManageInvites = () => {
         </div>
       </div> */}
 
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          paddingBottom: '15px',
-        }}
-      >
+      <div className="settings-create-action">
         <Button
           id="settings-invite-create-button"
           variant="flat"
@@ -105,7 +98,7 @@ const ManageInvites = () => {
       {!allInvites?.length ? (
         <div className="content-empty">
           <div className="content-empty-icon">
-            <MdGroupAdd style={{ width: '64px', height: '64px' }} />
+            <MdGroupAdd className="settings-empty-icon" />
           </div>
           <div className="content-empty-text">No invites found</div>
         </div>

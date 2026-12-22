@@ -87,6 +87,49 @@
   flex: 1;
 }
 
+.monitor-configure-advanced-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-xl);
+  color: var(--font-light-color);
+  font-weight: 500;
+}
+
+.monitor-configure-push-basic {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.monitor-configure-docker-search {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr auto;
+}
+
+.monitor-configure-docker-search-button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: 4px;
+}
+
+.loading.max-width.monitor-configure-docker-loading {
+  width: 100%;
+  height: 100%;
+  margin: 50px 0;
+}
+
+.monitor-configure-docker-error {
+  margin: 25px 0;
+
+  > .luna-alert {
+    background-color: var(--accent-900);
+  }
+}
+
 .monitor-configure-docker-header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -95,6 +138,11 @@
   border-bottom: 2px solid var(--accent-500);
   margin-bottom: 12px;
   font-weight: 600;
+}
+
+.monitor-configure-docker-header-actions {
+  text-align: right;
+  padding-right: 12px;
 }
 
 .monitor-configure-docker-item {
@@ -113,6 +161,75 @@
   align-items: center;
   font-size: var(--font-xs);
   color: var(--font-light-color);
+}
+
+.monitor-configure-docker-item-image {
+  display: flex;
+  align-items: center;
+}
+
+.monitor-configure-docker-item-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.monitor-configure-docker-item-selected {
+  display: flex;
+  align-items: center;
+  color: var(--green-700);
+  padding-right: 8px;
+}
+
+.monitor-icon-select-trigger {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+}
+
+.monitor-icon-select-trigger-image {
+  width: 30px;
+  height: 30px;
+}
+
+.monitor-icon-select-attribution {
+  padding: 12px 0 0 5px;
+}
+
+.monitor-icon-select-attribution-link,
+.monitor-json-check-link {
+  color: var(--primary-700);
+}
+
+.monitor-icon-select-image {
+  width: 40px;
+  height: 40px;
+}
+
+.monitor-icon-select-name {
+  text-align: center;
+}
+
+.monitor-icon-select-grid {
+  width: 500px;
+  height: 350px;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.monitor-parent-select-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.monitor-json-check-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.monitor-http-ignore-tls {
+  padding: 1rem 0;
 }
 
 @include mobile {

@@ -33,17 +33,14 @@ const SettingsPersonalisationAppearance = ({
     <>
       <div className="settings-appearance-container">
         <div>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="settings-appearance-preview">
             <div className="settings-appearance-icon">
               {displayName?.charAt(0)?.toUpperCase()}
             </div>
 
             <div className="settings-appearance-info">
               <div className="settings-appearance-displayname">
-                <div
-                  className="settings-appearance-name"
-                  style={{ fontWeight: '700', fontSize: '18px' }}
-                >
+                <div className="settings-appearance-name">
                   {displayName}
                 </div>
                 <div className="settings-appearance-time">
@@ -57,11 +54,11 @@ const SettingsPersonalisationAppearance = ({
         </div>
 
         <div className="settings-appearance-content">
-          <div style={{ flex: 1 }}>
+          <div className="settings-appearance-input">
             <Input placeholder="Message" />
           </div>
 
-          <Button color="primary" style={{ marginLeft: '10px' }}>
+          <Button color="primary">
             Edit user
           </Button>
         </div>

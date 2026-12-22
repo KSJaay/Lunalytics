@@ -122,17 +122,17 @@ const StatusConfigureLayoutMetrics = ({
             }
           >
             {isMinimized ? (
-              <FiMaximize style={{ width: '20px', height: '20px' }} />
+              <FiMaximize />
             ) : (
-              <FiMinimize style={{ width: '20px', height: '20px' }} />
+              <FiMinimize />
             )}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
-            <FaTrashCan style={{ width: '20px', height: '20px' }} />
+            <FaTrashCan />
           </div>
         </div>
-        <div className="sclh-content" style={{ flexDirection: 'column' }}>
+        <div className="sclh-content sclm-preview">
           {monitors.length > 0 && !autoAdd
             ? getGraphWithType(graphType, monitors, componentId)
             : null}

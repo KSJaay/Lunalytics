@@ -14,53 +14,35 @@ import { TbLayoutNavbarInactive } from 'react-icons/tb';
 const components = {
   header: {
     name: 'Header',
-    icon: (size: any) => (
-      <TbLayoutNavbarInactive
-        style={{ width: `${size}px`, height: `${size}px` }}
-      />
-    ),
+    icon: <TbLayoutNavbarInactive />,
   },
   status: {
     name: 'Status',
-    icon: (size: any) => (
-      <PiBroadcast style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <PiBroadcast />,
   },
   incidents: {
     name: 'Incidents',
-    icon: (size: any) => (
-      <IoWarning style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <IoWarning />,
   },
   uptime: {
     name: 'Uptime',
-    icon: (size: any) => (
-      <FaSignal style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <FaSignal />,
   },
   metrics: {
     name: 'Metrics',
-    icon: (size: any) => (
-      <BsGraphUp style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <BsGraphUp />,
   },
   history: {
     name: 'History',
-    icon: (size: any) => (
-      <MdHistory style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <MdHistory />,
   },
   customHTML: {
     name: 'Custom HTML',
-    icon: (size: any) => (
-      <FaHtml5 style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <FaHtml5 />,
   },
   customCSS: {
     name: 'Custom CSS',
-    icon: (size: any) => (
-      <FaCss3Alt style={{ width: `${size}px`, height: `${size}px` }} />
-    ),
+    icon: <FaCss3Alt />,
   },
 };
 
@@ -131,11 +113,11 @@ const StatusConfigureReorderModal = ({
             <div data-swapy-slot={block.id} key={block.id}>
               <div data-swapy-item={block.id} className="scmr-block">
                 <div>
-                  <PiDotsSixVerticalBold
-                    style={{ width: '24px', height: '24px' }}
-                  />
+                  <PiDotsSixVerticalBold className="scmr-handle-icon" />
                 </div>
-                <div>{components[block.type].icon(28)}</div>
+                <div className="scmr-block-icon">
+                  {components[block.type].icon}
+                </div>
                 <div>{components[block.type].name}</div>
               </div>
             </div>

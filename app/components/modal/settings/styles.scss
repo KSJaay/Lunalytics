@@ -1,0 +1,54 @@
+.settings-modal-confirm-label {
+  font-weight: 500;
+  font-size: 14px;
+
+  span {
+    font-weight: 800;
+  }
+}
+
+.settings-modal-warning {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--red-700);
+  margin-top: 15px;
+}
+
+.settings-modal-transfer-label {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--font-color);
+  margin-left: 5px;
+  margin-top: 15px;
+}
+
+.settings-modal-password-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.settings-modal-permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-modal-permissions-list {
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0 20px 0;
+}
+
+.settings-modal-permissions-item {
+  border-bottom: 1px solid var(--accent-700);
+  padding-bottom: 10px;
+}
+
+.settings-modal-member-emphasis {
+  font-weight: 600;
+}
+
+.settings-modal-authentication-redirect {
+  margin: 20px 0 10px 0;
+}

@@ -8,7 +8,11 @@ const getCsrfToken = (): string | null => {
 };
 
 axios.interceptors.response.use(function (response) {
-  if (response.headers['content-type']?.includes('application/json')) {
+  const contentType = response.headers['content-type'];
+  if (
+    typeof contentType === 'string' &&
+    contentType.includes('application/json')
+  ) {
     if (
       response.data?.setupRequired === true &&
       window.location.pathname !== '/setup'

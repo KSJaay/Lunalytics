@@ -16,7 +16,7 @@ describe('server/database/queries/admin', () => {
       expect(await fetchApplicationUsers()).toEqual([]);
     });
 
-    it('returns users with safe fields only (no password/permission)', async () => {
+    it('returns user management fields without passwords', async () => {
       await seedUser({ email: 'a@x', displayName: 'A' });
       await seedUser({ email: 'b@x', displayName: 'B' });
       const users = await fetchApplicationUsers();
@@ -27,6 +27,9 @@ describe('server/database/queries/admin', () => {
           'created_at',
           'displayName',
           'email',
+          'isOwner',
+          'isVerified',
+          'permission',
         ]);
       }
     });

@@ -63,14 +63,8 @@ const HomeMonitorsList = ({
           onClick={() => setActiveMonitor(monitor.monitorId)}
         >
           <div className="content">
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <img src={iconUrl} style={{ width: '35px' }} />
+            <div className="navigation-monitor-icon">
+              <img src={iconUrl} />
             </div>
             <div>
               <div>{monitor.name}</div>

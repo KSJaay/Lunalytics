@@ -68,7 +68,7 @@ const GraphMenu = ({
             isOpen={dropdownIsOpen}
             toggleDropdown={toggleDropdown}
           >
-            <FaEllipsisVertical style={{ width: '25px', height: '25px' }} />
+            <FaEllipsisVertical className="monitor-chart-dropdown-icon" />
           </Dropdown.Trigger>
           <Dropdown.List isOpen={dropdownIsOpen}>
             <Dropdown.Item

@@ -6,7 +6,7 @@ const RegisterChecklist = ({ password = '' }: { password: string }) => {
   const hasNumberOrSymbol = /[0-9!@#$%^&*~_\-+=]+/.test(password);
 
   return (
-    <div style={{ margin: '10px 0 5px 3px' }}>
+    <div className="check-list">
       <div className="check-title">Must contain at least:</div>
       <div>
         <div className="check-container">

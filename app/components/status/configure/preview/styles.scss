@@ -25,6 +25,10 @@
   border: 2px solid var(--accent-600);
 }
 
+.sppw-content {
+  overflow: auto;
+}
+
 .sppw-header {
   display: flex;
   background-color: var(--accent-800);
@@ -135,6 +139,11 @@
 
 .status-page-content {
   padding: 0;
+}
+
+.status-page-scroll {
+  height: 100vh;
+  overflow-y: auto;
 }
 
 // status-page-status > sps
@@ -252,6 +261,11 @@
 }
 
 .sps-title {
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+
   display: flex;
   align-items: center;
   gap: pxToRem(8);

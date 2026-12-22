@@ -1,4 +1,4 @@
-FROM node:22.22.1-alpine AS base
+FROM node:26.15.1-alpine AS base
 
 RUN apk add --no-cache \
     python3 \
@@ -37,7 +37,7 @@ RUN npm ci --omit=dev && \
     rm -rf node_modules/.cache node_modules/.package-lock.json 2>/dev/null; \
     true
 
-FROM node:22.22.1-alpine AS production
+FROM node:26.15.1-alpine AS production
 
 WORKDIR /app
 

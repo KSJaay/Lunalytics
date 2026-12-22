@@ -24,7 +24,7 @@ const List = ({
 
   return (
     <div className={classes} {...props}>
-      <div style={{ padding: '4px 8px' }}>
+      <div className="select-search">
         <Input onChange={handleSearch} value={selectSearch} />
       </div>
       {children}

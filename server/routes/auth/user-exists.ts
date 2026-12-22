@@ -8,7 +8,8 @@ const initialiseRoute = (router: Router) => {
     method: 'post',
     path: '/api/auth/user/exists',
     summary: 'User exists',
-    description: 'Endpoint to check if the user exists',
+    description:
+      'Checks if a user exists based on the provided email. Useful for registration, invitations, and validation.',
     tags: ['auth'],
     security: 'false',
     deprecated: false,

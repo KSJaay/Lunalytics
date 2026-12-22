@@ -20,35 +20,38 @@ import useMemberContext from '../../context/member';
 import LeftNavigationSettings from './left/settings';
 import NotificationPreview from '../notifications/preview';
 import { FaCog, FaHome, MdNotifications, PiBroadcast } from '../icons';
-import { MemberPermissionBits } from '../../../shared/permissions/bitFlags';
+import {
+  MemberPermissionBits,
+  UserPermissionBits,
+} from '../../../shared/permissions/bitFlags';
 import LeftNavigationAdminPanel from './left/adminPanel';
 
 const actionTabs = [
   {
     key: 'common.home',
     url: '/home',
-    logo: <FaHome style={{ width: '28px', height: '28px' }} />,
+    logo: <FaHome className="navigation-left-action-icon" />,
     Preview: MonitorPreview,
     permissionRequired: MemberPermissionBits.VIEW_MONITORS,
   },
   {
     key: 'common.notifications',
     url: '/notifications',
-    logo: <MdNotifications style={{ width: '28px', height: '28px' }} />,
+    logo: <MdNotifications className="navigation-left-action-icon" />,
     Preview: NotificationPreview,
     permissionRequired: MemberPermissionBits.VIEW_NOTIFICATIONS,
   },
   {
     key: 'common.status',
     url: '/status-pages',
-    logo: <PiBroadcast style={{ width: '28px', height: '28px' }} />,
+    logo: <PiBroadcast className="navigation-left-action-icon" />,
     Preview: StatusPagePreview,
     permissionRequired: MemberPermissionBits.VIEW_STATUS_PAGES,
   },
   {
     key: 'common.incidents',
     url: '/incidents',
-    logo: <BsFillShieldLockFill style={{ width: '25px', height: '25px' }} />,
+    logo: <BsFillShieldLockFill className="navigation-left-incident-icon" />,
     Preview: IncidentPreview,
     permissionRequired: MemberPermissionBits.VIEW_INCIDENTS,
   },
@@ -68,6 +71,7 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
 
   const {
     user: { avatar, displayName },
+    hasPermission,
   } = useUserContext();
 
   const { member } = useMemberContext();
@@ -110,10 +114,36 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
     return <Preview key={key}>{content}</Preview>;
   });
 
+  const dropdownItems = hasPermission(UserPermissionBits.ADMINISTRATOR)
+    ? [
+        {
+          id: 'admin',
+          text: 'Admin Panel',
+          type: 'item',
+          onClick: () => {
+            openSettings(<LeftNavigationAdminPanel />);
+          },
+        },
+        {
+          id: 'logout',
+          text: 'Logout',
+          type: 'item',
+          onClick: () => (window.location.href = '/api/auth/logout'),
+        },
+      ]
+    : [
+        {
+          id: 'logout',
+          text: 'Logout',
+          type: 'item',
+          onClick: () => (window.location.href = '/api/auth/logout'),
+        },
+      ];
+
   return (
     <aside className="left-navigation-container">
       <div className="left-navigation-logo">
-        <img src="/logo.svg" alt="Lunalytics" style={{ width: '50px' }} />
+        <img src="/logo.svg" alt="Lunalytics" />
       </div>
       <div className="left-navigation-actions">{actions}</div>
 
@@ -128,27 +158,12 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
           <FaCog size={28} />
         </div>
         <Dropdown
-          items={[
-            {
-              id: 'admin',
-              text: 'Admin Panel',
-              type: 'item',
-              onClick: () => {
-                openSettings(<LeftNavigationAdminPanel />);
-              },
-            },
-            {
-              id: 'logout',
-              text: 'Logout',
-              type: 'item',
-              onClick: () => (window.location.href = '/api/auth/logout'),
-            },
-          ]}
+          items={dropdownItems}
           position="right"
           hideIcon
           className="navigation-avatar-dropdown"
         >
-          <div style={{ borderRadius: '100%', overflow: 'hidden' }}>
+          <div className="navigation-avatar" id="nav-left-avatar-button">
             <Avatar avatar={imageUrl} name={displayName} showName={false} />
           </div>
         </Dropdown>

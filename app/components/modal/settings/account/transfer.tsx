@@ -1,4 +1,5 @@
 import './avatar.scss';
+import '../styles.scss';
 
 // import dependencies
 import { toast } from 'react-toastify';
@@ -97,15 +98,7 @@ const SettingsAccountTransferModal = ({
         description="The following action is not reversible. Please be certain before you proceed."
       />
 
-      <div
-        style={{
-          fontWeight: '500',
-          fontSize: '16px',
-          color: 'var(--font-color)',
-          marginLeft: '5px',
-          marginTop: '15px',
-        }}
-      >
+      <div className="settings-modal-transfer-label">
         Select member to transfer ownership
       </div>
 
@@ -130,21 +123,14 @@ const SettingsAccountTransferModal = ({
       <Input
         id="settings-transfer-confirm"
         title={
-          <div style={{ fontWeight: '500', fontSize: '14px' }}>
+          <div className="settings-modal-confirm-label">
             To verify, type{' '}
-            <span style={{ fontWeight: '800' }}>transfer ownership</span> below:
+            <span>transfer ownership</span> below:
           </div>
         }
       />
 
-      <div
-        style={{
-          fontWeight: '500',
-          fontSize: '15px',
-          color: 'var(--red-700)',
-          marginTop: '15px',
-        }}
-      >
+      <div className="settings-modal-warning">
         By continuing, you acknowledge that the application will be transferred
         to the selected user.
       </div>
