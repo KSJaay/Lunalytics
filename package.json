@@ -11,7 +11,7 @@
     "url": "https://github.com/ksjaay/lunalytics.git"
   },
   "engines": {
-    "node": "^26.15.0"
+    "node": "^26.15.1"
   },
   "scripts": {
     "dev": "concurrently \"npm run watch\" \"npm run server:watch\"",
