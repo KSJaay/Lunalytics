@@ -3,6 +3,7 @@ import './styles.scss';
 // import dependencies
 import { Input } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMaximize, FiMinimize } from 'react-icons/fi';
 
 // import local files
@@ -56,6 +57,7 @@ const StatusConfigureLayoutMetrics = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { allMonitors, getMonitor } = useGlobalContext();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
     useStatusPageContext();
@@ -112,7 +114,9 @@ const StatusConfigureLayoutMetrics = ({
   return (
     <>
       <div className="scc-block">
-        <div className="scc-title">Uptime Metrics</div>
+        <div className="scc-title">
+          {t('status.configure.layout.metrics.title')}
+        </div>
 
         <div className="scl-menu">
           <div
@@ -156,10 +160,10 @@ const StatusConfigureLayoutMetrics = ({
             {autoAdd || graphType === 'Dropdown' ? (
               <>
                 <Switch
-                  label={'Show name'}
-                  shortDescription={
-                    'This will show the monitor name for the graph'
-                  }
+                  label={t('status.configure.layout.metrics.showName')}
+                  shortDescription={t(
+                    'status.configure.layout.metrics.showNameDescription'
+                  )}
                   checked={showName}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setComponentValue(componentId, 'data', {
@@ -168,10 +172,10 @@ const StatusConfigureLayoutMetrics = ({
                   }
                 />
                 <Switch
-                  label={'Show ping'}
-                  shortDescription={
-                    'This will show the current ping for the monitor'
-                  }
+                  label={t('status.configure.layout.metrics.showPing')}
+                  shortDescription={t(
+                    'status.configure.layout.metrics.showPingDescription'
+                  )}
                   checked={showPing}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setComponentValue(componentId, 'data', {
@@ -183,19 +187,21 @@ const StatusConfigureLayoutMetrics = ({
             ) : null}
 
             <Input
-              title="Title"
+              title={t('common.title')}
               value={title}
-              placeholder="Monitors"
+              placeholder={t('common.monitors')}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setComponentValue(componentId, 'title', e.target.value)
               }
             />
 
             <Tabs
-              label="Graph type"
+              label={t('status.configure.shared.graphType')}
               id="status-graph-type"
               options={statusGraphTypes}
-              shortDescription="Change the layout for the metrics graph"
+              shortDescription={t(
+                'status.configure.layout.metrics.graphTypeDescription'
+              )}
               activeOption={graphType}
               onChange={(value) =>
                 setComponentValue(componentId, 'graphType', value)

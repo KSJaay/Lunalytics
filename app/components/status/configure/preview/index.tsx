@@ -3,6 +3,7 @@ import './styles.scss';
 // import dependencies
 import { useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import DOMPurify from 'dompurify';
 
 // import local files
@@ -18,6 +19,7 @@ import useStatusPageContext from '../../../../context/status-page';
 import StatusConfigureLayoutHistoryList from '../layout/history/list';
 
 const StatusConfigurePreview = () => {
+  const { t } = useTranslation();
   const {
     settings: {
       font = 'Montserrat',
@@ -34,6 +36,11 @@ const StatusConfigurePreview = () => {
   } = useStatusPageContext();
 
   const { allMonitors, getMonitor } = useGlobalContext();
+
+  const sampleIncidents = defaultIncidents.map((incident) => ({
+    ...incident,
+    message: t(incident.message),
+  }));
 
   function injectStylesheet(id: string, content = '') {
     let styleSheet = document.getElementById(id);
@@ -100,7 +107,7 @@ const StatusConfigurePreview = () => {
             return (
               <StatusPageIncident
                 key={item.id}
-                incidents={defaultIncidents}
+                incidents={sampleIncidents}
                 design={item.design}
                 status={item.status}
                 size={item.size}

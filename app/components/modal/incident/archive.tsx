@@ -1,4 +1,5 @@
 import { Button, Modal } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 const ArchiveIncidentModal = ({
   handleArchive,
@@ -7,9 +8,11 @@ const ArchiveIncidentModal = ({
   handleArchive: () => void;
   closeModal: () => void;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <Modal
-      title="Archive Incident"
+      title={t('incident.archiveModal.title')}
       size="xs"
       actions={
         <>
@@ -19,7 +22,7 @@ const ArchiveIncidentModal = ({
             variant="flat"
             onClick={closeModal}
           >
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             id="incident-archive-modal-confirm-button"
@@ -27,16 +30,16 @@ const ArchiveIncidentModal = ({
             variant="flat"
             onClick={handleArchive}
           >
-            Archive
+            {t('incident.archiveModal.confirm')}
           </Button>
         </>
       }
       onClose={closeModal}
     >
       <div>
-        Are you sure you want to archive this incident?
+        {t('incident.archiveModal.description')}
         <br />
-        This is an irreversible action.
+        {t('common.irreversibleAction')}
       </div>
     </Modal>
   );

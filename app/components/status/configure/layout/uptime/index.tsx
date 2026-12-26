@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import classNames from 'classnames';
 import { Input } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMaximize, FiMinimize } from 'react-icons/fi';
 
 // import local files
@@ -27,6 +28,7 @@ const StatusConfigureLayoutUptime = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { getMonitor, allMonitors } = useGlobalContext();
 
   const { getComponent, setComponentValue, removeComponent, layoutItems } =
@@ -91,7 +93,9 @@ const StatusConfigureLayoutUptime = ({
   return (
     <>
       <div className="scc-block">
-        <div className="scc-title">Uptime graph</div>
+        <div className="scc-title">
+          {t('status.configure.layout.uptime.title')}
+        </div>
 
         <div className="scl-menu">
           <div
@@ -173,26 +177,26 @@ const StatusConfigureLayoutUptime = ({
           <div className="sclh-content">
             <div className="scl-options-column">
               <Input
-                title="Title"
-                placeholder="Monitors"
-                subtitle="This can be left blank if you don't want a title"
+                title={t('common.title')}
+                placeholder={t('common.monitors')}
+                subtitle={t('status.configure.shared.titleBlankDescription')}
                 value={title}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   setComponentValue(componentId, 'title', e.target.value)
                 }
               />
               <Tabs
-                label="Incident color"
+                label={t('status.configure.shared.incidentColor')}
                 id="uptime-incident-color"
                 options={affectTextIds}
                 activeOption={status}
                 onChange={(value) =>
                   setComponentValue(componentId, 'status', value)
                 }
-                shortDescription="This is for testing only and will not be saved"
+                shortDescription={t('status.configure.shared.testingOnly')}
               />
               <Tabs
-                label="Graph type"
+                label={t('status.configure.shared.graphType')}
                 id="uptime-graph-type"
                 options={statusGraphDesigns}
                 activeOption={graphType}
@@ -201,7 +205,7 @@ const StatusConfigureLayoutUptime = ({
                 }
               />
               <Tabs
-                label="Status indicator"
+                label={t('status.configure.layout.uptime.statusIndicator')}
                 id="uptime-status-indicator"
                 options={statusIndicators}
                 activeOption={statusIndicator}

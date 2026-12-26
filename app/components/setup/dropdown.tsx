@@ -1,3 +1,6 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import useDropdown from '../../hooks/useDropdown';
 import useSetupFormContext from '../../hooks/useSetup';
@@ -12,15 +15,18 @@ interface SetupDropdownProps {
 const SetupDropdown = ({
   id,
   options,
-  label = 'Dropdown',
+  label,
 }: SetupDropdownProps) => {
+  const { t } = useTranslation();
   const { handleInput, inputs } = useSetupFormContext();
   const { dropdownIsOpen, toggleDropdown } = useDropdown(false, 'Automatic');
   const value = inputs[id] || 'automatic';
 
   return (
     <>
-      <label className="input-label">{label}</label>
+      <label className="input-label">
+        {label ? t(label) : t('setup.dropdown.label')}
+      </label>
       <Dropdown.Container
         position="center"
         isOpen={dropdownIsOpen}
@@ -33,7 +39,7 @@ const SetupDropdown = ({
           asInput
         >
           {value?.charAt(0)?.toUpperCase() + value?.slice(1) ||
-            'Select from dropdown'}
+            t('setup.dropdown.placeholder')}
         </Dropdown.Trigger>
 
         <Dropdown.List isOpen={dropdownIsOpen} fullWidth>

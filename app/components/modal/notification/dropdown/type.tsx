@@ -37,7 +37,7 @@ const NotificationModalType = ({
           toggleDropdown={toggleDropdown}
           asInput
         >
-          {messageType.charAt(0).toUpperCase() + messageType.slice(1)}
+          {t(`notification.${messageType}`)}
         </Dropdown.Trigger>
         <Dropdown.List isOpen={dropdownIsOpen} fullWidth>
           {['basic', 'pretty', 'nerdy'].map((type) => (

@@ -3,10 +3,15 @@ import './style.scss';
 // import type definitions
 import type { ContextTeamProps } from '../../../../../shared/types/context/team';
 
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import MemberTableRow from './row';
 
 const MembersTable = ({ members = [] }: { members: ContextTeamProps[] }) => {
+  const { t } = useTranslation();
+
   const membersList = members.map((member, index) => (
     <MemberTableRow key={index} member={member} />
   ));
@@ -14,9 +19,13 @@ const MembersTable = ({ members = [] }: { members: ContextTeamProps[] }) => {
   return (
     <div className="members-table">
       <div className="members-table-header">
-        <div className="members-table-header-item">Name</div>
-        <div className="members-table-header-item joined">Joined</div>
-        <div className="members-table-header-item">Permission</div>
+        <div className="members-table-header-item">{t('common.name')}</div>
+        <div className="members-table-header-item joined">
+          {t('settings.manage.joined')}
+        </div>
+        <div className="members-table-header-item">
+          {t('common.permission')}
+        </div>
         <div className="members-table-header-item"></div>
       </div>
 

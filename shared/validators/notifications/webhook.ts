@@ -101,7 +101,7 @@ const zodWebhook = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNameWebhook' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNameWebhook',
+        message: 'common.error.invalidFriendlyName',
       }),
     messageType: zod
       .string({ error: 'common.error.missingMessageType' })

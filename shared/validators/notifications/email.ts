@@ -112,7 +112,7 @@ const zodEmail = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNameEmail' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNameEmail',
+        message: 'common.error.invalidFriendlyName',
       }),
     token: zod
       .string({ error: 'common.error.missingEmailWebhookUrl' })

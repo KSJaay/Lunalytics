@@ -3,6 +3,7 @@ import '../styles.scss';
 // import dependencies
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { Trans, useTranslation } from 'react-i18next';
 import { Button, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -20,6 +21,7 @@ const MemberApproveModal = ({
   onSuccess?: () => void;
   applicationUser?: boolean;
 }) => {
+  const { t } = useTranslation();
   const { updateUserVerified } = useTeamContext();
 
   const handleConfirm = async () => {
@@ -31,17 +33,17 @@ const MemberApproveModal = ({
       if (onSuccess) onSuccess();
       else updateUserVerified(member.email);
 
-      toast.success('User request approved successfully.');
+      toast.success(t('settings.modal.manage.approve.success'));
       onClose();
     } catch (error) {
       console.log(error);
-      toast.error("Error approving user's request.");
+      toast.error(t('settings.modal.manage.approve.error'));
     }
   };
 
   return (
     <Modal
-      title="Are you sure?"
+      title={t('settings.modal.manage.approve.title')}
       actions={
         <>
           <Button
@@ -50,7 +52,7 @@ const MemberApproveModal = ({
             id="manage-cancel-button"
             onClick={onClose}
           >
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             color="green"
@@ -58,18 +60,24 @@ const MemberApproveModal = ({
             id="manage-approve-button"
             onClick={handleConfirm}
           >
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
       onClose={onClose}
       size="xs"
     >
-      By continuing you will be allowing{' '}
-      <span className="settings-modal-member-emphasis">{member.email} </span>
-      {applicationUser
-        ? 'to access the application.'
-        : 'to access your workspace.'}
+      <Trans
+        i18nKey={
+          applicationUser
+            ? 'settings.modal.manage.approve.descriptionApplication'
+            : 'settings.modal.manage.approve.descriptionWorkspace'
+        }
+        values={{ email: member.email }}
+        components={{
+          highlight: <span className="settings-modal-member-emphasis" />,
+        }}
+      />
     </Modal>
   );
 };

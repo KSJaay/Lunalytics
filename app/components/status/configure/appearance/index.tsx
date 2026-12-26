@@ -1,6 +1,7 @@
 import './styles.scss';
 
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Tabs from '../../../ui/tabs';
@@ -10,6 +11,7 @@ import StatusConfigureAppearanceBranding from './branding';
 import useStatusPageContext from '../../../../context/status-page';
 
 const StatusConfigureAppearance = () => {
+  const { t } = useTranslation();
   const {
     settings: { theme = 'Auto' },
     changeValues,
@@ -18,9 +20,11 @@ const StatusConfigureAppearance = () => {
   return (
     <div className="scc-block">
       <div>
-        <div className="scc-title">Status Page Appearance</div>
+        <div className="scc-title">
+          {t('status.configure.appearance.title')}
+        </div>
         <div className="scc-description">
-          Select the theme and colors to use for the status page.
+          {t('status.configure.appearance.description')}
         </div>
       </div>
 
@@ -29,7 +33,7 @@ const StatusConfigureAppearance = () => {
       <StatusConfigureAppearanceBranding />
 
       <Tabs
-        label="Theme:"
+        label={t('status.configure.appearance.theme')}
         options={['Auto', 'Light', 'Dark']}
         onChange={(value) => changeValues({ theme: value })}
         activeOption={theme}

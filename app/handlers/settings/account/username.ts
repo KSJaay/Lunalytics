@@ -1,5 +1,6 @@
 // import dependencies
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 
 // import local files
 import validators from '../../../../shared/validators';
@@ -22,7 +23,7 @@ const handleChangeUsername = async (
     });
 
     if (query.status === 200) {
-      toast.success('Username changed successfully!');
+      toast.success(getI18n().t('settings.toast.usernameChanged'));
       closeModal?.();
     }
 
@@ -32,7 +33,7 @@ const handleChangeUsername = async (
       return handleError?.(error?.response?.data?.username);
     }
 
-    toast.error('Something went wrong, please try again later.');
+    toast.error(getI18n().t('common.error.somethingWentWrong'));
 
     return false;
   }

@@ -1,6 +1,7 @@
 // import dependencies
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import PillCircle from '../navigation/PillCircle';
@@ -17,6 +18,7 @@ const HomeMonitorsList = ({
 }) => {
   const { activeMonitor, setActiveMonitor, getMonitor } = useGlobalContext();
   const { user } = useUserContext();
+  const { t } = useTranslation();
 
   const monitorsList = getMonitorsInOrder(
     monitors,
@@ -69,7 +71,9 @@ const HomeMonitorsList = ({
             <div>
               <div>{monitor.name}</div>
               <span>
-                {monitor.type === 'push' ? 'Passive monitor' : monitor.url}
+                {monitor.type === 'push'
+                  ? t('home.monitor.passive')
+                  : monitor.url}
               </span>
             </div>
           </div>

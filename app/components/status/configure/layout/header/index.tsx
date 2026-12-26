@@ -4,6 +4,7 @@ import './styles.scss';
 import { createSwapy } from 'swapy';
 import { useEffect, useMemo, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMinimize, FiMaximize } from 'react-icons/fi';
 
 // import local files
@@ -19,6 +20,7 @@ const StatusConfigureLayoutHeader = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const container = useRef<HTMLDivElement | null>(null);
 
   const { getComponent, removeComponent, setComponentValue, layoutItems } =
@@ -62,7 +64,9 @@ const StatusConfigureLayoutHeader = ({
   return (
     <>
       <div className="scc-block">
-        <div className="scc-title">Header</div>
+        <div className="scc-title">
+          {t('status.configure.layout.header.title')}
+        </div>
 
         <div className="scl-menu">
           <div

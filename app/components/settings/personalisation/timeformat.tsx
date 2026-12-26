@@ -1,5 +1,6 @@
 // import dependencies
 import { Button } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Dropdown from '../../ui/dropdown';
@@ -19,11 +20,14 @@ const SettingsPersonalisationTimeformat = ({
   timeformat: string;
   setTimeformat: (format: string) => void;
 }) => {
+  const { t } = useTranslation();
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
 
   return (
     <div className="settings-personalisation-format">
-      <div className="settings-subtitle">Time Format</div>
+      <div className="settings-subtitle">
+        {t('settings.personalisation.timeFormat')}
+      </div>
       <Dropdown.Container
         position="left"
         isOpen={dropdownIsOpen}

@@ -3,6 +3,7 @@ import '../styles.scss';
 // import dependencies
 import { useState } from 'react';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 import { Button, Input, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -28,6 +29,7 @@ const SettingsApiConfigureModal = ({
   tokenPermissions = 0,
   isEdit = false,
 }: SettingsApiConfigureModalProps) => {
+  const { t } = useTranslation();
   const { addToken, updateTokenPermission } = useTokensContext();
 
   const [name, setName] = useState(tokenName);
@@ -53,7 +55,7 @@ const SettingsApiConfigureModal = ({
       });
 
       if (isInvalid.isValidationError) {
-        return toast.error(isInvalid.message);
+        return toast.error(t(isInvalid.message));
       }
 
       const response = await createPostRequest(path, {
@@ -71,8 +73,8 @@ const SettingsApiConfigureModal = ({
       }
 
       const message = isEdit
-        ? 'Token has been updated successfully'
-        : 'Token has been created successfully';
+        ? t('settings.modal.api.updated')
+        : t('settings.modal.api.created');
 
       toast.success(message);
 
@@ -84,7 +86,9 @@ const SettingsApiConfigureModal = ({
       }
 
       toast.error(
-        `Error occured while ${isEdit ? 'editing' : 'creating'} token`
+        isEdit
+          ? t('settings.modal.api.editError')
+          : t('settings.modal.api.createError')
       );
       closeModal();
     }
@@ -92,7 +96,11 @@ const SettingsApiConfigureModal = ({
 
   return (
     <Modal
-      title={isEdit ? 'Update API Token' : 'Create API Token'}
+      title={
+        isEdit
+          ? t('settings.modal.api.updateTitle')
+          : t('settings.modal.api.createTitle')
+      }
       actions={
         <>
           <Button
@@ -101,7 +109,7 @@ const SettingsApiConfigureModal = ({
             id="manage-close-button"
             onClick={closeModal}
           >
-            Close
+            {t('common.close')}
           </Button>
           <Button
             color="green"
@@ -109,7 +117,7 @@ const SettingsApiConfigureModal = ({
             id="manage-create-button"
             onClick={handleEditOrCreateToken}
           >
-            {isEdit ? 'Update' : 'Create'}
+            {isEdit ? t('common.update') : t('common.create')}
           </Button>
         </>
       }
@@ -118,7 +126,7 @@ const SettingsApiConfigureModal = ({
     >
       <div className="settings-modal-permissions">
         <Input
-          title="Token Name"
+          title={t('settings.modal.api.tokenName')}
           id="name"
           type="text"
           placeholder="Lunalytics"
@@ -126,13 +134,15 @@ const SettingsApiConfigureModal = ({
             setName(event.target.value)
           }
           value={name}
-          subtitle="This will be automatically generated if one is not provided."
+          subtitle={t('settings.modal.api.tokenNameSubtitle')}
         />
 
         <div>
-          <div className="input-label">Token Permissions</div>
+          <div className="input-label">
+            {t('settings.modal.api.tokenPermissions')}
+          </div>
           <div className="input-short-description">
-            Permissions are used to restrict what the token can access.
+            {t('settings.modal.api.tokenPermissionsDescription')}
           </div>
           <div className="settings-modal-permissions-list">
             {permissionsWithDescription.map((permission) => (
@@ -142,8 +152,8 @@ const SettingsApiConfigureModal = ({
               >
                 <SwitchWithText
                   key={permission.title}
-                  label={permission.title}
-                  shortDescription={permission.description}
+                  label={t(permission.title)}
+                  shortDescription={t(permission.description)}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     changePermission(
                       event.target.checked,

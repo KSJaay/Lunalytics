@@ -11,6 +11,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { defaultHeartbeats } from '../../../../../../../constant/status';
@@ -27,6 +28,7 @@ const StatusLayoutLineChart = ({
 }: {
   heartbeats?: MetricHeartbeat[];
 }) => {
+  const { t } = useTranslation();
   const { theme } = useLocalStorageContext();
   const gridColor =
     theme === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
@@ -58,7 +60,9 @@ const StatusLayoutLineChart = ({
         />
         <CartesianGrid vertical={false} stroke={gridColor} />
         <Tooltip
-          formatter={(value) => `${value} ms`}
+          formatter={(value) =>
+            t('status.configure.shared.latencyMs', { latency: value })
+          }
           labelFormatter={(value) => {
             if (typeof value !== 'string' && typeof value !== 'number') {
               return value;

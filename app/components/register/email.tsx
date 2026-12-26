@@ -1,5 +1,6 @@
 // import dependencies
 import { ProgressBar, Input } from '@lunalytics/ui';
+import { Trans, useTranslation } from 'react-i18next';
 
 interface RegisterEmailFormProps {
   handleInput: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -14,26 +15,28 @@ const RegisterEmailForm = ({
   inputs = {},
   errors = {},
 }: RegisterEmailFormProps) => {
+  const { t } = useTranslation();
+
   return (
     <>
-      <div className="auth-form-title">Create your account</div>
+      <div className="auth-form-title">{t('register.createAccount')}</div>
       <div className="auth-form-subtitle">
-        Please provide your name and email
+        {t('register.provideNameAndEmail')}
       </div>
       <div>
         <Input
           type="text"
           id="email"
-          title="Email"
-          error={errors['email']}
+          title={t('common.email')}
+          error={errors['email'] && t(errors['email'])}
           defaultValue={inputs['email']}
           onBlur={handleInput}
         />
         <Input
           type="text"
           id="username"
-          title="Username"
-          error={errors['username']}
+          title={t('common.username')}
+          error={errors['username'] && t(errors['username'])}
           defaultValue={inputs['username']}
           onBlur={handleInput}
         />
@@ -43,17 +46,21 @@ const RegisterEmailForm = ({
         className="auth-button"
         onClick={() => handlePageChange('password')}
       >
-        Continue
+        {t('common.continue')}
       </button>
       <div className="auth-form-footer">
-        Already have an account?{' '}
-        <a
-          className="auth-form-footer-link"
-          href="/login"
-          id="register-email-login-link"
-        >
-          Login
-        </a>
+        <Trans
+          i18nKey="register.alreadyHaveAccount"
+          components={{
+            link: (
+              <a
+                className="auth-form-footer-link"
+                href="/login"
+                id="register-email-login-link"
+              />
+            ),
+          }}
+        />
       </div>
 
       <ProgressBar sections={3} />

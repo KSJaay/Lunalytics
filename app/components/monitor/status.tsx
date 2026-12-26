@@ -40,7 +40,7 @@ const MonitorStatus = ({
       </div>
       <div className="monitor-status-content">
         <div className="monitor-status-title">
-          {t('home.monitor.headers.uptime')}
+          {t('common.uptime')}
         </div>
         <div className="monitor-status-subtitle">(24 {t('common.hours')})</div>
         <div className="monitor-status-text">

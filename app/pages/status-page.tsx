@@ -4,6 +4,7 @@ import '../styles/pages/status.scss';
 // import dependencies
 import { Button } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { useEffect, useMemo, useState } from 'react';
 
 // import local files
@@ -24,6 +25,7 @@ const Notifications = () => {
   const { allStatusPages, activeStatusPage, setActiveStatusPage } =
     useStatusContext();
   const { setData } = useStatusPageContext();
+  const { t } = useTranslation();
 
   const [search, setSearch] = useState<string | null>(null);
   const [activePage, setActivePage] = useState('Appearance');
@@ -85,7 +87,7 @@ const Notifications = () => {
             openModal(<StatusConfigurCreateModal closeModal={closeModal} />)
           }
         >
-          Add Status Page
+          {t('status.add')}
         </Button>
       }
       header={{
@@ -95,7 +97,7 @@ const Notifications = () => {
     >
       {!activeStatusPage ? (
         <div className="monitor-none-exist">
-          <div>No status pages found</div>
+          <div>{t('status.none_exist')}</div>
         </div>
       ) : (
         content

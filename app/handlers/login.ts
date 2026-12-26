@@ -1,5 +1,6 @@
 // import dependencies
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 
 // import local files
 import { createPostRequest } from '../services/axios';
@@ -44,7 +45,7 @@ const handleLogin = async (
       return setErrors({ general: error.response?.data?.message });
     }
 
-    toast.error('Something went wrong');
+    toast.error(getI18n().t('login.error.generic'));
   }
 };
 

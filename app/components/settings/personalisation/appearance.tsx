@@ -5,6 +5,7 @@ import type { ThemeProps } from '../../../../shared/types/context/user';
 import dayjs from 'dayjs';
 import { observer } from 'mobx-react-lite';
 import { Button, Input } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import useUserContext from '../../../context/user';
@@ -18,16 +19,17 @@ const SettingsPersonalisationAppearance = ({
   timeformat: string;
   theme: ThemeProps;
 }) => {
+  const { t } = useTranslation();
   const {
     user: { displayName },
   } = useUserContext();
 
   const message =
     theme === 'dark'
-      ? 'Woow this looks so nice to my eyes'
+      ? t('settings.personalisation.previewDark')
       : theme === 'light'
-        ? 'Why is it so bright, I can barely look at this'
-        : 'I have no clue, might be dark, might be light';
+        ? t('settings.personalisation.previewLight')
+        : t('settings.personalisation.previewSystem');
 
   return (
     <>
@@ -47,7 +49,7 @@ const SettingsPersonalisationAppearance = ({
                   {dayjs(Date.now()).format(`${dateformat} ${timeformat}`)}
                 </div>
               </div>
-              <div>Configure the appearance using the controls below</div>
+              <div>{t('settings.personalisation.previewDescription')}</div>
               <div>{message}</div>
             </div>
           </div>
@@ -55,11 +57,11 @@ const SettingsPersonalisationAppearance = ({
 
         <div className="settings-appearance-content">
           <div className="settings-appearance-input">
-            <Input placeholder="Message" />
+            <Input placeholder={t('common.message')} />
           </div>
 
           <Button color="primary">
-            Edit user
+            {t('settings.personalisation.editUser')}
           </Button>
         </div>
       </div>

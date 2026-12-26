@@ -3,10 +3,12 @@ import '../../styles/pages/login.scss';
 import { toast } from 'react-toastify';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Input } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 import { createPutRequest } from '../../services/axios';
 
 const WorkspaceJoinPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [searchParams] = useSearchParams();
@@ -19,7 +21,7 @@ const WorkspaceJoinPage = () => {
       ).value?.trim();
 
       if (!inviteCode) {
-        return toast.error('Please enter an invite code.');
+        return toast.error(t('workspace.join.error.inviteCodeRequired'));
       }
 
       await createPutRequest('/api/workspace/join', {
@@ -28,21 +30,21 @@ const WorkspaceJoinPage = () => {
 
       navigate('/home');
     } catch {
-      toast.error('Unable to join workspace. Please try again.');
+      toast.error(t('workspace.join.error.failed'));
     }
   };
 
   return (
     <div className="auth-form-container">
       <div className="auth-form">
-        <div className="auth-form-title">Join Workspace</div>
+        <div className="auth-form-title">{t('workspace.join.title')}</div>
         <div className="auth-form-subtitle">
-          Enter your workspace invite code to join an existing workspace.
+          {t('workspace.join.description')}
         </div>
 
         <Input
           id="inviteCode"
-          title="Invite Code"
+          title={t('workspace.join.inviteCode')}
           defaultValue={inviteCode || ''}
           isRequired
         />
@@ -51,11 +53,11 @@ const WorkspaceJoinPage = () => {
           className="login-text-forgot-password"
           onClick={() => navigate('/workspace/create')}
         >
-          Create Workspace
+          {t('workspace.create.title')}
         </div>
 
         <Button variant="flat" fullWidth onClick={handleSubmit}>
-          Join Workspace
+          {t('workspace.join.title')}
         </Button>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
 import { Button } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import MembersTable from './member';
@@ -13,6 +14,7 @@ import useUserContext from '../../../context/user';
 import useModalContext from '../../../context/modal';
 
 const ManageTeam = () => {
+  const { t } = useTranslation();
   const { openModal, closeModal } = useModalContext();
   const { teamMembers, setTeam } = useTeamContext();
   const { hasPermission } = useUserContext();
@@ -24,7 +26,7 @@ const ManageTeam = () => {
   const { isLoading } = useFetch({
     url: '/api/workspace/members',
     onSuccess: (data) => setTeam(data),
-    onFailure: () => toast.error("Couldn't fetch team members"),
+    onFailure: () => toast.error(t('settings.toast.fetchTeamMembersFailed')),
   });
 
   if (isLoading) {
@@ -74,7 +76,7 @@ const ManageTeam = () => {
               openModal(<CreateInviteModal closeModal={closeModal} />)
             }
           >
-            Invite Member
+            {t('settings.manage.inviteMember')}
           </Button>
         </div>
       ) : null}

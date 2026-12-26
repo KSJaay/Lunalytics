@@ -7,41 +7,42 @@ import { MdHistory } from 'react-icons/md';
 import { BsGraphUp } from 'react-icons/bs';
 import { IoWarning } from 'react-icons/io5';
 import { Button, Modal } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 import { PiBroadcast, PiDotsSixVerticalBold } from 'react-icons/pi';
 import { FaSignal, FaHtml5, FaCss3Alt } from 'react-icons/fa';
 import { TbLayoutNavbarInactive } from 'react-icons/tb';
 
 const components = {
   header: {
-    name: 'Header',
+    name: 'status.components.header',
     icon: <TbLayoutNavbarInactive />,
   },
   status: {
-    name: 'Status',
+    name: 'common.status',
     icon: <PiBroadcast />,
   },
   incidents: {
-    name: 'Incidents',
+    name: 'common.incidents',
     icon: <IoWarning />,
   },
   uptime: {
-    name: 'Uptime',
+    name: 'common.uptime',
     icon: <FaSignal />,
   },
   metrics: {
-    name: 'Metrics',
+    name: 'status.components.metrics',
     icon: <BsGraphUp />,
   },
   history: {
-    name: 'History',
+    name: 'status.components.history',
     icon: <MdHistory />,
   },
   customHTML: {
-    name: 'Custom HTML',
+    name: 'status.components.customHTML',
     icon: <FaHtml5 />,
   },
   customCSS: {
-    name: 'Custom CSS',
+    name: 'status.components.customCSS',
     icon: <FaCss3Alt />,
   },
 };
@@ -57,6 +58,7 @@ const StatusConfigureReorderModal = ({
   layout,
   reorderBlocks,
 }: StatusConfigureReorderModalProps) => {
+  const { t } = useTranslation();
   const swapy = useRef<any>(null);
   const container = useRef<HTMLDivElement | null>(null);
 
@@ -72,11 +74,11 @@ const StatusConfigureReorderModal = ({
 
   return (
     <Modal
-      title="Reorder blocks"
+      title={t('status.reorderBlocks')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Close
+            {t('common.close')}
           </Button>
           <Button
             color="green"
@@ -89,7 +91,7 @@ const StatusConfigureReorderModal = ({
               closeModal();
             }}
           >
-            Update
+            {t('common.update')}
           </Button>
         </>
       }
@@ -118,7 +120,7 @@ const StatusConfigureReorderModal = ({
                 <div className="scmr-block-icon">
                   {components[block.type].icon}
                 </div>
-                <div>{components[block.type].name}</div>
+                <div>{t(components[block.type].name)}</div>
               </div>
             </div>
           )

@@ -4,11 +4,13 @@ import type { HeartbeatProps, MonitorProps } from '../../shared/types/monitor';
 // import dependencies
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { createGetRequest } from '../services/axios';
 
 const useGraphStatus = (monitor: MonitorProps) => {
+  const { t } = useTranslation();
   const [statusType, setStatus] = useState('latest');
   const [statusHeartbeats, setHeartbeats] = useState(monitor.heartbeats || []);
 
@@ -33,7 +35,7 @@ const useGraphStatus = (monitor: MonitorProps) => {
         }
       } catch (error) {
         console.log(error);
-        toast.error('Failed to fetch monitor heartbeats');
+        toast.error(t('monitor.toast.heartbeatsError'));
       }
     };
 

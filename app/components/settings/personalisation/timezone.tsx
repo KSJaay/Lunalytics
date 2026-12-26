@@ -1,5 +1,6 @@
 // import dependencies
 import { Button } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Dropdown from '../../ui/dropdown';
@@ -7,11 +8,14 @@ import timezonesList from '../../../constant/timezones.json';
 import useDropdown from '../../../hooks/useDropdown';
 
 const SettingsPersonalisationTimezone = ({ timezone, setTimezone }) => {
+  const { t } = useTranslation();
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
 
   return (
     <div>
-      <div className="settings-subtitle">Timezone</div>
+      <div className="settings-subtitle">
+        {t('settings.personalisation.timezone')}
+      </div>
       <Dropdown.Container
         position="center"
         isOpen={dropdownIsOpen}

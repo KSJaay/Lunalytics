@@ -1,6 +1,7 @@
 // import dependencies
 import dayjs from 'dayjs';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 import type { StatusPageLayoutHeaderProps } from '../../../../../../shared/types/context/status-page';
 
 const StatusPageHeaderStatus = ({
@@ -17,6 +18,8 @@ const StatusPageHeaderStatus = ({
   status?: StatusPageLayoutHeaderProps['status'];
   lastUpdated: string;
 }) => {
+  const { t } = useTranslation();
+
   if (!status.showStatus && !status.showTitle) {
     return null;
   }
@@ -36,10 +39,16 @@ const StatusPageHeaderStatus = ({
 
   return (
     <a className={containerClasses}>
-      {status.showStatus && <div className={titleClasses}>Service Status</div>}
+      {status.showStatus && (
+        <div className={titleClasses}>
+          {t('status.configure.shared.serviceStatus')}
+        </div>
+      )}
       {status.showTitle && (
         <div className={subtitleClasses}>
-          Last check: {dayjs(lastUpdated).format('HH:mm:ss')}
+          {t('status.configure.shared.lastCheckAt', {
+            time: dayjs(lastUpdated).format('HH:mm:ss'),
+          })}
         </div>
       )}
     </a>

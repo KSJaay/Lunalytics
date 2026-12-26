@@ -1,5 +1,6 @@
 // import dependencies
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import {
@@ -17,10 +18,10 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const statusText: Record<string, string> = {
-  Operational: 'All Systems Operational',
-  Maintenance: 'Scheduled Maintenance',
-  Incident: 'Partially Degraded Service',
-  Outage: 'Major Outage',
+  Operational: 'status.configure.shared.statusText.allSystemsOperational',
+  Maintenance: 'status.configure.shared.statusText.scheduledMaintenance',
+  Incident: 'status.configure.shared.statusText.partiallyDegradedService',
+  Outage: 'status.configure.shared.statusText.majorOutage',
 };
 
 const StatusPageStatus = ({
@@ -30,6 +31,7 @@ const StatusPageStatus = ({
   status = 'Operational',
   titleSize = 'M',
 }) => {
+  const { t } = useTranslation();
   const contentClasses = classNames('sps-content', {
     [size]: true,
     [design]: true,
@@ -45,7 +47,7 @@ const StatusPageStatus = ({
       <div className={contentClasses}>
         <div className={titleClasses}>
           {icon ? icons[status] : null}
-          {statusText[status]}
+          {statusText[status] ? t(statusText[status]) : null}
         </div>
       </div>
     </div>

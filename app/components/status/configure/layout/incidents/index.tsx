@@ -3,6 +3,7 @@ import './styles.scss';
 // import dependencies
 import { useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMinimize, FiMaximize } from 'react-icons/fi';
 
 // import local files
@@ -24,6 +25,7 @@ const StatusConfigureLayoutIncidents = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
     useStatusPageContext();
 
@@ -38,14 +40,18 @@ const StatusConfigureLayoutIncidents = ({
 
   const { design, size, status, titleSize, isMinimized } = component;
 
+  const sampleIncidents = defaultIncidents.map((incident) => ({
+    ...incident,
+    message: t(incident.message),
+  }));
+
   return (
     <>
       <div className="scc-block">
         <div>
-          <div className="scc-title">Incidents</div>
+          <div className="scc-title">{t('common.incidents')}</div>
           <div className="scc-description">
-            Incidents will only be visible if there is currently an ongoing
-            incident.
+            {t('status.configure.layout.incidents.description')}
           </div>
         </div>
 
@@ -69,7 +75,7 @@ const StatusConfigureLayoutIncidents = ({
         </div>
 
         {design === 'Minimal' ? (
-          <StatusIncidentBasic status={status} incidents={defaultIncidents} />
+          <StatusIncidentBasic status={status} incidents={sampleIncidents} />
         ) : null}
 
         {design === 'Simple' ? (
@@ -77,8 +83,8 @@ const StatusConfigureLayoutIncidents = ({
             size={size}
             status={status}
             titleSize={titleSize}
-            incidents={defaultIncidents}
-            title="Incident title"
+            incidents={sampleIncidents}
+            title={t('status.configure.layout.incidents.sampleTitle')}
           />
         ) : null}
 
@@ -87,8 +93,8 @@ const StatusConfigureLayoutIncidents = ({
             size={size}
             status={status}
             titleSize={titleSize}
-            incidents={defaultIncidents}
-            title="Incident title"
+            incidents={sampleIncidents}
+            title={t('status.configure.layout.incidents.sampleTitle')}
           />
         ) : null}
 
@@ -96,46 +102,52 @@ const StatusConfigureLayoutIncidents = ({
           <div className="status-configure-incidents-options">
             <div className="scl-options-column">
               <Tabs
-                label="Incident color"
+                label={t('status.configure.shared.incidentColor')}
                 id="incidents-color"
                 options={affectTextIds}
                 activeOption={status}
                 onChange={(value) =>
                   setComponentValue(componentId, 'status', value)
                 }
-                shortDescription="This is for testing only and will not be saved"
+                shortDescription={t('status.configure.shared.testingOnly')}
               />
               <Tabs
-                label="Banner size"
+                label={t('status.configure.shared.bannerSize')}
                 id="incidents-banner-size"
                 options={statusSizes}
                 activeOption={size}
                 onChange={(value) =>
                   setComponentValue(componentId, 'size', value)
                 }
-                shortDescription="Change the size of the status banner"
+                shortDescription={t(
+                  'status.configure.shared.bannerSizeDescription'
+                )}
               />
             </div>
             <div className="scl-options-column">
               <Tabs
-                label="Title size"
+                label={t('status.configure.shared.titleSize')}
                 id="incidents-title-size"
                 options={statusSizes}
                 activeOption={titleSize}
                 onChange={(value) =>
                   setComponentValue(componentId, 'titleSize', value)
                 }
-                shortDescription="Change the size of the status banner"
+                shortDescription={t(
+                  'status.configure.shared.bannerSizeDescription'
+                )}
               />
               <Tabs
-                label="Design"
+                label={t('status.configure.shared.design')}
                 id="incidents-design"
                 options={statusDesign}
                 activeOption={design}
                 onChange={(value) =>
                   setComponentValue(componentId, 'design', value)
                 }
-                shortDescription="Change the design of the status banner"
+                shortDescription={t(
+                  'status.configure.shared.designDescription'
+                )}
               />
             </div>
           </div>

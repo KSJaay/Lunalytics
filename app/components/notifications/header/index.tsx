@@ -39,7 +39,7 @@ const HomeNotificationHeader = ({
     return (
       <div className="navigation-header-content">
         <div className="navigation-header-title">
-          <div>Notification</div>
+          <div>{t('common.notification')}</div>
         </div>
       </div>
     );
@@ -55,21 +55,21 @@ const HomeNotificationHeader = ({
       deleteNotification(id);
       setActiveNotification(isDesktop ? null : 'mobile-reset');
       closeModal();
-      toast.success('Notification deleted successfully!');
+      toast.success(t('notification.deleted'));
     } catch (error) {
       console.log(error);
       closeModal();
-      toast.error('Something went wrong! Please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
   const testNotification = async () => {
     try {
       await createPostRequest('/api/notification/test', notification);
-      toast.success('Test notification sent successfully');
+      toast.success(t('notification.testSuccess'));
     } catch (error) {
       console.error('Error sending test notification:', error);
-      toast.error('Failed to send test notification');
+      toast.error(t('notification.testFailed'));
     }
   };
 

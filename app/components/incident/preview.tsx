@@ -35,13 +35,19 @@ const IncidentPreview = ({ children }: { children: React.ReactNode }) => {
           >
             <div className="navigation-preview-item">
               <div>{title}</div>
-              <div className="navigation-preview-subtitle">{status}</div>
+              <div className="navigation-preview-subtitle">
+                {status
+                  ? t(`incident.status.${status.toLowerCase()}`, {
+                      defaultValue: status,
+                    })
+                  : null}
+              </div>
             </div>
           </div>
         );
       }
     );
-  }, [search, JSON.stringify(allIncidents)]);
+  }, [search, JSON.stringify(allIncidents), t]);
 
   const input = (
     <Input

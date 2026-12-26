@@ -1,3 +1,6 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import { getProviderById } from '../../../shared/constants/provider';
 
@@ -12,10 +15,12 @@ interface LoginLayoutProps {
 const LoginLayout = ({
   showProviders = false,
   providers = [],
-  title = 'Welcome Back',
+  title,
   subtitle,
   children,
 }: LoginLayoutProps) => {
+  const { t } = useTranslation();
+
   return (
     <div className="login-page">
       <div className="login-card">
@@ -23,7 +28,7 @@ const LoginLayout = ({
         <header className="login-header">
           <img src="/logo.svg" className="login-header-logo" />
           <h1 className="login-header-title" id="auth-title">
-            {title}
+            {title ?? t('login.welcomeBack')}
           </h1>
           {subtitle ? (
             <div className="login-header-description" id="auth-subtitle">
@@ -59,7 +64,7 @@ const LoginLayout = ({
             <div className="divider">
               <div className="centered-text-with-lines">
                 <span className="line" />
-                <span className="text">OR</span>
+                <span className="text">{t('login.or')}</span>
                 <span className="line" />
               </div>
             </div>

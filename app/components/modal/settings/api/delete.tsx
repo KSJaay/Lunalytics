@@ -1,5 +1,6 @@
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { Trans, useTranslation } from 'react-i18next';
 
 import useTokensContext from '../../../../context/tokens';
 import { createPostRequest } from '../../../../services/axios';
@@ -13,6 +14,7 @@ const SettingsApiCloseModal = ({
   tokenId?: string;
   tokenName?: string;
 }) => {
+  const { t } = useTranslation();
   const { removeToken } = useTokensContext();
   const { closeModal } = useModalContext();
 
@@ -29,13 +31,13 @@ const SettingsApiCloseModal = ({
         return;
       }
 
-      toast.error('Error occured while deleting token');
+      toast.error(t('settings.modal.api.delete.error'));
     }
   };
 
   return (
     <Modal
-      title="Delete API Token"
+      title={t('settings.modal.api.delete.title')}
       actions={
         <>
           <Button
@@ -44,7 +46,7 @@ const SettingsApiCloseModal = ({
             id="manage-close-button"
             onClick={closeModal}
           >
-            Close
+            {t('common.close')}
           </Button>
           <Button
             color="green"
@@ -52,16 +54,20 @@ const SettingsApiCloseModal = ({
             id="manage-create-button"
             onClick={handleDelete}
           >
-            Delete
+            {t('common.delete')}
           </Button>
         </>
       }
       onClose={closeModal}
       size="xs"
     >
-      Are you sure you want to delete <b>{tokenName}</b> token?
+      <Trans
+        i18nKey="settings.modal.api.delete.confirm"
+        values={{ name: tokenName }}
+        components={{ bold: <b /> }}
+      />
       <br />
-      This is an irreversible action.
+      {t('common.irreversibleAction')}
     </Modal>
   );
 };

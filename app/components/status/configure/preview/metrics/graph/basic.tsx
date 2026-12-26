@@ -1,3 +1,6 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import StatusLayoutLineChart from '../../../layout/metrics/type/chart/line';
 
@@ -16,6 +19,8 @@ const StatusPageMetricsBasicGraph = ({
   showPing?: boolean;
   heartbeats?: MetricHeartbeat[];
 }) => {
+  const { t } = useTranslation();
+
   if (heartbeats.length === 0)
     return (
       <div className="spmb-graph">
@@ -24,7 +29,7 @@ const StatusPageMetricsBasicGraph = ({
         </div>
         <div className="spm-graph">
           <div className="spm-graph-empty">
-            No heartbeats available
+            {t('status.configure.preview.noHeartbeats')}
           </div>
         </div>
       </div>
@@ -38,7 +43,11 @@ const StatusPageMetricsBasicGraph = ({
       <div className="spmb-header">
         <div className="spmb-title">{title}</div>
         {showPing && (
-          <div className="spmb-subtitle">{ms.toLocaleString()} ms</div>
+          <div className="spmb-subtitle">
+            {t('status.configure.shared.latencyMs', {
+              latency: ms.toLocaleString(),
+            })}
+          </div>
         )}
       </div>
       <div className="spm-graph">

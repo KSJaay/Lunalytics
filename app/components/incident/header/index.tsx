@@ -2,6 +2,7 @@
 import { toast } from 'react-toastify';
 import { LuInfo } from 'react-icons/lu';
 import { observer } from 'mobx-react-lite';
+import { Trans, useTranslation } from 'react-i18next';
 import { MdArchive } from 'react-icons/md';
 import { FaTrashCan } from 'react-icons/fa6';
 import { IoArrowBack } from 'react-icons/io5';
@@ -36,6 +37,7 @@ const HomeIncidentHeader = ({
     setActiveIncident,
   } = useIncidentContext();
   const { member } = useMemberContext();
+  const { t } = useTranslation();
 
   const isEditor = member?.role.hasPermission(
     MemberPermissionBits.MANAGE_INCIDENTS
@@ -52,10 +54,10 @@ const HomeIncidentHeader = ({
       deleteIncident(incident.incidentId);
 
       closeModal();
-      toast.success('Incident deleted successfully');
+      toast.success(t('incident.toast.deleted'));
     } catch (error) {
       console.log(error);
-      toast.error('Failed to delete incident');
+      toast.error(t('incident.toast.deleteFailed'));
     }
   };
 
@@ -80,10 +82,10 @@ const HomeIncidentHeader = ({
 
       addIncident(updatedIncident);
       closeModal();
-      toast.success('Incident archived successfully');
+      toast.success(t('incident.toast.archived'));
     } catch (error) {
       console.log(error);
-      toast.error('Failed to archive incident');
+      toast.error(t('incident.toast.archiveFailed'));
     }
   };
 
@@ -99,12 +101,21 @@ const HomeIncidentHeader = ({
       ) : null}
       <div className="navigation-header-title">
         <div>
-          Incident
-          {incident?.title ? ` - ${incident.title || 'Lunalytics'}` : ''}
+          {incident?.title
+            ? t('incident.headerTitle', { title: incident.title })
+            : t('common.incident')}
         </div>
         {incident?.status ? (
           <div className="navigation-header-subtitle">
-            Current status: <a>{incident.status}</a>
+            <Trans
+              i18nKey="incident.currentStatus"
+              values={{
+                status: t(`incident.status.${incident.status.toLowerCase()}`, {
+                  defaultValue: incident.status,
+                }),
+              }}
+              components={{ highlight: <a /> }}
+            />
           </div>
         ) : null}
       </div>

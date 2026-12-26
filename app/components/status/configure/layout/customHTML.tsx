@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { Textarea } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMaximize, FiMinimize } from 'react-icons/fi';
 
 // import local files
@@ -9,6 +10,7 @@ import { FaTrashCan } from '../../../icons';
 import useStatusPageContext from '../../../../context/status-page';
 
 const StatusConfigureLayoutCustomHTML = ({ componentId }) => {
+  const { t } = useTranslation();
   const { getComponent, setComponentValue, removeComponent, layoutItems } =
     useStatusPageContext();
 
@@ -20,10 +22,11 @@ const StatusConfigureLayoutCustomHTML = ({ componentId }) => {
   return (
     <>
       <div className="scc-block">
-        <div className="scc-title">Custom HTML</div>
+        <div className="scc-title">
+          {t('status.configure.layout.customHTML.title')}
+        </div>
         <div className="scc-description">
-          HTML will be injected into a div on the page and will be applied in
-          the order it has been proveded.
+          {t('status.configure.layout.customHTML.description')}
         </div>
 
         <div className="scl-menu">

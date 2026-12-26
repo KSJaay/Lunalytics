@@ -2,6 +2,7 @@
 import dayjs from 'dayjs';
 import { useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { PiDotsSixVerticalBold } from '../../../../icons';
@@ -12,6 +13,7 @@ const StatusConfigureLayoutHeaderStatus = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { getComponent, layoutItems } = useStatusPageContext();
 
   const component = useMemo(
@@ -41,11 +43,15 @@ const StatusConfigureLayoutHeaderStatus = ({
       ) : null}
       <div>
         {showTitle ? (
-          <div className={`sclh-status-title ${titleSize}`}>Service Status</div>
+          <div className={`sclh-status-title ${titleSize}`}>
+            {t('status.configure.shared.serviceStatus')}
+          </div>
         ) : null}
         {showStatus ? (
           <div className={`sclh-status-subtitle ${statusSize}`}>
-            <div>Last check: {date}</div>
+            <div>
+              {t('status.configure.shared.lastCheckAt', { time: date })}
+            </div>
           </div>
         ) : null}
       </div>

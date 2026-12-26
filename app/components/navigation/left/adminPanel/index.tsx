@@ -1,5 +1,6 @@
 // import node_modules
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FaUsers } from 'react-icons/fa';
 import { BsRocketTakeoffFill, BsShieldLockFill } from 'react-icons/bs';
 
@@ -15,45 +16,46 @@ import {
 import ManageUsers from './users';
 import useMemberContext from '../../../../context/member';
 
-const adminTabs = [
-  {
-    title: 'Workspaces',
-    items: [
-      {
-        id: 'manage-workspaces',
-        title: 'Manage Workspaces',
-        permission: UserPermissionBits.MANAGE_WORKSPACES,
-        component: ManageWorkspaces,
-        icon: <BsRocketTakeoffFill />,
-      },
-      {
-        id: 'authentication',
-        title: 'Authentication',
-        permission: UserPermissionBits.ADMINISTRATOR,
-        component: SettingsAuthentication,
-        icon: <BsShieldLockFill />,
-      },
-      // {
-      //   id: 'invites',
-      //   title: 'Invites',
-      //   permission: UserPermissionBits.MANAGE_INVITES,
-      //   component: ManageInvites,
-      // },
-      {
-        id: 'manage-team',
-        title: 'Manage Users',
-        permission: MemberPermissionBits.MANAGE_TEAM,
-        component: ManageUsers,
-        icon: <FaUsers />,
-        needsMemberPermissions: true,
-      },
-    ],
-  },
-];
-
 const LeftNavigationAdminPanel = observer(() => {
   const { hasPermission } = useUserContext();
   const { member } = useMemberContext();
+  const { t } = useTranslation();
+
+  const adminTabs = [
+    {
+      title: t('navigation.workspaces'),
+      items: [
+        {
+          id: 'manage-workspaces',
+          title: t('navigation.manageWorkspaces'),
+          permission: UserPermissionBits.MANAGE_WORKSPACES,
+          component: ManageWorkspaces,
+          icon: <BsRocketTakeoffFill />,
+        },
+        {
+          id: 'authentication',
+          title: t('navigation.authentication'),
+          permission: UserPermissionBits.ADMINISTRATOR,
+          component: SettingsAuthentication,
+          icon: <BsShieldLockFill />,
+        },
+        // {
+        //   id: 'invites',
+        //   title: 't('navigation.settings.invites')',
+        //   permission: UserPermissionBits.MANAGE_INVITES,
+        //   component: ManageInvites,
+        // },
+        {
+          id: 'manage-team',
+          title: t('navigation.manageUsers'),
+          permission: MemberPermissionBits.MANAGE_TEAM,
+          component: ManageUsers,
+          icon: <FaUsers />,
+          needsMemberPermissions: true,
+        },
+      ],
+    },
+  ];
 
   const filteredTabs = adminTabs
     .map((tab) => {

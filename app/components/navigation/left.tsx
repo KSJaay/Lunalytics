@@ -118,7 +118,7 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
     ? [
         {
           id: 'admin',
-          text: 'Admin Panel',
+          text: t('navigation.adminPanel'),
           type: 'item',
           onClick: () => {
             openSettings(<LeftNavigationAdminPanel />);
@@ -126,7 +126,7 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
         },
         {
           id: 'logout',
-          text: 'Logout',
+          text: t('navigation.logout'),
           type: 'item',
           onClick: () => (window.location.href = '/api/auth/logout'),
         },
@@ -134,7 +134,7 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
     : [
         {
           id: 'logout',
-          text: 'Logout',
+          text: t('navigation.logout'),
           type: 'item',
           onClick: () => (window.location.href = '/api/auth/logout'),
         },

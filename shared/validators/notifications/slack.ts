@@ -87,7 +87,7 @@ const zodSlack = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNameSlack' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNameSlack',
+        message: 'common.error.invalidFriendlyName',
       }),
     messageType: zod
       .string({ error: 'common.error.missingMessageType' })

@@ -7,6 +7,7 @@ import type { NotificationProps } from '../../../../shared/types/notifications';
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { Button, Modal } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import NotificationModalPayload from './payload';
@@ -31,6 +32,7 @@ const NotificationModal = ({
   closeModal,
   addNotification,
 }: NotificationModalProps) => {
+  const { t } = useTranslation();
   const { inputs, errors, handleInput, handleSubmit } = useNotificationForm(
     values,
     isEdit,
@@ -62,29 +64,29 @@ const NotificationModal = ({
   const testNotification = async () => {
     try {
       await createPostRequest('/api/notification/test', inputs);
-      toast.success('Test notification sent successfully');
+      toast.success(t('notification.testSuccess'));
       return;
     } catch (error) {
       console.error('Error sending test notification:', error);
-      toast.error('Failed to send test notification');
+      toast.error(t('notification.testFailed'));
       return;
     }
   };
 
   return (
     <Modal
-      title={isEdit ? 'Edit Notification' : 'Add Notification'}
+      title={isEdit ? t('notification.edit') : t('notification.add')}
       actions={
         <div className="notification-modal-actions">
           <div>
             <Button color="gray" variant="flat" onClick={testNotification}>
-              Test
+              {t('notification.test')}
             </Button>
           </div>
 
           <div className="notification-modal-actions-buttons">
             <Button color="red" variant="flat" onClick={closeModal}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button
               color="green"
@@ -92,7 +94,7 @@ const NotificationModal = ({
               onClick={() => handleSubmit(addNotification)}
               id="notification-create-button"
             >
-              {isEdit ? 'Update' : 'Create'}
+              {isEdit ? t('common.update') : t('common.create')}
             </Button>
           </div>
         </div>
@@ -122,7 +124,7 @@ const NotificationModal = ({
         setMessageType={handleInput}
       />
 
-      <label className="input-label">Payload</label>
+      <label className="input-label">{t('notification.input.payload')}</label>
 
       {inputs.platform !== 'Email' && (
         <NotificationModalPayload message={message} />

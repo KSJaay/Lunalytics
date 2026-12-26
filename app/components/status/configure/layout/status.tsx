@@ -3,6 +3,7 @@ import './status.scss';
 // import dependencies
 import { useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMinimize, FiMaximize } from 'react-icons/fi';
 
 // import local files
@@ -29,10 +30,10 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const statusText: Record<string, string> = {
-  Operational: 'All Systems Operational',
-  Maintenance: 'Scheduled Maintenance',
-  Incident: 'Partially Degraded Service',
-  Outage: 'Degraded Service',
+  Operational: 'status.configure.shared.statusText.allSystemsOperational',
+  Maintenance: 'status.configure.shared.statusText.scheduledMaintenance',
+  Incident: 'status.configure.shared.statusText.partiallyDegradedService',
+  Outage: 'status.configure.shared.statusText.degradedService',
 };
 
 const StatusConfigureLayoutStatus = ({
@@ -40,6 +41,7 @@ const StatusConfigureLayoutStatus = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
     useStatusPageContext();
   const component = useMemo(
@@ -53,10 +55,13 @@ const StatusConfigureLayoutStatus = ({
 
   const { icon, design, size, status, titleSize, isMinimized } = component;
 
+  const enableLabel = t('status.configure.shared.enable');
+  const disableLabel = t('status.configure.shared.disable');
+
   return (
     <>
       <div className="scc-block">
-        <div className="scc-title">Status</div>
+        <div className="scc-title">{t('common.status')}</div>
 
         <div className="scl-menu">
           <div
@@ -80,7 +85,7 @@ const StatusConfigureLayoutStatus = ({
         <div className={`scs-content ${size} ${design} ${status}`}>
           <div className={`scs-title ${titleSize}`}>
             {icon ? icons[status] : null}
-            {statusText[status]}
+            {statusText[status] ? t(statusText[status]) : null}
           </div>
         </div>
 
@@ -88,27 +93,29 @@ const StatusConfigureLayoutStatus = ({
           <div className="scs-options">
             <div className="scl-options-column">
               <Tabs
-                label="Incident color"
+                label={t('status.configure.shared.incidentColor')}
                 id="status-incident-color"
                 options={affectTextIds}
                 activeOption={status}
                 onChange={(value) =>
                   setComponentValue(componentId, 'status', value)
                 }
-                shortDescription="This is for testing only and will not be saved"
+                shortDescription={t('status.configure.shared.testingOnly')}
               />
               <Tabs
-                label="Banner size"
+                label={t('status.configure.shared.bannerSize')}
                 id="status-banner-size"
                 options={statusSizes}
                 activeOption={size}
                 onChange={(value) =>
                   setComponentValue(componentId, 'size', value)
                 }
-                shortDescription="Change the size of the status banner"
+                shortDescription={t(
+                  'status.configure.shared.bannerSizeDescription'
+                )}
               />
               <Tabs
-                label="Title size"
+                label={t('status.configure.shared.titleSize')}
                 id="status-title-size"
                 options={statusSizes}
                 activeOption={titleSize}
@@ -119,24 +126,28 @@ const StatusConfigureLayoutStatus = ({
             </div>
             <div className="scl-options-column">
               <Tabs
-                label="Show icon"
+                label={t('status.configure.layout.status.showIcon')}
                 id="status-show-icon"
-                options={['Enable', 'Disable']}
-                activeOption={icon ? 'Enable' : 'Disable'}
+                options={[enableLabel, disableLabel]}
+                activeOption={icon ? enableLabel : disableLabel}
                 onChange={(value) =>
-                  setComponentValue(componentId, 'icon', value === 'Enable')
+                  setComponentValue(componentId, 'icon', value === enableLabel)
                 }
-                shortDescription="Show the status icon"
+                shortDescription={t(
+                  'status.configure.layout.status.showIconDescription'
+                )}
               />
               <Tabs
-                label="Design"
+                label={t('status.configure.shared.design')}
                 id="status-design"
                 options={statusBarDesign}
                 activeOption={design}
                 onChange={(value) =>
                   setComponentValue(componentId, 'design', value)
                 }
-                shortDescription="Change the design of the status banner"
+                shortDescription={t(
+                  'status.configure.shared.designDescription'
+                )}
               />
             </div>
           </div>

@@ -1,5 +1,6 @@
 // import dependencies
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import IncidentMonitorsList from './list';
@@ -26,8 +27,12 @@ const IncidentMonitors = ({
 }: IncidentMonitorsProps) => {
   const { monitorIds = [], affect } = values || {};
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
+  const { t } = useTranslation();
 
   const selectedStatusInformation = getIncidentAffect(affect, false);
+
+  const getAffectText = (id: string) =>
+    t(`incident.affect.${id.toLowerCase()}`);
 
   const color =
     typeof selectedStatusInformation === 'object' &&
@@ -37,16 +42,16 @@ const IncidentMonitors = ({
   const text =
     typeof selectedStatusInformation === 'object' &&
     selectedStatusInformation !== null
-      ? selectedStatusInformation.text
+      ? getAffectText(selectedStatusInformation.id)
       : selectedStatusInformation;
 
   return (
     <div>
       <div className="icm-container">
         <div className="icm-title">
-          <div className="input-label">Affected Monitors</div>
+          <div className="input-label">{t('incident.affectedMonitors')}</div>
           <div className="input-short-description">
-            Select the monitors that are affected by this incident.
+            {t('incident.affectedMonitorsDescription')}
           </div>
         </div>
         {handleChange && (
@@ -63,7 +68,7 @@ const IncidentMonitors = ({
                 <div style={{ color }}>{text}</div>
               </Dropdown.Trigger>
               <Dropdown.List fullWidth isOpen={dropdownIsOpen}>
-                {affectTextArray.map(({ id, color, text }) => (
+                {affectTextArray.map(({ id, color }) => (
                   <Dropdown.Item
                     key={id}
                     style={{ color }}
@@ -71,7 +76,7 @@ const IncidentMonitors = ({
                     isSelected={id === affect}
                     onClick={() => handleChange('affect', id)}
                   >
-                    {text}
+                    {getAffectText(id)}
                   </Dropdown.Item>
                 ))}
               </Dropdown.List>

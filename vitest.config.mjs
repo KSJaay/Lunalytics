@@ -28,5 +28,6 @@ export default defineConfig({
       ],
       reporter: ['text', 'html', 'lcov'],
     },
+    isolate: false,
   },
 });

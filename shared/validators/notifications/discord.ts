@@ -86,7 +86,7 @@ const zodDiscord = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNameDiscord' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNameDiscord',
+        message: 'common.error.invalidFriendlyName',
       }),
     token: zod
       .string({ error: 'common.error.missingDiscordWebhookUrl' })

@@ -1,4 +1,5 @@
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 import validateStatusSettings from '../../../../shared/validators/status/settings';
 import validateStatusLayout from '../../../../shared/validators/status/layout';
 import { createPostRequest } from '../../../services/axios';
@@ -29,6 +30,8 @@ const handleCreateOrEditStatusPage = async (
   isEdit: boolean,
   statusPageId?: string
 ) => {
+  const i18n = getI18n();
+
   try {
     validateStatusSettings(settings);
     validateStatusLayout(layout);
@@ -38,9 +41,7 @@ const handleCreateOrEditStatusPage = async (
       .reduce((a, b) => [...a, ...b.monitors], []);
 
     if (monitors.length === 0) {
-      toast.error(
-        'Unable to create status page: No monitors found. Please add at least one monitor to uptime graph or uptime metrics.'
-      );
+      toast.error(i18n.t('status.error.noMonitors'));
 
       return false;
     }
@@ -56,8 +57,8 @@ const handleCreateOrEditStatusPage = async (
     });
 
     const message = isEdit
-      ? 'Status page updated successfully!'
-      : 'Status page created successfully!';
+      ? i18n.t('status.updated')
+      : i18n.t('status.created');
 
     toast.success(message);
     callback(query.data.data);
@@ -68,21 +69,23 @@ const handleCreateOrEditStatusPage = async (
       error instanceof ObjectSchemaValidatorError ||
       error instanceof StatusPageValidatorError
     ) {
-      toast.error(error.message);
+      toast.error(i18n.t(error.message, { nsSeparator: false }));
       return false;
     }
 
     if (error.response?.data?.message) {
-      const message = isEdit
-        ? 'Unable to edit status page: '
-        : 'Unable to create status page: ';
+      const message = error.response.data.message;
 
-      toast.error(message + error.response.data.message);
+      toast.error(
+        isEdit
+          ? i18n.t('status.error.unableToEdit', { message })
+          : i18n.t('status.error.unableToCreate', { message })
+      );
 
       return false;
     }
 
-    toast.error('Unknown error occured. Please try again.');
+    toast.error(i18n.t('common.error.unknownErrorTryAgain'));
     return false;
   }
 };

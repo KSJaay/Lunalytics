@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
 import { Button } from '@lunalytics/ui';
 import { IoKey } from 'react-icons/io5';
+import { useTranslation } from 'react-i18next';
 import { API_TOKEN_ERRORS } from '../../../../shared/constants/errors/apiToken';
 
 // import local files
@@ -15,6 +16,7 @@ import useFetch from '../../../hooks/useFetch';
 import useModalContext from '../../../context/modal';
 
 const ManageApiTokens = () => {
+  const { t } = useTranslation();
   const { allTokens, setTokens } = useTokensContext();
   const { openModal, closeModal } = useModalContext();
 
@@ -26,7 +28,7 @@ const ManageApiTokens = () => {
     onFailure: (error) => {
       if (error.response.data.code === API_TOKEN_ERRORS['AT003'].code) return;
 
-      toast.error("Couldn't fetch api tokens");
+      toast.error(t('settings.toast.fetchApiTokensFailed'));
     },
   });
 
@@ -66,7 +68,7 @@ const ManageApiTokens = () => {
             openModal(<SettingsApiCreateModal closeModal={closeModal} />)
           }
         >
-          Create Token
+          {t('settings.api.createToken')}
         </Button>
       </div>
 
@@ -75,7 +77,7 @@ const ManageApiTokens = () => {
           <div className="content-empty-icon">
             <IoKey className="settings-empty-icon" />
           </div>
-          <div className="content-empty-text">No tokens found</div>
+          <div className="content-empty-text">{t('settings.api.noTokens')}</div>
         </div>
       ) : null}
 

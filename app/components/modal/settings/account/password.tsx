@@ -2,6 +2,7 @@ import '../styles.scss';
 
 // import dependencies
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, Input, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -27,6 +28,7 @@ const SettingsAccountPasswordModal = ({
   id,
   closeModal,
 }: SettingsAccountPasswordModalProps) => {
+  const { t } = useTranslation();
   const [values, setValues] = useState<{
     current: string;
     new: string;
@@ -90,10 +92,10 @@ const SettingsAccountPasswordModal = ({
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={submit}>
-            Update
+            {t('common.update')}
           </Button>
         </>
       }
@@ -102,7 +104,7 @@ const SettingsAccountPasswordModal = ({
     >
       <Input
         id={`settings-current-password-${id}`}
-        title="Current Password"
+        title={t('settings.modal.account.password.current')}
         value={values.current}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           handlePasswordChange('current', e.target.value)
@@ -124,11 +126,11 @@ const SettingsAccountPasswordModal = ({
             )}
           </div>
         }
-        error={values.errors.current}
+        error={values.errors.current && t(values.errors.current)}
       />
       <Input
         id={`settings-new-password-${id}`}
-        title="New Password"
+        title={t('settings.modal.account.password.new')}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           handlePasswordChange('new', e.target.value)
         }
@@ -150,14 +152,14 @@ const SettingsAccountPasswordModal = ({
             )}
           </div>
         }
-        error={values.errors.new}
+        error={values.errors.new && t(values.errors.new)}
       />
 
       <RegisterChecklist password={values.new} />
 
       <Input
         id={`settings-repeat-password-${id}`}
-        title="Repeat New Password"
+        title={t('settings.modal.account.password.repeat')}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           handlePasswordChange('repeat', e.target.value)
         }
@@ -166,7 +168,7 @@ const SettingsAccountPasswordModal = ({
         }
         type="password"
         value={values.repeat}
-        error={values.errors.repeat}
+        error={values.errors.repeat && t(values.errors.repeat)}
       />
     </Modal>
   );

@@ -1,5 +1,6 @@
 // import dependencies
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { observer } from 'mobx-react-lite';
 import { Button, Input, Modal } from '@lunalytics/ui';
 
@@ -22,6 +23,7 @@ const SettingsAccountUsernameModal = ({
   value,
   closeModal,
 }: SettingsAccountUsernameModalProps) => {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const { updateUsingKey } = useUserContext();
 
@@ -35,7 +37,7 @@ const SettingsAccountUsernameModal = ({
     ) as HTMLInputElement | null;
 
     if (!inputElement) {
-      setError('Error finding user input.');
+      setError(t('settings.modal.account.username.inputNotFound'));
       return;
     }
 
@@ -54,10 +56,10 @@ const SettingsAccountUsernameModal = ({
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={submit}>
-            Update
+            {t('common.update')}
           </Button>
         </>
       }
@@ -68,7 +70,7 @@ const SettingsAccountUsernameModal = ({
         id={`settings-edit-${id}`}
         title={title}
         defaultValue={value}
-        error={error}
+        error={error && t(error)}
       />
     </Modal>
   );

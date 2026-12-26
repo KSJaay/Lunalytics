@@ -2,6 +2,7 @@ import './styles.scss';
 
 // import dependencies
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import type { ContextStatusIncidentProps } from '../../../../../../shared/types/context/status';
 
@@ -18,6 +19,7 @@ const StatusConfigureLayoutHistoryList = ({
   incidents?: HistoryIncident[];
   size: number;
 } & React.HTMLAttributes<HTMLDivElement>) => {
+  const { t } = useTranslation();
   const incidentsList: HistoryDay[] = [];
 
   for (let i = 0; i < size; i++) {
@@ -38,7 +40,9 @@ const StatusConfigureLayoutHistoryList = ({
 
   return (
     <div className="sclh-container" {...props}>
-      <div className="sclh-title">PAST INCIDENTS</div>
+      <div className="sclh-title">
+        {t('status.configure.layout.history.pastIncidents')}
+      </div>
 
       {incidentsList.map((incident, index) => {
         if (Array.isArray(incident)) {
@@ -84,7 +88,9 @@ const StatusConfigureLayoutHistoryList = ({
             <div className="sclh-date">
               {dayjs(incident.createdAt).format('MMM DD, YYYY')}
             </div>
-            <div className="sclh-subtitle">No incidents reported.</div>
+            <div className="sclh-subtitle">
+              {t('status.configure.layout.history.noIncidents')}
+            </div>
           </div>
         );
       })}

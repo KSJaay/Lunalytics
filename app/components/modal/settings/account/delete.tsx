@@ -4,6 +4,7 @@ import '../styles.scss';
 // import dependencies
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { Alert, Button, Input, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -14,7 +15,9 @@ const SettingsAccountDeleteModal = ({
 }: {
   closeModal: () => void;
 }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
+  const confirmPhrase = t('settings.modal.account.delete.confirmPhrase');
 
   const handleDeleteAccount = async () => {
     try {
@@ -24,32 +27,36 @@ const SettingsAccountDeleteModal = ({
         ) as HTMLInputElement | null
       )?.value;
 
-      if (deleteConfirm?.toLowerCase().trim() !== 'delete account') {
-        toast.error('Enter delete account to confirm.');
+      if (
+        deleteConfirm?.toLowerCase().trim() !== confirmPhrase.toLowerCase()
+      ) {
+        toast.error(
+          t('settings.modal.account.enterToConfirm', { phrase: confirmPhrase })
+        );
         return;
       }
 
       const query = await createPostRequest('/api/user/delete/account');
 
       if (query.status === 200) {
-        toast.success('Account as been deleted!');
+        toast.success(t('settings.modal.account.delete.success'));
         closeModal();
         return navigate('/login');
       }
 
-      toast.error('Something went wrong, please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     } catch (error: any) {
       if (error.response?.status === 403) {
-        return toast.error(error.response.data);
+        return toast.error(t(error.response.data));
       }
 
-      toast.error('Something went wrong, please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
   return (
     <Modal
-      title="Delete Account"
+      title={t('settings.modal.account.delete.title')}
       actions={
         <>
           <Button
@@ -57,7 +64,7 @@ const SettingsAccountDeleteModal = ({
             color="gray"
             onClick={closeModal}
           >
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             id="delete-account-confirm-button"
@@ -65,7 +72,7 @@ const SettingsAccountDeleteModal = ({
             variant="flat"
             onClick={handleDeleteAccount}
           >
-            Delete account
+            {t('settings.modal.account.delete.button')}
           </Button>
         </>
       }
@@ -73,23 +80,25 @@ const SettingsAccountDeleteModal = ({
     >
       <Alert
         status="error"
-        title="Warning"
-        description="The following action is not reversible. Please be certain before you proceed."
+        title={t('common.warning')}
+        description={t('settings.modal.account.irreversibleWarning')}
       />
 
       <Input
         id="settings-delete-account-confirm"
         title={
           <div className="settings-modal-confirm-label">
-            To verify, type{' '}
-            <span>delete account</span> below:
+            <Trans
+              i18nKey="settings.modal.account.verifyLabel"
+              values={{ phrase: confirmPhrase }}
+              components={{ highlight: <span /> }}
+            />
           </div>
         }
       />
 
       <div className="settings-modal-warning">
-        By continuing, your account will be deleted, along with any access you
-        have to Lunalytics.
+        {t('settings.modal.account.delete.description')}
       </div>
     </Modal>
   );

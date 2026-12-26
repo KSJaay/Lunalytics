@@ -4,6 +4,7 @@ import '../styles.scss';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { Button, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -30,6 +31,7 @@ const MemberPermissionsModal = ({
   canAssignAdministrator?: boolean;
   exclusiveAdministrator?: boolean;
 }) => {
+  const { t } = useTranslation();
   const [perms, setPermission] = useState(member?.permission);
   const { updateUserPermission } = useTeamContext();
   const { hasPermission } = useUserContext();
@@ -44,20 +46,18 @@ const MemberPermissionsModal = ({
       if (onSuccess) onSuccess(perms);
       else updateUserPermission(member.email, perms);
 
-      toast.success('User permissions updated successfully.');
+      toast.success(t('settings.modal.manage.permissions.success'));
       onClose();
     } catch (error: any) {
       if (error.response?.status === 400) {
         if (error.response.data.message) {
-          return toast.error(error.response.data.message);
+          return toast.error(t(error.response.data.message));
         }
 
-        return toast.error(
-          "You don't have permission to assign this permission."
-        );
+        return toast.error(t('settings.modal.manage.permissions.notAllowed'));
       }
 
-      return toast.error('Something went wrong, please try again later.');
+      return toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
@@ -83,14 +83,14 @@ const MemberPermissionsModal = ({
 
   return (
     <Modal
-      title="Change Permissions"
+      title={t('settings.modal.manage.permissions.title')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={onClose}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={handleConfirm}>
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
@@ -99,9 +99,11 @@ const MemberPermissionsModal = ({
     >
       <div className="settings-modal-permissions">
         <div>
-          <div className="input-label">User Permissions</div>
+          <div className="input-label">
+            {t('settings.modal.userPermissions')}
+          </div>
           <div className="input-short-description">
-            Permissions are used to restrict what the user can access.
+            {t('settings.modal.manage.permissions.description')}
           </div>
           <div className="settings-modal-permissions-list">
             {permissions.map((permission) => (
@@ -111,8 +113,8 @@ const MemberPermissionsModal = ({
               >
                 <SwitchWithText
                   key={permission.title}
-                  label={permission.title}
-                  shortDescription={permission.description}
+                  label={t(permission.title)}
+                  shortDescription={t(permission.description)}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     changePermission(
                       event.target.checked,

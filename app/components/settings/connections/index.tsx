@@ -1,6 +1,7 @@
 // import dependencies
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Loading from '../../ui/loading';
@@ -9,6 +10,7 @@ import { getProviderById } from '../../../../shared/constants/provider';
 import useAuthenticationContext from '../../../context/authentication';
 
 const SettingsAuthentication = () => {
+  const { t } = useTranslation();
   const { config, setConfig } = useAuthenticationContext();
 
   const { isLoading } = useFetch({
@@ -17,7 +19,7 @@ const SettingsAuthentication = () => {
       setConfig(data);
     },
     onFailure: () => {
-      toast.error("Couldn't fetch authentication configuration");
+      toast.error(t('settings.toast.fetchAuthConfigFailed'));
     },
   });
 
@@ -33,17 +35,17 @@ const SettingsAuthentication = () => {
       <div className="sat-header">
         <div className="settings-header-content">
           <div className="settings-subtitle settings-header-subtitle">
-            Connections
+            {t('settings.connections.title')}
           </div>
           <div className="sat-subheader">
-            Connect your account to various services for easier sign-in.
+            {t('settings.connections.description')}
           </div>
         </div>
       </div>
 
       <div>
         {config.providers.length < 1 ? (
-          <div>No providers available</div>
+          <div>{t('settings.connections.noProviders')}</div>
         ) : (
           config.providers.map((providerId) => {
             const provider = getProviderById(providerId);

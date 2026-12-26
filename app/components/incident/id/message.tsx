@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import classNames from 'classnames';
 import { MdEdit } from 'react-icons/md';
 import { FaTrashCan } from 'react-icons/fa6';
+import { Trans, useTranslation } from 'react-i18next';
 
 // import local files
 import IncidentEditMessageModal from '../../modal/incident/editUpdate';
@@ -27,6 +28,7 @@ const IncidentIdMessage = ({
   incidentPosition,
 }: IncidentIdMessageProps) => {
   const { openModal } = useModalContext();
+  const { t } = useTranslation();
 
   const classes = classNames('iid-content', status);
 
@@ -34,7 +36,13 @@ const IncidentIdMessage = ({
     <div className={classes}>
       <div className="background">
         <div className="header">
-          <div className="title">{status}</div>
+          <div className="title">
+            {status
+              ? t(`incident.status.${status.toLowerCase()}`, {
+                  defaultValue: status,
+                })
+              : null}
+          </div>
         </div>
         <div
           className="icon"
@@ -67,12 +75,15 @@ const IncidentIdMessage = ({
       <div className="iid-description">{message}</div>
 
       <div className="iid-footer">
-        Created at{' '}
-        <span>
-          {createdAt
-            ? dayjs(new Date(createdAt)).format('MMMM DD, YYYY HH:mm A')
-            : null}
-        </span>
+        <Trans
+          i18nKey="incident.createdAt"
+          values={{
+            date: createdAt
+              ? dayjs(new Date(createdAt)).format('MMMM DD, YYYY HH:mm A')
+              : '',
+          }}
+          components={{ date: <span /> }}
+        />
       </div>
     </div>
   );

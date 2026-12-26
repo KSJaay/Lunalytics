@@ -1,7 +1,11 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import StatusLayoutLineChart from './chart/line';
 
 const StatusConfigureLayoutMetricsTypeNerdy = ({ showPing, showTitle }) => {
+  const { t } = useTranslation();
   return (
     <div className="sclh-content">
       <div className="sclgn-container">
@@ -14,20 +18,30 @@ const StatusConfigureLayoutMetricsTypeNerdy = ({ showPing, showTitle }) => {
         {showPing ? (
           <div className="sclgn-stats-container">
             <div className="sclgn-stats-content">
-              <div className="sclgn-stats-title">Uptime</div>
+              <div className="sclgn-stats-title">{t('common.uptime')}</div>
               <div className="sclgn-stats-subtitle">99.99%</div>
             </div>
             <div className="sclgn-stats-content">
-              <div className="sclgn-stats-title">Response Time</div>
-              <div className="sclgn-stats-subtitle">120 ms</div>
+              <div className="sclgn-stats-title">
+                {t('common.responseTime')}
+              </div>
+              <div className="sclgn-stats-subtitle">
+                {t('status.configure.shared.latencyMs', { latency: 120 })}
+              </div>
             </div>
             <div className="sclgn-stats-content">
-              <div className="sclgn-stats-title">Outages</div>
-              <div className="sclgn-stats-subtitle">4 outages</div>
+              <div className="sclgn-stats-title">
+                {t('status.configure.shared.outages')}
+              </div>
+              <div className="sclgn-stats-subtitle">
+                {t('status.configure.shared.outagesCount', { count: 4 })}
+              </div>
             </div>
             <div className="sclgn-stats-content">
-              <div className="sclgn-stats-title">Last Check</div>
-              <div className="sclgn-stats-subtitle">32 secs ago</div>
+              <div className="sclgn-stats-title">{t('common.lastCheck')}</div>
+              <div className="sclgn-stats-subtitle">
+                {t('status.configure.shared.secondsAgo', { count: 32 })}
+              </div>
             </div>
           </div>
         ) : null}

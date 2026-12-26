@@ -1,13 +1,17 @@
 import './checklist.scss';
 
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 const RegisterChecklist = ({ password = '' }: { password: string }) => {
+  const { t } = useTranslation();
   const handEightCharacters = password.length >= 8;
   const hasLetter = /[a-zA-Z]+/.test(password);
   const hasNumberOrSymbol = /[0-9!@#$%^&*~_\-+=]+/.test(password);
 
   return (
     <div className="check-list">
-      <div className="check-title">Must contain at least:</div>
+      <div className="check-title">{t('register.checklist.title')}</div>
       <div>
         <div className="check-container">
           <input
@@ -24,7 +28,9 @@ const RegisterChecklist = ({ password = '' }: { password: string }) => {
               <polyline points="1 9 7 14 15 4"></polyline>
             </svg>
           </label>
-          <div className="check-description">Eight characters</div>
+          <div className="check-description">
+            {t('register.checklist.eightCharacters')}
+          </div>
         </div>
 
         <div className="check-container">
@@ -42,7 +48,9 @@ const RegisterChecklist = ({ password = '' }: { password: string }) => {
               <polyline points="1 9 7 14 15 4"></polyline>
             </svg>
           </label>
-          <div className="check-description">One letter</div>
+          <div className="check-description">
+            {t('register.checklist.oneLetter')}
+          </div>
         </div>
 
         <div className="check-container">
@@ -60,7 +68,9 @@ const RegisterChecklist = ({ password = '' }: { password: string }) => {
               <polyline points="1 9 7 14 15 4"></polyline>
             </svg>
           </label>
-          <div className="check-description">One number or symbol</div>
+          <div className="check-description">
+            {t('register.checklist.oneNumberOrSymbol')}
+          </div>
         </div>
       </div>
     </div>

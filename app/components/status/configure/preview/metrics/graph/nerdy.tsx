@@ -1,6 +1,7 @@
 // import dependencies
 import dayjs from 'dayjs';
 import relativeDayjs from 'dayjs/plugin/relativeTime';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import StatusLayoutLineChart from '../../../layout/metrics/type/chart/line';
@@ -24,6 +25,8 @@ const StatusPageMetricsNerdyGraph = ({
   heartbeats?: MetricHeartbeat[];
   incidentCount?: number;
 }) => {
+  const { t } = useTranslation();
+
   if (!heartbeats.length) return null;
 
   const lastHeartbeat = heartbeats[0];
@@ -43,21 +46,31 @@ const StatusPageMetricsNerdyGraph = ({
         {showPing ? (
           <div className="spmn-content">
             <div className="spmn-item">
-              <div className="spmn-title">Uptime</div>
+              <div className="spmn-title">{t('common.uptime')}</div>
               <div className="spmn-subtitle">
                 {uptimePercentage.toFixed(2).replace(/\.00$/, '')}%
               </div>
             </div>
             <div className="spmn-item">
-              <div className="spmn-title">Response Time</div>
-              <div className="spmn-subtitle">{ms.toLocaleString()} ms</div>
+              <div className="spmn-title">{t('common.responseTime')}</div>
+              <div className="spmn-subtitle">
+                {t('status.configure.shared.latencyMs', {
+                  latency: ms.toLocaleString(),
+                })}
+              </div>
             </div>
             <div className="spmn-item">
-              <div className="spmn-title">Outages</div>
-              <div className="spmn-subtitle">{incidentCount} outages</div>
+              <div className="spmn-title">
+                {t('status.configure.shared.outages')}
+              </div>
+              <div className="spmn-subtitle">
+                {t('status.configure.shared.outagesCount', {
+                  count: incidentCount,
+                })}
+              </div>
             </div>
             <div className="spmn-item">
-              <div className="spmn-title">Last Check</div>
+              <div className="spmn-title">{t('common.lastCheck')}</div>
               <div className="spmn-subtitle">
                 {dayjs(lastHeartbeat.date).fromNow()}
               </div>

@@ -4,6 +4,7 @@ import '../styles/pages/login.scss';
 import { toast } from 'react-toastify';
 import { Input } from '@lunalytics/ui';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import useFetch from '../hooks/useFetch';
@@ -21,14 +22,18 @@ interface EditEmailProps extends React.HTMLAttributes<HTMLDivElement> {
   email: string;
 }
 
-const EditEmail = ({ email, ...props }: EditEmailProps) => (
-  <div className="login-header-subtitle">
-    {email}
-    <div className="login-header-subtitle-link" {...props}>
-      Edit email
+const EditEmail = ({ email, ...props }: EditEmailProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <div className="login-header-subtitle">
+      {email}
+      <div className="login-header-subtitle-link" {...props}>
+        {t('common.edit')}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Login = () => {
   const [searchParams] = useSearchParams();
@@ -50,6 +55,7 @@ const Login = () => {
   } = useSingleAuth();
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   if (isLoading) {
     return <Loading />;
@@ -97,9 +103,7 @@ const Login = () => {
       }
     } catch (error) {
       console.log(error);
-      toast.error(
-        'An error occurred during data submission. Please try again.'
-      );
+      toast.error(t('login.error.submission'));
     }
   };
 
@@ -108,23 +112,23 @@ const Login = () => {
       <LoginLayout
         showProviders
         providers={providers}
-        title="Welcome Back"
+        title={t('login.welcomeBack')}
         subtitle={
           <>
-            <div>Enter your email to sign in or register</div>
+            <div>{t('login.enterEmail')}</div>
             {errors['general'] && (
-              <div className="input-error-general">{errors['general']}</div>
+              <div className="input-error-general">{t(errors['general'])}</div>
             )}
           </>
         }
       >
         <LoginForm onSubmit={onSubmit}>
           <Input
-            title="Email"
+            title={t('common.email')}
             placeholder="example@lunalytics.xyz"
             id="email"
             value={inputs.email || ''}
-            error={errors.email}
+            error={errors.email && t(errors.email)}
             onBlur={handleInput}
             onChange={handleInputChange}
           />
@@ -137,7 +141,7 @@ const Login = () => {
     return (
       <LoginLayout
         onSubmit={onSubmit}
-        title="Enter password"
+        title={t('login.enterPassword')}
         subtitle={
           <>
             <EditEmail
@@ -149,20 +153,20 @@ const Login = () => {
               }}
             />
             {errors['general'] && (
-              <div className="input-error-general">{errors['general']}</div>
+              <div className="input-error-general">{t(errors['general'])}</div>
             )}
           </>
         }
       >
-        <LoginForm buttonText="Sign in" onSubmit={onSubmit}>
+        <LoginForm buttonText={t('login.signIn')} onSubmit={onSubmit}>
           <Input
             type="password"
             id="password"
-            title="Password"
+            title={t('common.password')}
             onBlur={handleInput}
             onChange={handleInputChange}
             value={inputs.password || ''}
-            error={errors.password}
+            error={errors.password && t(errors.password)}
           />
         </LoginForm>
       </LoginLayout>
@@ -172,10 +176,10 @@ const Login = () => {
   return (
     <LoginLayout
       onSubmit={onSubmit}
-      title="Enter details"
+      title={t('login.enterDetails')}
       subtitle={
         <>
-          <div>Enter your details to register</div>
+          <div>{t('login.enterDetailsSubtitle')}</div>
 
           <EditEmail
             email={inputs.email}
@@ -189,29 +193,29 @@ const Login = () => {
           />
 
           {errors['general'] && (
-            <div className="input-error-general">{errors['general']}</div>
+            <div className="input-error-general">{t(errors['general'])}</div>
           )}
         </>
       }
     >
-      <LoginForm buttonText="Register" onSubmit={onSubmit}>
+      <LoginForm buttonText={t('common.register')} onSubmit={onSubmit}>
         <Input
-          title="Username"
+          title={t('common.username')}
           id="username"
           onBlur={handleInput}
           onChange={handleInputChange}
           value={inputs.username || ''}
-          error={errors.username}
+          error={errors.username && t(errors.username)}
         />
 
         <Input
           type="password"
           id="password"
-          title="Password"
+          title={t('common.password')}
           onBlur={handleInput}
           onChange={handleInputChange}
           value={inputs.password || ''}
-          error={errors.password}
+          error={errors.password && t(errors.password)}
         />
 
         <RegisterChecklist password={inputs.password} />
@@ -219,11 +223,11 @@ const Login = () => {
         <Input
           type="password"
           id="confirmPassword"
-          title="Confirm password"
+          title={t('common.confirmPassword')}
           onBlur={handleInput}
           onChange={handleInputChange}
           value={inputs.confirmPassword || ''}
-          error={errors.confirmPassword}
+          error={errors.confirmPassword && t(errors.confirmPassword)}
         />
       </LoginForm>
     </LoginLayout>

@@ -4,6 +4,7 @@ import './styles.scss';
 import { useEffect, useMemo, useState } from 'react';
 import { IoMdClose } from 'react-icons/io';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 import MenuSidePanel from './sidePanel';
 import { IoArrowBack } from 'react-icons/io5';
@@ -24,6 +25,7 @@ const Menu = observer(
       }>;
     }>;
   }) => {
+    const { t } = useTranslation();
     const { closeSettings, openModal } = useModalContext();
     const [activeItemId, setActiveItemId] = useState<string | null>(null);
     const [isMobileWindow, setIsMobileWindow] = useState<boolean>(false);
@@ -56,7 +58,7 @@ const Menu = observer(
     }, [activeItemId, items, isMobileWindow]);
 
     const ActiveComponent =
-      activeItem?.component || (() => <div>Select an item</div>);
+      activeItem?.component || (() => <div>{t('ui.menu.selectAnItem')}</div>);
 
     if (activeItem && activeItem.isModal) {
       return openModal(<SettingsLogout />);
@@ -85,7 +87,7 @@ const Menu = observer(
                     <IoArrowBack size={20} />
                   </div>
                 ) : null}
-                {activeItem?.title || 'Select an item'}
+                {activeItem?.title || t('ui.menu.selectAnItem')}
                 <div onClick={closeSettings} className="menu-main-header-button">
                   <IoMdClose size={20} />
                 </div>

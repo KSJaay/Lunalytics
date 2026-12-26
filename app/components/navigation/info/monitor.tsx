@@ -15,9 +15,9 @@ import { useTranslation } from 'react-i18next';
 import useNotificationContext from '../../../context/notifications';
 
 const notificationText = {
-  basic: 'Basic',
-  pretty: 'Pretty',
-  nerdy: 'Nerdy',
+  basic: 'notification.basic',
+  pretty: 'notification.pretty',
+  nerdy: 'notification.nerdy',
 };
 
 const MonitorCertificate = ({
@@ -36,7 +36,9 @@ const MonitorCertificate = ({
       <div className="navigation-info-list">
         <div className="navigation-info-item">
           <div>{t('common.valid')}</div>
-          <div>{certificate.isValid ? 'True' : 'False'}</div>
+          <div>
+            {certificate.isValid ? t('common.true') : t('common.false')}
+          </div>
         </div>
 
         <div className="navigation-info-item">
@@ -89,6 +91,8 @@ const MonitorNotification = observer(
 
     if (!notification) return null;
 
+    const format = notificationText[notification.messageType];
+
     return (
       <>
         <div className="navigation-info-subtitle">
@@ -113,7 +117,7 @@ const MonitorNotification = observer(
 
           <div className="navigation-info-item">
             <div>{t('common.format')}</div>
-            <div>{notificationText[notification.messageType]}</div>
+            <div>{format ? t(format) : null}</div>
           </div>
 
           <div className="navigation-info-item">
@@ -147,7 +151,7 @@ const NavigationMonitorInfo = ({ monitor }: { monitor?: MonitorProps }) => {
         </div>
 
         <div className="navigation-info-item">
-          <div>{t('home.info.url')}</div>
+          <div>{t('common.url')}</div>
           <div>
             {monitor.type !== 'tcp'
               ? monitor.url

@@ -3,6 +3,7 @@ import type { ThemeProps } from '../../../../shared/types/context/user';
 
 // import dependencies
 import { Tooltip } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { FaCircleCheck, LiaSyncSolid } from '../../icons';
@@ -14,12 +15,16 @@ const SettingsPersonalisationTheme = ({
   theme: ThemeProps;
   setTheme: (theme: ThemeProps) => void;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <>
-      <div className="settings-subtitle">Theme</div>
+      <div className="settings-subtitle">
+        {t('settings.personalisation.theme')}
+      </div>
 
       <div className="settings-personalisation-options">
-        <Tooltip text="Light" color="gray">
+        <Tooltip text={t('settings.personalisation.themeLight')} color="gray">
           <div
             className={
               theme === 'light'
@@ -35,7 +40,7 @@ const SettingsPersonalisationTheme = ({
             )}
           </div>
         </Tooltip>
-        <Tooltip text="Dark" color="gray">
+        <Tooltip text={t('settings.personalisation.themeDark')} color="gray">
           <div
             className={
               theme === 'dark'
@@ -51,7 +56,7 @@ const SettingsPersonalisationTheme = ({
             )}
           </div>
         </Tooltip>
-        <Tooltip text="Sync with system" color="gray">
+        <Tooltip text={t('settings.personalisation.themeSystem')} color="gray">
           <div
             className={
               theme === 'system'

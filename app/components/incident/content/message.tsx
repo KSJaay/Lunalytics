@@ -1,10 +1,12 @@
 // import local files
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import IncidentIdMessage from '../id/message';
 import useIncidentContext from '../../../context/incidents';
 
 const IncidentContentMessages = ({ incidentId }: { incidentId: string }) => {
   const { getIncidentById } = useIncidentContext();
+  const { t } = useTranslation();
 
   const incident = getIncidentById(incidentId);
 
@@ -12,7 +14,7 @@ const IncidentContentMessages = ({ incidentId }: { incidentId: string }) => {
 
   return (
     <div className="icp-message-container">
-      <div className="input-label">Incident Messages</div>
+      <div className="input-label">{t('incident.messages')}</div>
       {incident.messages.map((message, index) => (
         <IncidentIdMessage
           key={index}

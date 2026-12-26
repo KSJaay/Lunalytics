@@ -1,6 +1,7 @@
 // import dependencies
 import { Input } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Tabs from '../../../../ui/tabs';
@@ -52,6 +53,7 @@ const StatusConfigureLayoutMetricsOptions = ({
   componentId: string;
   monitorId: string;
 }) => {
+  const { t } = useTranslation();
   const { getComponentMonitor, setMonitorValue } = useStatusPageContext();
   const monitor = getComponentMonitor(componentId, monitorId);
 
@@ -63,16 +65,20 @@ const StatusConfigureLayoutMetricsOptions = ({
 
   return (
     <>
-      <div className="sclg-title">Graph options</div>
+      <div className="sclg-title">
+        {t('status.configure.shared.graphOptions')}
+      </div>
       <div className="sclg-container">
         {getGraphType(graphType, title, showPing)}
 
         <div className="sclg-options-container">
           <div className="sclg-options-content">
             <Input
-              title="Graph title"
-              placeholder="Monitors"
-              shortDescription="This can be left blank if you don't want a title"
+              title={t('status.configure.layout.metrics.graphTitle')}
+              placeholder={t('common.monitors')}
+              shortDescription={t(
+                'status.configure.shared.titleBlankDescription'
+              )}
               value={title}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setMonitorValue(componentId, monitorId, 'title', e.target.value)
@@ -82,7 +88,7 @@ const StatusConfigureLayoutMetricsOptions = ({
           <div className="sclg-options-content">
             <Tabs
               options={['Basic', 'Pretty', 'Nerdy']}
-              label="Graph type"
+              label={t('status.configure.shared.graphType')}
               id="metric-graph-type"
               activeOption={graphType}
               onChange={(value) =>
@@ -91,8 +97,10 @@ const StatusConfigureLayoutMetricsOptions = ({
             />
 
             <Switch
-              label="Show Ping"
-              shortDescription="Show the last latency of the monitor on the graph"
+              label={t('status.configure.layout.metrics.showPingOption')}
+              shortDescription={t(
+                'status.configure.layout.metrics.showPingOptionDescription'
+              )}
               checked={showPing}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 setMonitorValue(

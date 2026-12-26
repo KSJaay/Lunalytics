@@ -4,7 +4,7 @@ import '../styles.scss';
 import { LuInfo } from 'react-icons/lu';
 import { observer } from 'mobx-react-lite';
 import { IoArrowBack } from 'react-icons/io5';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 // import local files
 import HomeMonitorHeaderMenu from './menu';
@@ -13,15 +13,15 @@ import useMemberContext from '../../../context/member';
 import type { MonitorType } from '../../../../shared/types/monitor';
 import { MemberPermissionBits } from '../../../../shared/permissions/bitFlags';
 
-export const typeToText = {
-  docker: 'Docker Container',
-  dns: 'DNS',
-  gamedig: 'Game Server',
-  http: 'HTTP/S',
-  json: 'JSON Query',
-  ping: 'Ping',
-  push: 'Push',
-  tcp: 'TCP',
+export const typeToTextKey: Record<MonitorType, string> = {
+  docker: 'monitor.type.docker',
+  dns: 'monitor.type.dns',
+  gamedig: 'monitor.type.gameServer',
+  http: 'monitor.type.httpAndHttps',
+  json: 'monitor.type.json',
+  ping: 'monitor.type.ping',
+  push: 'monitor.type.push',
+  tcp: 'monitor.type.tcp',
 };
 
 interface HomeMonitorHeaderProps {
@@ -39,15 +39,17 @@ const HeaderSubtitle = ({ type, url }: { type: MonitorType; url: string }) => {
   if (type === 'push') {
     return (
       <div className="navigation-header-subtitle">
-        <span>Passive push </span>
-        monitor
+        <Trans
+          i18nKey="home.header.passivePushMonitor"
+          components={{ highlight: <span /> }}
+        />
       </div>
     );
   }
 
   return (
     <div className="navigation-header-subtitle">
-      <span>{typeToText[type]} </span>
+      <span>{typeToTextKey[type] ? t(typeToTextKey[type]) : type} </span>
       {t('home.header.subtitle') + ' '}
       <a href={url} target="_blank" rel="noreferrer">
         {url}

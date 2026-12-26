@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 import { FaTrashCan } from 'react-icons/fa6';
 import { IoArrowBack } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { TbLayoutFilled } from 'react-icons/tb';
 import { FaCog, FaPalette, FaRegEye } from 'react-icons/fa';
 
@@ -18,10 +19,10 @@ import useStatusContext from '../../../context/status';
 import useModalContext from '../../../context/modal';
 
 const menuOptions = [
-  { id: 'Appearance', Icon: FaPalette },
-  { id: 'Settings', Icon: FaCog },
-  { id: 'Layout', Icon: TbLayoutFilled },
-  { id: 'Preview', Icon: FaRegEye },
+  { id: 'Appearance', label: 'status.tabs.appearance', Icon: FaPalette },
+  { id: 'Settings', label: 'status.tabs.settings', Icon: FaCog },
+  { id: 'Layout', label: 'status.tabs.layout', Icon: TbLayoutFilled },
+  { id: 'Preview', label: 'status.tabs.preview', Icon: FaRegEye },
 ];
 
 interface HomeStatusPageHeaderProps {
@@ -50,6 +51,7 @@ const HomeStatusPageHeader = ({
   } = useStatusContext();
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const baseUrl = useCurrentUrl();
 
@@ -74,12 +76,12 @@ const HomeStatusPageHeader = ({
       setActiveStatusPage(null);
 
       deleteStatusPage(statusPageId);
-      toast.success('Status page deleted successfully!');
+      toast.success(t('status.deleted'));
       navigate('/status-pages');
     } catch (error) {
       console.log(error);
       closeModal();
-      toast.error('Something went wrong! Please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
@@ -98,10 +100,9 @@ const HomeStatusPageHeader = ({
         ) : null}
         <div className="navigation-header-title">
           <div>
-            Status Page
-            {statusPage?.settings?.title
-              ? ` - ${statusPage.settings.title}`
-              : 'Lunalytics'}
+            {t('status.headerTitle', {
+              title: statusPage?.settings?.title || 'Lunalytics',
+            })}
           </div>
           {statusPage?.statusUrl ? (
             <div className="navigation-header-subtitle">
@@ -140,7 +141,7 @@ const HomeStatusPageHeader = ({
       </div>
 
       <div className="smc-options">
-        {menuOptions.map(({ id, Icon }) => {
+        {menuOptions.map(({ id, label, Icon }) => {
           const isActive = activePage === id;
 
           return (
@@ -153,7 +154,7 @@ const HomeStatusPageHeader = ({
               <div className="smc-options-item-icon">
                 <Icon />
               </div>
-              <div>{id}</div>
+              <div>{t(label)}</div>
             </div>
           );
         })}

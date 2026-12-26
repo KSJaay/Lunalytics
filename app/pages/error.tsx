@@ -3,9 +3,12 @@ import '../styles/pages/error.scss';
 // import dependencies
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 const ErrorPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
+
   return (
     <div className="error-page-container">
       <div className="error-page-header">
@@ -14,10 +17,10 @@ const ErrorPage = () => {
         <div>4</div>
       </div>
       <div className="error-page-subtitle">
-        Sorry, couldn&#39;t find what you&#39;re looking for!
+        {t('errorPage.notFound')}
       </div>
       <Button color={'gray'} onClick={() => navigate('/home')}>
-        Go to homepage
+        {t('errorPage.goHome')}
       </Button>
     </div>
   );

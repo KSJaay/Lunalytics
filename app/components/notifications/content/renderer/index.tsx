@@ -8,6 +8,9 @@ import type {
   NotificationInputLayoutType,
 } from '../../../../../shared/types/constant/notifications';
 
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import { getNotificationComponent } from './components';
 import * as NotificationPlatformContent from '../../../../constant/notifications/layout';
@@ -23,6 +26,8 @@ const NotificationRenderer = ({
   handleInput: (value: any) => void;
   isEdit: boolean;
 }) => {
+  const { t } = useTranslation();
+
   const componentOnclick = (
     value: string | number | boolean,
     key: string,
@@ -63,7 +68,8 @@ const NotificationRenderer = ({
                 value,
                 getError(errors, component.key),
                 componentOnclick,
-                isEdit
+                isEdit,
+                t
               );
             })}
           </div>
@@ -85,7 +91,8 @@ const NotificationRenderer = ({
         value,
         getError(errors, inputComponent.key),
         componentOnclick,
-        isEdit
+        isEdit,
+        t
       );
     }
   );

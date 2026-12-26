@@ -4,6 +4,7 @@ import '../styles.scss';
 // import dependencies
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { Trans, useTranslation } from 'react-i18next';
 import { Alert, Button, Input, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -19,8 +20,10 @@ const SettingsAccountTransferModal = ({
 }: {
   closeModal: () => void;
 }) => {
+  const { t } = useTranslation();
   const { teamMembers, setTeam } = useTeamContext();
   const { user } = useUserContext();
+  const confirmPhrase = t('settings.modal.account.transfer.confirmPhrase');
 
   const { dropdownIsOpen, selectedId, toggleDropdown, handleDropdownSelect } =
     useDropdown();
@@ -38,7 +41,8 @@ const SettingsAccountTransferModal = ({
 
       setTeam(filteredMembers);
     },
-    onFailure: () => toast.error("Couldn't fetch team members"),
+    onFailure: () =>
+      toast.error(t('settings.modal.account.transfer.fetchMembersError')),
   });
 
   if (isLoading) return null;
@@ -60,11 +64,11 @@ const SettingsAccountTransferModal = ({
 
   return (
     <Modal
-      title="Transfer ownership"
+      title={t('settings.modal.account.transfer.title')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             color="green"
@@ -77,15 +81,20 @@ const SettingsAccountTransferModal = ({
               ).value;
 
               if (
-                transferConfirm.toLowerCase().trim() !== 'transfer ownership'
+                transferConfirm.toLowerCase().trim() !==
+                confirmPhrase.toLowerCase()
               ) {
-                return toast.error('Enter transfer ownership to confirm.');
+                return toast.error(
+                  t('settings.modal.account.enterToConfirm', {
+                    phrase: confirmPhrase,
+                  })
+                );
               }
 
               handleTransferAccount(selectedId, closeModal);
             }}
           >
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
@@ -94,12 +103,12 @@ const SettingsAccountTransferModal = ({
     >
       <Alert
         status="error"
-        title="Warning"
-        description="The following action is not reversible. Please be certain before you proceed."
+        title={t('common.warning')}
+        description={t('settings.modal.account.irreversibleWarning')}
       />
 
       <div className="settings-modal-transfer-label">
-        Select member to transfer ownership
+        {t('settings.modal.account.transfer.selectMemberLabel')}
       </div>
 
       <Dropdown.Container
@@ -113,7 +122,7 @@ const SettingsAccountTransferModal = ({
           toggleDropdown={toggleDropdown}
           asInput
         >
-          {selectedId || 'Select member'}
+          {selectedId || t('settings.modal.account.transfer.selectMember')}
         </Dropdown.Trigger>
         <Dropdown.List isOpen={dropdownIsOpen} fullWidth>
           {dropdownItems}
@@ -124,15 +133,17 @@ const SettingsAccountTransferModal = ({
         id="settings-transfer-confirm"
         title={
           <div className="settings-modal-confirm-label">
-            To verify, type{' '}
-            <span>transfer ownership</span> below:
+            <Trans
+              i18nKey="settings.modal.account.verifyLabel"
+              values={{ phrase: confirmPhrase }}
+              components={{ highlight: <span /> }}
+            />
           </div>
         }
       />
 
       <div className="settings-modal-warning">
-        By continuing, you acknowledge that the application will be transferred
-        to the selected user.
+        {t('settings.modal.account.transfer.description')}
       </div>
     </Modal>
   );

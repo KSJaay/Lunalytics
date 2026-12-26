@@ -4,6 +4,9 @@ import type {
   NotificationProps,
 } from '../../../../../shared/types/notifications';
 
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import NotificationIcon from './icon';
 import Dropdown from '../../../ui/dropdown';
@@ -25,10 +28,13 @@ const NotificationModalPlatform = ({
   platform,
 }: NotificationModalPlatformProps) => {
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
+  const { t } = useTranslation();
 
   return (
     <>
-      <label className="input-label">Notification Type</label>
+      <label className="input-label">
+        {t('notification.notificationType')}
+      </label>
       {isEdit && (
         <Dropdown.Trigger asInput isOpen={dropdownIsOpen}>
           <NotificationIcon

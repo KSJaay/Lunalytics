@@ -2,6 +2,7 @@ import './styles.scss';
 
 // import dependencies
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { FaTrashCan } from '../../../../icons';
@@ -9,14 +10,16 @@ import StatusConfigureLayoutHistoryList from './list';
 import useStatusPageContext from '../../../../../context/status-page';
 
 const StatusConfigureLayoutHistory = ({ componentId, incidents = [] }) => {
+  const { t } = useTranslation();
   const { removeComponent } = useStatusPageContext();
 
   return (
     <div className="scc-block">
-      <div className="scc-title">Incidents History</div>
+      <div className="scc-title">
+        {t('status.configure.layout.history.title')}
+      </div>
       <div className="scc-description">
-        Will display the last 15 days, and if any incidents have occurred
-        it&#39;ll show information about them.
+        {t('status.configure.layout.history.description')}
       </div>
 
       <div className="scl-menu">
