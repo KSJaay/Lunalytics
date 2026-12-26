@@ -20,7 +20,6 @@ import SetupImport from './pages/setupImport';
 import WorkspaceSelector from './routes/workspaceSelector';
 
 const Home = React.lazy(() => import('./pages/home'));
-const Settings = React.lazy(() => import('./pages/settings'));
 const Notifications = React.lazy(() => import('./pages/notifications'));
 const StatusConfigure = React.lazy(() => import('./pages/status-page'));
 const StatusPage = React.lazy(() => import('./pages/status'));
@@ -83,14 +82,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                     <WorkspacePrefetcher>
                       <Incidents />
                     </WorkspacePrefetcher>
-                  </React.Suspense>
-                }
-              />
-              <Route
-                path="/settings"
-                element={
-                  <React.Suspense fallback={<Loading />}>
-                    <Settings />
                   </React.Suspense>
                 }
               />

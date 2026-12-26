@@ -1,4 +1,4 @@
 {
-  "entry": ["server/index.js", "app/main.jsx"],
+  "entry": ["server/index.ts", "app/main.tsx"],
   "ignorePatterns": ["test/**", "scripts/**"]
 }
