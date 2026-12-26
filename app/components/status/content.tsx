@@ -6,6 +6,7 @@ import {
 import { useMemo } from 'react';
 import { Button } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { IoReloadSharp } from 'react-icons/io5';
 import type { ContextStatusProps } from '../../../shared/types/context/status';
 
@@ -25,6 +26,7 @@ const StatusConfigureContent = ({
   currentTab: string;
   showActionBar?: boolean;
 }) => {
+  const { t } = useTranslation();
   const { addStatusPage, activeStatusPage: statusPage } = useStatusContext();
 
   const { resetStatusPage, settings, layoutItems } = useStatusPageContext();
@@ -102,9 +104,7 @@ const StatusConfigureContent = ({
           show={showSaveActionBar}
         >
           <div className="status-action-bar-container">
-            <div className="title">
-              Found some changes! Please save or cancel.
-            </div>
+            <div className="title">{t('common.unsavedChanges')}</div>
             <div className="buttons">
               <Button
                 color="red"
@@ -113,7 +113,7 @@ const StatusConfigureContent = ({
                   resetStatusPage(statusPage.settings, statusPage.layout);
                 }}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button
                 color="green"
@@ -128,7 +128,7 @@ const StatusConfigureContent = ({
                   );
                 }}
               >
-                Save
+                {t('common.save')}
               </Button>
             </div>
           </div>

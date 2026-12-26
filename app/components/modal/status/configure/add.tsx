@@ -10,45 +10,46 @@ import { PiBroadcast } from 'react-icons/pi';
 import { TbLayoutNavbarInactive } from 'react-icons/tb';
 import { FaSignal, FaHtml5, FaCss3Alt } from 'react-icons/fa';
 import { Button, Modal } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 const components = [
   {
-    name: 'Header',
+    name: 'status.components.header',
     icon: <TbLayoutNavbarInactive />,
     type: 'header',
   },
   {
-    name: 'Status',
+    name: 'common.status',
     icon: <PiBroadcast />,
     type: 'status',
   },
   {
-    name: 'Incidents',
+    name: 'common.incidents',
     icon: <IoWarning />,
     type: 'incidents',
   },
   {
-    name: 'Uptime',
+    name: 'common.uptime',
     icon: <FaSignal />,
     type: 'uptime',
   },
   {
-    name: 'Metrics',
+    name: 'status.components.metrics',
     icon: <BsGraphUp />,
     type: 'metrics',
   },
   {
-    name: 'History',
+    name: 'status.components.history',
     icon: <MdHistory />,
     type: 'history',
   },
   {
-    name: 'Custom HTML',
+    name: 'status.components.customHTML',
     icon: <FaHtml5 />,
     type: 'customHTML',
   },
   {
-    name: 'Custom CSS',
+    name: 'status.components.customCSS',
     icon: <FaCss3Alt />,
     type: 'customCSS',
   },
@@ -61,15 +62,16 @@ const StatusConfigureAddModal = ({
   closeModal: () => void;
   createComponent: (type: string) => void;
 }) => {
+  const { t } = useTranslation();
   const [activeComponent, setActiveComponent] = useState<string | null>(null);
 
   return (
     <Modal
-      title="Add New Component"
+      title={t('status.addNewComponent')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Close
+            {t('common.close')}
           </Button>
           <Button
             variant="flat"
@@ -82,7 +84,7 @@ const StatusConfigureAddModal = ({
               closeModal();
             }}
           >
-            Add
+            {t('common.add')}
           </Button>
         </>
       }
@@ -103,7 +105,7 @@ const StatusConfigureAddModal = ({
               }}
             >
               <div className="scma-item-icon">{component.icon}</div>
-              <div className="scma-item-name">{component.name}</div>
+              <div className="scma-item-name">{t(component.name)}</div>
             </div>
           );
         })}

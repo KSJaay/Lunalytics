@@ -99,7 +99,7 @@ const zodTelegram = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNameTelegram' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNameTelegram',
+        message: 'common.error.invalidFriendlyName',
       }),
     messageType: zod
       .string({ error: 'common.error.missingMessageType' })

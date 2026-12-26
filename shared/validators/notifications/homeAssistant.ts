@@ -89,7 +89,7 @@ const zodHomeAssistant = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNameHomeAssistant' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNameHomeAssistant',
+        message: 'common.error.invalidFriendlyName',
       }),
     messageType: zod
       .string({ error: 'common.error.missingMessageType' })

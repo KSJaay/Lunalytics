@@ -1,6 +1,7 @@
 // import dependencies
 import { useContext, createContext, useState, useLayoutEffect } from 'react';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { setupData, setupPages } from '../../shared/data/setup';
@@ -72,6 +73,7 @@ export const useSetup = (
     errors: {},
   }
 ) => {
+  const { t } = useTranslation();
   const [values, setValues] = useState(defaultValues);
   const [page, setPage] = useState(setupData[setupPages.EMAIL_FORM]);
 
@@ -121,9 +123,7 @@ export const useSetup = (
           return setErrors(error?.response?.data);
         }
 
-        return toast.error(
-          'Error while creating user and setting up configuration.'
-        );
+        return toast.error(t('setup.error.userAndConfig'));
       }
     }
 

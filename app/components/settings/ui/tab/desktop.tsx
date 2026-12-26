@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next';
+
 const tabs = (isAdmin: boolean) => [
-  { title: 'GENERAL', items: ['Account', 'Appearance'] },
+  { title: 'settings.tabs.general', items: ['Account', 'Appearance'] },
   {
-    title: 'WORKSPACE',
+    title: 'settings.tabs.workspace',
     items: isAdmin
       ? ['API Token', 'Authentication', 'Invites', 'Manage Team', 'About']
       : ['Manage Team', 'About'],
@@ -17,6 +19,16 @@ export type SettingsTabNames =
   | 'Manage Team'
   | 'About';
 
+export const settingsTabLabels: Record<SettingsTabNames, string> = {
+  Account: 'settings.tabs.account',
+  Appearance: 'settings.tabs.appearance',
+  'API Token': 'settings.tabs.apiToken',
+  Authentication: 'settings.tabs.authentication',
+  Invites: 'settings.tabs.invites',
+  'Manage Team': 'settings.tabs.manageTeam',
+  About: 'settings.tabs.about',
+};
+
 const SettingsTab = ({
   tab,
   handleTabUpdate,
@@ -26,6 +38,8 @@ const SettingsTab = ({
   handleTabUpdate: (tab: SettingsTabNames) => void;
   isAdmin?: boolean;
 }) => {
+  const { t } = useTranslation();
+
   const tabsList = tabs(isAdmin).map(({ title, items }) => {
     const itemsList = items.map((name) => {
       const active = name === tab;
@@ -36,14 +50,14 @@ const SettingsTab = ({
           onClick={() => handleTabUpdate(name as SettingsTabNames)}
           id={`${name.toLowerCase().replace(/\s+/g, '-')}-tab`}
         >
-          {name}
+          {t(settingsTabLabels[name as SettingsTabNames])}
         </div>
       );
     });
 
     return (
       <div key={title}>
-        {title && <div className="settings-tab-title">{title}</div>}
+        {title && <div className="settings-tab-title">{t(title)}</div>}
         <div>{itemsList}</div>
       </div>
     );

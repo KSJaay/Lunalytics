@@ -1,6 +1,7 @@
 // import dependencies
 import { useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { PiDotsSixVerticalBold } from '../../../../icons';
@@ -11,6 +12,7 @@ const StatusConfigureLayoutHeaderLogo = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const {
     settings: { textColor, title = 'Lunalytics', logo = '/logo.svg' },
     getComponent,
@@ -35,7 +37,7 @@ const StatusConfigureLayoutHeaderLogo = ({
       <div className={`sclh-logo-content ${rotation} ${alignment}`}>
         {showLogo ? (
           <div className={`sclh-logo-image ${logoSize}`}>
-            <img src={logo} alt="logo" />
+            <img src={logo} alt={t('status.configure.shared.logoAlt')} />
           </div>
         ) : null}
 

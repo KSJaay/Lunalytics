@@ -2,6 +2,7 @@ import './style.scss';
 
 // import dependencies
 import { Input } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Dropdown from '../ui/dropdown';
@@ -30,25 +31,25 @@ const pgInputs: {
 }[] = [
   {
     id: 'postgresHost',
-    title: 'Postgres host',
+    title: 'setup.database.postgresHost',
     type: 'text',
     placeholder: 'localhost',
   },
   {
     id: 'postgresPort',
-    title: 'Postgres port',
+    title: 'setup.database.postgresPort',
     type: 'text',
     placeholder: '5432',
   },
   {
     id: 'postgresUser',
-    title: 'Postgres user',
+    title: 'setup.database.postgresUser',
     type: 'text',
     placeholder: 'postgres',
   },
   {
     id: 'postgresPassword',
-    title: 'Postgres password',
+    title: 'setup.database.postgresPassword',
     type: 'password',
     placeholder: 'Strong-Password',
   },
@@ -92,6 +93,7 @@ const DropdownItem = ({
 DropdownItem.displayName = 'DropdownItem';
 
 const SetupDatabaseForm = () => {
+  const { t } = useTranslation();
   const { handleInput, inputs, errors, setErrors } = useSetupFormContext();
   const { dropdownIsOpen, toggleDropdown } = useDropdown(false, 'SQLite');
   const selectedDatabase = isDatabaseType(inputs.databaseType)
@@ -105,7 +107,7 @@ const SetupDatabaseForm = () => {
 
   return (
     <>
-      <label className="input-label">Database</label>
+      <label className="input-label">{t('setup.database.label')}</label>
       <Dropdown.Container
         position="center"
         isOpen={dropdownIsOpen}
@@ -118,7 +120,7 @@ const SetupDatabaseForm = () => {
           toggleDropdown={toggleDropdown}
           asInput
         >
-          {!inputs['databaseType'] ? 'Select Database' : null}
+          {!inputs['databaseType'] ? t('setup.database.select') : null}
           {selectedDatabase ? (
             <div className="auth-setup-database-selected">
               <img
@@ -148,8 +150,8 @@ const SetupDatabaseForm = () => {
       <Input
         type="text"
         id="databaseName"
-        title="Database name"
-        error={errors['databaseName']}
+        title={t('setup.database.name')}
+        error={errors['databaseName'] && t(errors['databaseName'])}
         value={inputs['databaseName'] || ''}
         onChange={handleInput}
         onBlur={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -169,7 +171,8 @@ const SetupDatabaseForm = () => {
               <Input
                 key={input.id}
                 {...input}
-                error={errors[input.id]}
+                title={t(input.title)}
+                error={errors[input.id] && t(errors[input.id])}
                 onChange={handleInput}
                 value={inputs[input.id] || ''}
                 onBlur={(e: React.ChangeEvent<HTMLInputElement>) =>

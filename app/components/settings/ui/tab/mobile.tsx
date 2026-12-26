@@ -1,6 +1,6 @@
 import './tab.scss';
 
-import type { SettingsTabNames } from './desktop';
+import { settingsTabLabels, type SettingsTabNames } from './desktop';
 
 // import dependencies
 import {
@@ -11,10 +11,11 @@ import {
   FaUsers,
 } from '../../../icons';
 import { IoKey } from 'react-icons/io5';
+import { useTranslation } from 'react-i18next';
 
 const tabs = (isAdmin: boolean) => [
   {
-    title: 'General Settings',
+    title: 'settings.tabs.generalSettings',
     items: [
       {
         name: 'Account',
@@ -27,7 +28,7 @@ const tabs = (isAdmin: boolean) => [
     ],
   },
   {
-    title: 'Workspace Settings',
+    title: 'settings.tabs.workspaceSettings',
     items: isAdmin
       ? [
           {
@@ -63,6 +64,8 @@ const SettingsMobileTabs = ({
   handleTabChange: (page: SettingsTabNames) => void;
   isAdmin?: boolean;
 }) => {
+  const { t } = useTranslation();
+
   const tabsList = tabs(isAdmin).map(({ title, items }) => {
     const itemsList = items.map((item) => {
       return (
@@ -73,7 +76,9 @@ const SettingsMobileTabs = ({
           onClick={() => handleTabChange(item.name as SettingsTabNames)}
         >
           {item.icon}
-          <div className="settings-mobile-tab-label">{item.name}</div>
+          <div className="settings-mobile-tab-label">
+            {t(settingsTabLabels[item.name as SettingsTabNames])}
+          </div>
           <FaChevronRight className="settings-mobile-tab-arrow" />
         </div>
       );
@@ -81,7 +86,7 @@ const SettingsMobileTabs = ({
 
     return (
       <div key={title}>
-        {title && <div className="settings-mobile-tab-title">{title}</div>}
+        {title && <div className="settings-mobile-tab-title">{t(title)}</div>}
         <div className="settings-mobile-tab-items">{itemsList}</div>
       </div>
     );

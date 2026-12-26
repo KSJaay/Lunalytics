@@ -1,4 +1,5 @@
 import { IoMdClose } from 'react-icons/io';
+import { useTranslation } from 'react-i18next';
 
 const Title = ({ text }: { text: string }) => {
   return (
@@ -49,11 +50,13 @@ const MenuSidePanel = ({
   activeItemTitle?: string;
   closeSettings?: () => void;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="menu-side-panel">
       {isMobile ? (
         <div className="menu-side-header">
-          {activeItemTitle || 'Settings'}
+          {activeItemTitle || t('ui.menu.settings')}
           <div onClick={closeSettings} className="menu-side-header-button">
             <IoMdClose size={20} />
           </div>

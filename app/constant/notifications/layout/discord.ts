@@ -34,7 +34,7 @@ export const DiscordLayout: NotificationInputLayoutType[] = [
         isDataField: true,
         key: 'textMessage',
         title: 'notification.input.text_message',
-        placeholder: 'Alert @everyone',
+        placeholder: 'notification.discord.textMessagePlaceholder',
       },
     ],
   },

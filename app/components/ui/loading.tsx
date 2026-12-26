@@ -35,7 +35,7 @@ const Loading = ({
           <div className="navigation-header">
             <div className="navigation-children">
               <div className={'loading'} {...props}>
-                <img src="/logo.svg" alt="logo" />
+                <img src="/logo.svg" alt={t('ui.logoAlt')} />
               </div>
             </div>
           </div>
@@ -46,7 +46,7 @@ const Loading = ({
 
   return (
     <div className={maxWidth ? 'loading max-width' : 'loading'} {...props}>
-      <img src="/logo.svg" alt="logo" />
+      <img src="/logo.svg" alt={t('ui.logoAlt')} />
     </div>
   );
 };

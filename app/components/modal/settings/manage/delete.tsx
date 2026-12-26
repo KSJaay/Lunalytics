@@ -2,6 +2,7 @@ import '../styles.scss';
 
 // import dependencies
 import { toast } from 'react-toastify';
+import { Trans, useTranslation } from 'react-i18next';
 import { Button, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -19,6 +20,7 @@ const MemberDeleteModal = ({
   onSuccess?: () => void;
   applicationUser?: boolean;
 }) => {
+  const { t } = useTranslation();
   const { removeUser } = useTeamContext();
 
   const handleConfirm = async () => {
@@ -30,32 +32,41 @@ const MemberDeleteModal = ({
       if (onSuccess) onSuccess();
       else removeUser(member.email);
 
-      toast.success('User has been removed successfully.');
+      toast.success(t('settings.modal.manage.delete.success'));
       onClose();
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "Error removing user.");
+      toast.error(
+        t(error.response?.data?.message || 'settings.modal.manage.delete.error')
+      );
     }
   };
 
   return (
     <Modal
-      title="Remove user?"
+      title={t('settings.modal.manage.delete.title')}
       actions={
         <>
           <Button color="gray" variant="flat" onClick={onClose}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="red" variant="flat" onClick={handleConfirm}>
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
       size="xs"
     >
-      By confirming you will be removing
-      <span className="settings-modal-member-emphasis"> {member.email}</span> from the
-      application. Their account will be removed from the database.
-      {applicationUser && ' Their workspace memberships and API tokens will also be removed.'}
+      <Trans
+        i18nKey={
+          applicationUser
+            ? 'settings.modal.manage.delete.descriptionApplicationUser'
+            : 'settings.modal.manage.delete.description'
+        }
+        values={{ email: member.email }}
+        components={{
+          highlight: <span className="settings-modal-member-emphasis" />,
+        }}
+      />
     </Modal>
   );
 };

@@ -1,4 +1,8 @@
+import { useTranslation } from 'react-i18next';
+
 const StatusFooter = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="status-page-footer">
       <a
@@ -6,7 +10,7 @@ const StatusFooter = () => {
         rel="noreferrer"
         href="https://github.com/ksjaay/lunalytics"
       >
-        Powered by Lunalytics
+        {t('status.configure.preview.poweredBy')}
       </a>
     </div>
   );

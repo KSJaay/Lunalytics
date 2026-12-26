@@ -1,5 +1,6 @@
 // import dependencies
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 
 // import local files
 import { createPostRequest } from '../services/axios';
@@ -27,7 +28,7 @@ const handleRegister = async (
 
     if (password !== confirmPassword) {
       console.log('2');
-      return setErrors({ confirmPassword: 'Passwords do not match' });
+      return setErrors({ confirmPassword: 'register.passwordsDoNotMatch' });
     }
 
     const queryParams = invite ? { invite } : {};
@@ -43,7 +44,7 @@ const handleRegister = async (
       queryParams
     );
 
-    toast.success('You have been successfully registered!');
+    toast.success(getI18n().t('register.success'));
 
     if (query.status === 201) {
       const redirect_url = sessionStorage.getItem('redirect_url');
@@ -65,7 +66,7 @@ const handleRegister = async (
       );
     }
 
-    toast.error('Something went wrong!');
+    toast.error(getI18n().t('register.error.generic'));
   }
 };
 

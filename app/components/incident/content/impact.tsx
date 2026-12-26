@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Dropdown from '../../ui/dropdown';
@@ -9,22 +10,23 @@ import { createPostRequest } from '../../../services/axios';
 import useIncidentContext from '../../../context/incidents';
 
 const impactTypes = [
-  { id: 'Outage', text: 'Major Outage', color: 'var(--red-700)' },
+  { id: 'Outage', text: 'incident.affect.outage', color: 'var(--red-700)' },
   {
     id: 'Incident',
-    text: 'Partially Degraded Service',
+    text: 'incident.affect.incident',
     color: 'var(--yellow-700)',
   },
-  // { id: 'Maintenance',text: 'Scheduled Maintenance', color: 'var(--blue-700)' },
+  // { id: 'Maintenance', text: 'incident.affect.maintenance', color: 'var(--blue-700)' },
   {
     id: 'Operational',
-    text: 'All Systems Operational',
+    text: 'incident.affect.operational',
     color: 'var(--green-700)',
   },
 ];
 
 const IncidentContentImpact = () => {
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
+  const { t } = useTranslation();
 
   const { addIncident, activeIncident: incident } = useIncidentContext();
 
@@ -34,7 +36,7 @@ const IncidentContentImpact = () => {
       const typeExists = impactTypes.find((type) => type.id === id);
 
       if (!typeExists) {
-        return toast.error('Invalid type provided');
+        return toast.error(t('incident.toast.invalidType'));
       }
 
       const response = await createPostRequest('/api/incident/update', {
@@ -42,10 +44,10 @@ const IncidentContentImpact = () => {
       });
 
       addIncident(response.data);
-      toast.success('Incident title has been updated successfully!');
+      toast.success(t('incident.toast.titleUpdated'));
     } catch (error) {
       console.log(error);
-      toast.error('Something went wrong! Please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
@@ -55,7 +57,7 @@ const IncidentContentImpact = () => {
 
   return (
     <>
-      <label className="input-label">Impact</label>
+      <label className="input-label">{t('incident.impact')}</label>
       <Dropdown.Container
         isOpen={dropdownIsOpen}
         toggleDropdown={toggleDropdown}
@@ -67,7 +69,7 @@ const IncidentContentImpact = () => {
           toggleDropdown={toggleDropdown}
         >
           <div style={{ color: selectedImpact?.color }}>
-            {selectedImpact?.text}
+            {selectedImpact ? t(selectedImpact.text) : null}
           </div>
         </Dropdown.Trigger>
         <Dropdown.List isOpen={dropdownIsOpen} fullWidth>
@@ -78,7 +80,7 @@ const IncidentContentImpact = () => {
               style={{ color: type.color }}
               onClick={() => updateIncidentImpact(type.id)}
             >
-              {type.text}
+              {t(type.text)}
             </Dropdown.Item>
           ))}
         </Dropdown.List>

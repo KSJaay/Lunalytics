@@ -3,6 +3,7 @@ import './style.scss';
 // import dependencies
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { ProgressBar, Input } from '@lunalytics/ui';
 
 // import local files
@@ -15,7 +16,34 @@ import setupValidators from '../../../shared/validators/setup';
 import submitSetup from '../../handlers/setup';
 import { FaChevronLeft } from '../icons';
 
+const pageText: Record<string, { title: string; subtitle: string }> = {
+  email: {
+    title: 'setup.pages.email.title',
+    subtitle: 'setup.pages.email.subtitle',
+  },
+  password: {
+    title: 'register.choosePassword',
+    subtitle: 'register.enterPassword',
+  },
+  type: { title: 'setup.pages.type.title', subtitle: 'setup.selectOption' },
+  database: { title: 'setup.database.select', subtitle: 'setup.selectOption' },
+  secrets: {
+    title: 'setup.pages.secrets.title',
+    subtitle: 'setup.pages.secrets.subtitle',
+  },
+};
+
+const inputTitles: Record<string, string> = {
+  email: 'common.email',
+  username: 'common.username',
+  password: 'common.password',
+  confirmPassword: 'common.confirmPassword',
+  websiteUrl: 'setup.pages.secrets.websiteUrl',
+  retentionPeriod: 'setup.pages.secrets.retentionPeriod',
+};
+
 const SetupForm = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const {
     errors,
@@ -41,15 +69,13 @@ const SetupForm = () => {
           }
 
           if (error?.response?.data?.general) {
-            toast.error(error?.response?.data?.general);
+            toast.error(t(error?.response?.data?.general));
           }
 
           return setErrors(error?.response?.data);
         }
 
-        return toast.error(
-          'Error occurred while creating user and setting up configuration.'
-        );
+        return toast.error(t('setup.error.userAndConfigOccurred'));
       }
     }
 
@@ -65,25 +91,31 @@ const SetupForm = () => {
           onClick={handleBack}
         >
           <FaChevronLeft />
-          Back
+          {t('setup.back')}
         </div>
       )}
 
-      <div className="auth-form-title">{page.title}</div>
-      <div className="auth-form-subtitle">{page.subtitle}</div>
+      <div className="auth-form-title">
+        {t(pageText[page.name]?.title ?? page.title)}
+      </div>
+      <div className="auth-form-subtitle">
+        {t(pageText[page.name]?.subtitle ?? page.subtitle)}
+      </div>
 
       {page.inputs &&
         page.inputs.map((input) => {
           const type = input.type;
           const id = 'id' in input ? input.id : '';
           const validator = id ? setupValidators[id] : undefined;
+          const title = 'title' in input ? input.title : '';
 
           if (type === 'text' || type === 'password') {
             return (
               <Input
                 key={id}
                 {...input}
-                error={errors[id]}
+                title={t(inputTitles[id] ?? title)}
+                error={errors[id] && t(errors[id])}
                 onChange={handleInput}
                 value={inputs[id] || ''}
                 onBlur={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -116,20 +148,24 @@ const SetupForm = () => {
           className="auth-button"
           onClick={changePage}
         >
-          {page.submit ? 'Complete' : 'Continue'}
+          {page.submit ? t('setup.complete') : t('common.continue')}
         </button>
       )}
 
       <div className="auth-form-subtitle">
-        For any issues checkout our{' '}
-        <a
-          className="auth-setup-help-link"
-          target="_blank"
-          rel="noreferrer"
-          href="https://github.com/ksjaay/lunalytics"
-        >
-          Github
-        </a>
+        <Trans
+          i18nKey="setup.helpText"
+          components={{
+            link: (
+              <a
+                className="auth-setup-help-link"
+                target="_blank"
+                rel="noreferrer"
+                href="https://github.com/ksjaay/lunalytics"
+              />
+            ),
+          }}
+        />
       </div>
 
       <ProgressBar sections={6} progress={page.number} />

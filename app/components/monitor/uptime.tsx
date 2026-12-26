@@ -32,7 +32,7 @@ const MonitorUptime = () => {
           columns={[
             {
               key: 'isDown',
-              label: t('home.monitor.table.status'),
+              label: t('common.status'),
               sortable: true,
               render: (value) => {
                 const classes = classNames('monitor-uptime-info-button', {
@@ -63,7 +63,7 @@ const MonitorUptime = () => {
             },
             {
               key: 'message',
-              label: t('home.monitor.table.message'),
+              label: t('common.message'),
               sortable: true,
               defaultValue: 'Unknown',
             },

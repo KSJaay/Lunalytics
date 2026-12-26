@@ -1,6 +1,7 @@
 import './styles.scss';
 
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FaTrashCan } from 'react-icons/fa6';
 import { Button, Input } from '@lunalytics/ui';
 import { useEffect, useMemo, useState } from 'react';
@@ -10,6 +11,7 @@ import Switch from '../../../ui/switch';
 import useStatusPageContext from '../../../../context/status-page';
 
 const StatusConfigureSettings = () => {
+  const { t } = useTranslation();
   const [domainSize, setDomainSize] = useState(1);
   const { changeValues, settings } = useStatusPageContext();
   const domains = useMemo(
@@ -25,18 +27,19 @@ const StatusConfigureSettings = () => {
     <>
       <div className="scc-block">
         <div>
-          <div className="scc-title">Name and homepage</div>
+          <div className="scc-title">
+            {t('status.configure.settings.nameAndHomepage')}
+          </div>
         </div>
 
         <div className="sc-settings-name">
           <div>
             <label className="input-label" id={`text-input-label-status-url`}>
-              Status Page URL
+              {t('status.configure.settings.statusPageUrl')}
             </label>
 
             <div className="input-short-description">
-              URL will be prefixed with /status (Use &#34;default&#34; to use
-              the index route)
+              {t('status.configure.settings.statusPageUrlDescription')}
             </div>
 
             <div
@@ -62,9 +65,9 @@ const StatusConfigureSettings = () => {
 
           <div>
             <Input
-              title="Name of status page"
-              placeholder="Status"
-              subtitle="This will be used as the page title and friendly name for the status page."
+              title={t('status.configure.settings.name')}
+              placeholder={t('common.status')}
+              subtitle={t('status.configure.settings.nameDescription')}
               value={settings.title}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 changeValues({ title: e.target.value });
@@ -73,9 +76,9 @@ const StatusConfigureSettings = () => {
           </div>
           <div>
             <Input
-              title="Homepage URL"
+              title={t('status.configure.settings.homepageUrl')}
               placeholder="https://lunalytics.xyz"
-              subtitle="URL for where the user will be redirect when they click the logo or title."
+              subtitle={t('status.configure.settings.homepageUrlDescription')}
               value={settings.homepageUrl}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 changeValues({ homepageUrl: e.target.value });
@@ -87,9 +90,11 @@ const StatusConfigureSettings = () => {
 
       <div className="scc-block">
         <div>
-          <div className="scc-title">Custom Domain</div>
+          <div className="scc-title">
+            {t('status.configure.settings.customDomain')}
+          </div>
           <div className="scc-description">
-            Custom domains will show the status page on that domain.
+            {t('status.configure.settings.customDomainDescription')}
           </div>
         </div>
 
@@ -102,7 +107,9 @@ const StatusConfigureSettings = () => {
               <Input
                 key={index}
                 value={domains[index] || ''}
-                placeholder="status.yourdomain.com"
+                placeholder={t(
+                  'status.configure.settings.customDomainPlaceholder'
+                )}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   changeValues({
                     customDomains: [
@@ -135,26 +142,32 @@ const StatusConfigureSettings = () => {
             variant="flat"
             onClick={() => setDomainSize(domainSize + 1)}
           >
-            Add Custom Domain
+            {t('status.configure.settings.addCustomDomain')}
           </Button>
         </div>
       </div>
 
       <div className="scc-block">
-        <div className="scc-title">Toggle settings</div>
+        <div className="scc-title">
+          {t('status.configure.settings.toggleSettings')}
+        </div>
 
         <div className="sc-settings-toggles">
           <Switch
-            label="Publicly available"
-            shortDescription="Should the status page be visible users who are not signed into the application."
+            label={t('status.configure.settings.publiclyAvailable')}
+            shortDescription={t(
+              'status.configure.settings.publiclyAvailableDescription'
+            )}
             checked={settings.isPublic}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               changeValues({ isPublic: e.target.checked });
             }}
           />
           <Switch
-            label="Hide paused monitors"
-            shortDescription="When a monitor is paused, it will not be visible on the status page."
+            label={t('status.configure.settings.hidePausedMonitors')}
+            shortDescription={t(
+              'status.configure.settings.hidePausedMonitorsDescription'
+            )}
             checked={settings.hidePaused}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               changeValues({ hidePaused: e.target.checked });

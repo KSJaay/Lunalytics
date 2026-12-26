@@ -1,6 +1,7 @@
 // import dependencies
 import { useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Switch from '../../../../ui/switch';
@@ -16,6 +17,7 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { setComponentValue, getComponent, layoutItems } =
     useStatusPageContext();
 
@@ -32,11 +34,15 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
 
   return (
     <div className="scl-options-column">
-      <div className="sclh-options-title">Service Status</div>
+      <div className="sclh-options-title">
+        {t('status.configure.shared.serviceStatus')}
+      </div>
       <div className="sclh-options-list">
         <Switch
-          label="Show title"
-          shortDescription="Whether or not the title should be shown"
+          label={t('status.configure.layout.header.showTitle')}
+          shortDescription={t(
+            'status.configure.layout.header.showTitleDescription'
+          )}
           checked={status.showTitle}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
             setComponentValue(componentId, 'status', {
@@ -45,8 +51,10 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
           }}
         />
         <Switch
-          label="Show service status"
-          shortDescription="Whether or not the service status should be shown"
+          label={t('status.configure.layout.header.showServiceStatus')}
+          shortDescription={t(
+            'status.configure.layout.header.showServiceStatusDescription'
+          )}
           checked={status.showStatus}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
             setComponentValue(componentId, 'status', {
@@ -55,7 +63,7 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
           }}
         />
         <Tabs
-          label="Title Size"
+          label={t('status.configure.layout.header.titleSize')}
           id="header-status-title-size"
           options={statusSizes}
           activeOption={status.titleSize}
@@ -64,7 +72,7 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
           }}
         />
         <Tabs
-          label="Status Size"
+          label={t('status.configure.layout.header.statusSize')}
           id="header-status-size"
           options={statusSizes}
           activeOption={status.statusSize}
@@ -74,7 +82,7 @@ const StatusConfigureLayoutHeaderStatusOptions = ({
         />
 
         <Tabs
-          label="Alignment"
+          label={t('status.configure.layout.header.alignment')}
           id="header-status-alignment"
           options={statusAlignments}
           activeOption={status.alignment}

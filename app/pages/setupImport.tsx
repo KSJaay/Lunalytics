@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import '../styles/pages/setup.scss';
 import { Button, Input } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 import SetupImportSQLite from '../components/setup/import/sqlite';
 
 type SourceType = 'json' | 'sqlite' | 'mariadb';
 
 const SetupImport = () => {
+  const { t } = useTranslation();
   const [source, setSource] = useState<SourceType>('sqlite');
   const [file, setFile] = useState<File | null>(null);
   const [hasContinued, setHasContinued] = useState(false);
@@ -29,12 +31,12 @@ const SetupImport = () => {
     return (
       <div className="import-wrapper">
         <div className="import-card">
-          <h2>Importing from SQLite</h2>
+          <h2>{t('setup.import.importingFrom', { source: 'SQLite' })}</h2>
 
           <SetupImportSQLite file={file} />
 
           <Button fullWidth variant="flat" as="button">
-            Continue
+            {t('common.continue')}
           </Button>
         </div>
       </div>
@@ -44,7 +46,7 @@ const SetupImport = () => {
   return (
     <div className="import-wrapper">
       <div className="import-card">
-        <h2>Import Uptime Kuma data</h2>
+        <h2>{t('setup.import.uptimeKumaTitle')}</h2>
 
         <div className="source-switch">
           {['sqlite', 'mariadb'].map((type) => (
@@ -70,12 +72,12 @@ const SetupImport = () => {
             />
 
             {!file ? (
-              <span>Upload SQLite file</span>
+              <span>{t('setup.import.uploadFile', { type: 'SQLite' })}</span>
             ) : (
               <div className="file-info">
                 <strong>{file.name}</strong>
                 <small>{formatSize(file.size)}</small>
-                <em>Click to replace</em>
+                <em>{t('setup.import.clickToReplace')}</em>
               </div>
             )}
           </label>
@@ -83,11 +85,11 @@ const SetupImport = () => {
 
         {source === 'mariadb' && (
           <div className="db-form">
-            <Input placeholder="Host" />
-            <Input placeholder="Port (3306)" />
-            <Input placeholder="Database name" />
-            <Input placeholder="Username" />
-            <Input type="password" placeholder="Password" />
+            <Input placeholder={t('common.host')} />
+            <Input placeholder={t('setup.import.portPlaceholder')} />
+            <Input placeholder={t('setup.database.name')} />
+            <Input placeholder={t('common.username')} />
+            <Input type="password" placeholder={t('common.password')} />
           </div>
         )}
 
@@ -98,7 +100,7 @@ const SetupImport = () => {
           as="button"
           onClick={onContinue}
         >
-          Continue
+          {t('common.continue')}
         </Button>
       </div>
     </div>

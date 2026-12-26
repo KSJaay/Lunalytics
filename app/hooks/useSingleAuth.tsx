@@ -61,7 +61,10 @@ const useSingleAuth = () => {
       if (value !== values.inputs['password']) {
         setValues((prev) => ({
           ...prev,
-          errors: { ...prev.errors, confirmPassword: 'Passwords do not match' },
+          errors: {
+            ...prev.errors,
+            confirmPassword: 'register.passwordsDoNotMatch',
+          },
         }));
       } else {
         setValues((prev) => ({

@@ -6,6 +6,7 @@ import type {
 
 // import node modules
 import { useEffect, useReducer } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import NotificationValidators from '../../shared/validators/notifications';
@@ -44,6 +45,7 @@ const useNotificationForm = (
   isEdit?: boolean,
   closeModal?: () => void
 ) => {
+  const { t } = useTranslation();
   const [inputs, handleInput] = useReducer(inputReducer, values);
   const [errors, handleError] = useReducer(errorReducer, {});
 
@@ -80,7 +82,7 @@ const useNotificationForm = (
 
       handleError({
         key: 'general',
-        value: 'Unknown error occured. Please try again.',
+        value: t('common.error.unknownErrorTryAgain'),
       });
     }
   };

@@ -4,6 +4,7 @@ import type { MonitorProps } from '../../shared/types/monitor';
 // import node modules
 import { useMemo } from 'react';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 import { MdEdit } from 'react-icons/md';
 import { FaTrashCan } from 'react-icons/fa6';
 import { FaClone, FaPause, FaPlay } from 'react-icons/fa';
@@ -22,6 +23,8 @@ const useMonitorOptions = (
   closeModal: () => void,
   openModal: (content: React.ReactNode, isFullScreen?: boolean) => void
 ) => {
+  const { t } = useTranslation();
+
   const handleConfirm = async () => {
     try {
       if (!monitor) return;
@@ -32,13 +35,13 @@ const useMonitorOptions = (
 
       removeMonitor(monitor.monitorId);
 
-      toast.success('Monitor deleted successfully!');
+      toast.success(t('monitor.toast.deleted'));
 
       closeModal();
     } catch (error) {
       closeModal();
       console.log(error);
-      toast.error('Error occurred while deleting monitor!');
+      toast.error(t('monitor.toast.deleteError'));
     }
   };
 
@@ -56,12 +59,12 @@ const useMonitorOptions = (
 
       toast.success(
         monitor.paused
-          ? 'Monitor resumed successfully!'
-          : 'Monitor paused successfully!'
+          ? t('monitor.toast.resumed')
+          : t('monitor.toast.paused')
       );
     } catch (error) {
       console.log(error);
-      toast.error('Error occurred while pausing monitor!');
+      toast.error(t('monitor.toast.pauseError'));
     }
   };
 
@@ -104,7 +107,7 @@ const useMonitorOptions = (
         id: 'monitor-clone-button',
         text: (
           <Container
-            text="Clone"
+            text={t('monitor.options.clone')}
             icon={FaClone}
             onClick={handleClone}
             key="monitor-clone-button"
@@ -117,7 +120,7 @@ const useMonitorOptions = (
         id: 'monitor-edit-button',
         text: (
           <Container
-            text="Edit"
+            text={t('common.edit')}
             icon={MdEdit}
             onClick={handleEdit}
             key="monitor-edit-button"
@@ -130,7 +133,7 @@ const useMonitorOptions = (
         id: 'monitor-delete-button',
         text: (
           <Container
-            text="Delete"
+            text={t('common.delete')}
             icon={FaTrashCan}
             onClick={handleDelete}
             key="monitor-delete-button"
@@ -143,7 +146,11 @@ const useMonitorOptions = (
         id: 'monitor-pause-button',
         text: (
           <Container
-            text={monitor?.paused ? 'Resume' : 'Pause'}
+            text={
+              monitor?.paused
+                ? t('monitor.options.resume')
+                : t('monitor.options.pause')
+            }
             icon={monitor?.paused ? FaPlay : FaPause}
             onClick={handlePause}
             key="monitor-pause-button"
@@ -153,7 +160,7 @@ const useMonitorOptions = (
         type: 'item',
       },
     ];
-  }, [JSON.stringify(monitor)]);
+  }, [JSON.stringify(monitor), t]);
 
   return { options };
 };

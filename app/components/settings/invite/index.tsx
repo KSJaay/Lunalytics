@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite';
 import { MdGroupAdd } from 'react-icons/md';
 import { FaTrashCan } from 'react-icons/fa6';
 import { Button, Tooltip } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 import LocalizedDayjs from 'dayjs/plugin/localizedFormat';
 dayjs.extend(LocalizedDayjs);
 
@@ -19,6 +20,7 @@ import { createPostRequest } from '../../../services/axios';
 import useModalContext from '../../../context/modal';
 
 const ManageInvites = () => {
+  const { t } = useTranslation();
   const { allInvites, setInvites, removeInvite, pauseInvite } =
     useInvitesContext();
   const { openModal, closeModal } = useModalContext();
@@ -30,17 +32,17 @@ const ManageInvites = () => {
     onSuccess: (data) => {
       setInvites(data?.invites || []);
     },
-    onFailure: () => toast.error("Couldn't fetch invites"),
+    onFailure: () => toast.error(t('settings.toast.fetchInvitesFailed')),
   });
 
   const handleDelete = async (id: string) => {
     try {
       await createPostRequest('/api/invites/delete', { id });
       removeInvite(id);
-      toast.success('Invite deleted successfully');
+      toast.success(t('settings.toast.inviteDeleted'));
     } catch (error) {
       console.log(error);
-      toast.error('Failed to delete invite');
+      toast.error(t('settings.toast.inviteDeleteFailed'));
     }
   };
 
@@ -48,10 +50,10 @@ const ManageInvites = () => {
     try {
       await createPostRequest('/api/invites/pause', { id, paused: !paused });
       pauseInvite(id, !paused);
-      toast.success('Invite paused successfully');
+      toast.success(t('settings.toast.invitePaused'));
     } catch (error) {
       console.log(error);
-      toast.error('Failed to pause invite');
+      toast.error(t('settings.toast.invitePauseFailed'));
     }
   };
 
@@ -91,7 +93,7 @@ const ManageInvites = () => {
             openModal(<CreateInviteModal closeModal={closeModal} />)
           }
         >
-          Create Invite
+          {t('settings.invite.createInvite')}
         </Button>
       </div>
 
@@ -100,14 +102,16 @@ const ManageInvites = () => {
           <div className="content-empty-icon">
             <MdGroupAdd className="settings-empty-icon" />
           </div>
-          <div className="content-empty-text">No invites found</div>
+          <div className="content-empty-text">
+            {t('settings.invite.noInvites')}
+          </div>
         </div>
       ) : (
         <>
           <div className="settings-manage-invites-header">
-            <div>Invite code</div>
-            <div>Uses</div>
-            <div>Expires</div>
+            <div>{t('settings.invite.inviteCode')}</div>
+            <div>{t('settings.invite.uses')}</div>
+            <div>{t('settings.invite.expires')}</div>
           </div>
 
           {allInvites.map((invite) => (
@@ -116,14 +120,14 @@ const ManageInvites = () => {
               className="settings-manage-invites-item"
               key={invite.token}
             >
-              <Tooltip text={'Copy invite code'}>
+              <Tooltip text={t('settings.invite.copyInviteCode')}>
                 <div
                   id={`settings-invite-item-copy-${invite.token}`}
                   className="settings-invites-item-title"
                   onClick={() =>
                     clipboard(
                       `${currentUrl}/workspace/join?inviteCode=${invite.token}`,
-                      'Invite code has been copied to clipboard!'
+                      t('settings.invite.inviteCodeCopied')
                     )
                   }
                 >
@@ -136,7 +140,7 @@ const ManageInvites = () => {
               <div className="settings-invites-item-subtitle">
                 {invite.expiresAt
                   ? dayjs(invite.expiresAt).format('lll')
-                  : 'Never'}
+                  : t('common.never')}
               </div>
               <div className="settings-invites-buttons-container">
                 <div

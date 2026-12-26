@@ -4,6 +4,7 @@ import type { ContextAuthenticationConfigProps } from '../../../../shared/types/
 // import dependencies
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Loading from '../../ui/loading';
@@ -15,6 +16,7 @@ import { providers } from '../../../../shared/constants/provider';
 import useAuthenticationContext from '../../../context/authentication';
 
 const SettingsAuthentication = () => {
+  const { t } = useTranslation();
   const { setProviders, config, setConfig, setConfigUsingKey } =
     useAuthenticationContext();
 
@@ -24,7 +26,7 @@ const SettingsAuthentication = () => {
       setProviders(data);
     },
     onFailure: () => {
-      toast.error("Couldn't fetch authentication providers");
+      toast.error(t('settings.toast.fetchProvidersFailed'));
     },
   });
 
@@ -34,7 +36,7 @@ const SettingsAuthentication = () => {
       setConfig(data);
     },
     onFailure: () => {
-      toast.error("Couldn't fetch authentication configuration");
+      toast.error(t('settings.toast.fetchAuthConfigFailed'));
     },
   });
 
@@ -44,9 +46,7 @@ const SettingsAuthentication = () => {
   ) => {
     try {
       if (!config.sso && key === 'nativeSignin') {
-        return toast.error(
-          'You must enable at least one SSO provider to disable native login'
-        );
+        return toast.error(t('settings.toast.ssoRequiredForNativeLogin'));
       }
 
       await createPostRequest('/api/auth/config/update', {
@@ -55,13 +55,13 @@ const SettingsAuthentication = () => {
 
       setConfigUsingKey(key, value);
 
-      toast.success('Authentication configuration updated successfully');
+      toast.success(t('settings.toast.authConfigUpdated'));
     } catch (error: any) {
       if (error?.response?.data?.error) {
-        return toast.error(error.response.data.error);
+        return toast.error(t(error.response.data.error));
       }
 
-      toast.error("Couldn't update authentication configuration");
+      toast.error(t('settings.toast.authConfigUpdateFailed'));
     }
   };
 
@@ -88,9 +88,11 @@ const SettingsAuthentication = () => {
       <div className="settings-auth-switches">
         <SwitchWithText
           id="settings-auth-allow-registration-switch"
-          label="Allow Registration"
+          label={t('settings.authentication.allowRegistration')}
           name="allowRegistration"
-          shortDescription="Allow new users to register for an account"
+          shortDescription={t(
+            'settings.authentication.allowRegistrationDescription'
+          )}
           checked={config.register}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             handleSwitchChange('register', e.target.checked)
@@ -99,9 +101,11 @@ const SettingsAuthentication = () => {
 
         <SwitchWithText
           id="settings-auth-allow-native-login-switch"
-          label="Allow Native Login"
+          label={t('settings.authentication.allowNativeLogin')}
           name="allowNativeLogin"
-          shortDescription="Disable internal authentication and only allow SSO login"
+          shortDescription={t(
+            'settings.authentication.allowNativeLoginDescription'
+          )}
           checked={!config.sso ? true : config.nativeSignin}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             handleSwitchChange('nativeSignin', e.target.checked)
@@ -110,7 +114,9 @@ const SettingsAuthentication = () => {
       </div>
 
       <div>
-        <div className="settings-subtitle">OAuth2 Providers</div>
+        <div className="settings-subtitle">
+          {t('settings.authentication.oauthProviders')}
+        </div>
         <div className="settings-auth-providers">
           {providers.map((integration) => (
             <SettingsProviderAuthentication

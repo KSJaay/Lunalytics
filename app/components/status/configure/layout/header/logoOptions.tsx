@@ -1,6 +1,7 @@
 // import dependencies
 import { useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Switch from '../../../../ui/switch';
@@ -17,6 +18,7 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
 }: {
   componentId: string;
 }) => {
+  const { t } = useTranslation();
   const { getComponent, setComponentValue, layoutItems } =
     useStatusPageContext();
 
@@ -33,11 +35,15 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
 
   return (
     <div className="scl-options-column">
-      <div className="sclh-options-title">Title & Logo</div>
+      <div className="sclh-options-title">
+        {t('status.configure.layout.header.titleAndLogo')}
+      </div>
       <div className="sclh-options-list">
         <Switch
-          label="Show logo"
-          shortDescription="Whether or not the logo should be shown"
+          label={t('status.configure.layout.header.showLogo')}
+          shortDescription={t(
+            'status.configure.layout.header.showLogoDescription'
+          )}
           checked={title.showLogo}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
             setComponentValue(componentId, 'title', {
@@ -46,8 +52,10 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
           }}
         />
         <Switch
-          label="Show title"
-          shortDescription="Whether or not the title should be shown"
+          label={t('status.configure.layout.header.showTitle')}
+          shortDescription={t(
+            'status.configure.layout.header.showTitleDescription'
+          )}
           checked={title.showTitle}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
             setComponentValue(componentId, 'title', {
@@ -56,7 +64,7 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
           }}
         />
         <Tabs
-          label="Logo Size"
+          label={t('status.configure.layout.header.logoSize')}
           id="header-logo-size"
           options={statusSizes}
           activeOption={title.logoSize}
@@ -65,7 +73,7 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
           }}
         />
         <Tabs
-          label="Title Size"
+          label={t('status.configure.layout.header.titleSize')}
           id="header-title-size"
           options={statusSizes}
           activeOption={title.titleSize}
@@ -74,7 +82,7 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
           }}
         />
         <Tabs
-          label="Rotation"
+          label={t('status.configure.layout.header.rotation')}
           id="header-title-rotation"
           options={statusRotations}
           activeOption={title.rotation}
@@ -83,7 +91,7 @@ const StatusConfigureLayoutHeaderLogoOptions = ({
           }}
         />
         <Tabs
-          label="Alignment"
+          label={t('status.configure.layout.header.alignment')}
           id="header-title-alignment"
           options={statusAlignments}
           activeOption={title.alignment}

@@ -1,6 +1,7 @@
 import './components.scss';
 
 // import type definitions
+import type { TFunction } from 'i18next';
 import type { NotificationInputInputType } from '../../../../../shared/types/constant/notifications';
 
 // import node modules
@@ -19,10 +20,23 @@ export const getNotificationComponent = (
     key: string,
     isDataField: boolean
   ) => void,
-  isEdit: boolean
+  isEdit: boolean,
+  t: TFunction
 ) => {
-  const { type, isDataField, key, options, subtitle, title, ...props } =
-    component;
+  const {
+    type,
+    isDataField,
+    key,
+    options,
+    subtitle,
+    title,
+    placeholder,
+    ...props
+  } = component;
+
+  const translatedPlaceholder = placeholder
+    ? t(placeholder, { nsSeparator: false })
+    : undefined;
 
   if (type === 'input' || type === 'number') {
     return (
@@ -30,8 +44,9 @@ export const getNotificationComponent = (
         key={key}
         {...props}
         id={key}
-        error={error}
+        error={error ? <Trans>{error}</Trans> : null}
         value={value}
+        placeholder={translatedPlaceholder}
         type={type === 'number' ? 'number' : 'text'}
         title={<Trans>{title}</Trans>}
         subtitle={
@@ -65,7 +80,8 @@ export const getNotificationComponent = (
         {...props}
         id={key}
         value={value}
-        error={error}
+        placeholder={translatedPlaceholder}
+        error={error ? <Trans>{error}</Trans> : null}
         title={<Trans>{title}</Trans>}
         subtitle={
           subtitle && !isEdit ? (
@@ -96,7 +112,7 @@ export const getNotificationComponent = (
       <div className="notification-input-switch" id={key} key={key}>
         <SwitchWithText
           {...props}
-          label={title}
+          label={t(title)}
           shortDescription={
             subtitle ? (
               <>
@@ -126,7 +142,7 @@ export const getNotificationComponent = (
   if (type === 'dropdown') {
     return (
       <div className="luna-input-wrapper" id={key} key={key}>
-        <label className="luna-input-title">Priority</label>
+        <label className="luna-input-title">{t(title)}</label>
         <Dropdown
           fullWidth
           items={options?.map((item) => {
@@ -152,8 +168,8 @@ export const getNotificationComponent = (
         key={key}
         {...props}
         id={key}
-        label={title}
-        error={error}
+        label={t(title)}
+        error={error ? <Trans>{error}</Trans> : null}
         value={value}
         placeholder='{"Content-Type": "application/json"}'
         onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {

@@ -1,4 +1,5 @@
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Dropdown from '../../../ui/dropdown';
@@ -7,6 +8,7 @@ import { listOfFonts } from '../../../../constant/status';
 import useStatusPageContext from '../../../../context/status-page';
 
 const StatusConfigureAppearanceFont = () => {
+  const { t } = useTranslation();
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
   const {
     settings: { font = 'Montserrat' },
@@ -15,7 +17,9 @@ const StatusConfigureAppearanceFont = () => {
 
   return (
     <div>
-      <label className="input-label">Font style</label>
+      <label className="input-label">
+        {t('status.configure.appearance.fontStyle')}
+      </label>
       <Dropdown.Container
         toggleDropdown={toggleDropdown}
         isOpen={dropdownIsOpen}

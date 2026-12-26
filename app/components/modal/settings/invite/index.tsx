@@ -4,6 +4,7 @@ import '../styles.scss';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { Button, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -18,6 +19,7 @@ import { MemberPermissionBits } from '../../../../../shared/permissions/bitFlags
 import { permissionsWithDescription } from '../../../../constant/permissions';
 
 const CreateInviteModal = ({ closeModal }: { closeModal: () => void }) => {
+  const { t } = useTranslation();
   const [perms, setPermission] = useState<number>(0);
   const [maxUses, setMaxUses] = useState<number | null>(null);
   const [expiryId, setExpiryId] = useState<string | null>(null);
@@ -46,33 +48,33 @@ const CreateInviteModal = ({ closeModal }: { closeModal: () => void }) => {
       if (invite?.token) {
         await clipboard(
           `${currentUrl}/workspace/join?inviteCode=${invite.token}`,
-          'Invite code has been copied to clipboard!'
+          t('settings.modal.invite.copied')
         );
       } else {
-        toast.success('Invite has been created successfully.');
+        toast.success(t('settings.modal.invite.created'));
       }
 
       addInvite(invite);
       closeModal();
     } catch (error: any) {
       if (error.response?.status === 400) {
-        return toast.error(error.response.data.message);
+        return toast.error(t(error.response.data.message));
       }
 
-      toast.error('Error creating invite.');
+      toast.error(t('settings.modal.invite.createError'));
     }
   };
 
   return (
     <Modal
-      title="Create Invite"
+      title={t('settings.modal.invite.title')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={handleCreate}>
-            Create
+            {t('common.create')}
           </Button>
         </>
       }
@@ -84,17 +86,19 @@ const CreateInviteModal = ({ closeModal }: { closeModal: () => void }) => {
         <CreateInviteExpiry expiryId={expiryId} setExpiryId={setExpiryId} />
 
         <div>
-          <div className="input-label">User Permissions</div>
+          <div className="input-label">
+            {t('settings.modal.userPermissions')}
+          </div>
           <div className="input-short-description">
-            Permissions granted to users who register using this invite.
+            {t('settings.modal.invite.permissionsDescription')}
           </div>
           <div className="settings-invite-permissions-container">
             {permissionsWithDescription.map((permission) => (
               <div key={permission.title}>
                 <SwitchWithText
                   key={permission.title}
-                  label={permission.title}
-                  shortDescription={permission.description}
+                  label={t(permission.title)}
+                  shortDescription={t(permission.description)}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     changePermission(
                       event.target.checked,

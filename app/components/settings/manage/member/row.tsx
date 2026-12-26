@@ -6,6 +6,7 @@ import type { ContextTeamProps } from '../../../../../shared/types/context/team'
 // import dependencies
 import dayjs from 'dayjs';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import MemberRowActions from './actions';
@@ -25,6 +26,7 @@ const MemberTableRow = ({
 }: {
   member?: ContextTeamProps;
 }) => {
+  const { t } = useTranslation();
   const { user } = useUserContext();
 
   const role = new Role('user', user.permission);
@@ -34,7 +36,7 @@ const MemberTableRow = ({
     user.email !== member.email &&
     role.hasPermission(MemberPermissionBits.MANAGE_TEAM);
 
-  const memberPermission = 'Member';
+  const memberPermission = t('settings.manage.member');
 
   const date = dayjs(member.created_at).format('MMM DD, YYYY');
   const time = dayjs(member.created_at).format('hh:mm A');

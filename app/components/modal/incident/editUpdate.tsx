@@ -2,11 +2,14 @@
 import { toast } from 'react-toastify';
 import { Button, Modal, Textarea } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Tabs from '../../ui/tabs';
 import IncidentMonitors from '../../incident/monitors';
-import useIncidentMessage from '../../../hooks/useIncidentMessage';
+import useIncidentMessage, {
+  useIncidentStatusTabs,
+} from '../../../hooks/useIncidentMessage';
 import useIncidentContext from '../../../context/incidents';
 import useModalContext from '../../../context/modal';
 
@@ -18,6 +21,7 @@ const IncidentEditMessageModal = ({
   incidentPosition: number;
 }) => {
   const { closeModal } = useModalContext();
+  const { t } = useTranslation();
   const { getIncidentById, addIncident } = useIncidentContext();
 
   const incident = getIncidentById(incidentId);
@@ -30,6 +34,10 @@ const IncidentEditMessageModal = ({
   const { values, dispatch, handleSubmit } = useIncidentMessage(
     { monitorIds, status, message },
     incidentId
+  );
+
+  const statusTabs = useIncidentStatusTabs(values.status, (value) =>
+    dispatch({ key: 'status', value })
   );
 
   const handleSelectedMonitor = async (monitorId: string) => {
@@ -54,7 +62,7 @@ const IncidentEditMessageModal = ({
       closeModal();
     } catch (error: any) {
       console.log(error);
-      toast.error(error.message);
+      toast.error(t(error.message));
     }
   };
 
@@ -62,14 +70,14 @@ const IncidentEditMessageModal = ({
 
   return (
     <Modal
-      title="Edit update"
+      title={t('incident.editUpdate')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={updateIncidentStatus}>
-            Add Update
+            {t('incident.addUpdate')}
           </Button>
         </>
       }
@@ -81,7 +89,7 @@ const IncidentEditMessageModal = ({
       />
 
       <Textarea
-        label="Message"
+        label={t('common.message')}
         id="incident-message"
         disableResize
         rows={5}
@@ -89,21 +97,16 @@ const IncidentEditMessageModal = ({
         onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
           dispatch({ key: 'message', value: e.target.value })
         }
-        shortDescription="Information about the incident"
+        shortDescription={t('incident.messageDescription')}
       />
 
       <Tabs
         id="incident-status-edit"
-        label="Status:"
-        shortDescription="Current status of the incident"
-        options={[
-          { value: 'Investigating', color: 'red' },
-          { value: 'Identified', color: 'yellow' },
-          { value: 'Monitoring', color: 'blue' },
-          { value: 'Resolved', color: 'green' },
-        ]}
-        onChange={(value) => dispatch({ key: 'status', value })}
-        activeOption={values.status}
+        label={t('incident.statusLabel')}
+        shortDescription={t('incident.statusDescription')}
+        options={statusTabs.options}
+        onChange={statusTabs.onChange}
+        activeOption={statusTabs.activeOption}
       />
     </Modal>
   );

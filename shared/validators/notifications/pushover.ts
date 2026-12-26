@@ -104,7 +104,7 @@ const zodPushover = zod
     friendlyName: zod
       .string({ error: 'common.error.missingFriendlyNamePushover' })
       .regex(friendlyNameRegex, {
-        message: 'common.error.invalidFriendlyNamePushover',
+        message: 'common.error.invalidFriendlyName',
       }),
     messageType: zod
       .string({ error: 'common.error.missingMessageType' })

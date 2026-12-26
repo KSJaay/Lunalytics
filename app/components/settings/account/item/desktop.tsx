@@ -4,6 +4,7 @@ import './desktop.scss';
 import classNames from 'classnames';
 import { Button } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import useUserContext from '../../../../context/user';
@@ -55,6 +56,7 @@ const SettingsAccountDesktopItem = ({
   ownerOnly,
   ...props
 }: SettingsAccountDesktopItemProps) => {
+  const { t } = useTranslation();
   const classes = classNames({
     'settings-account-item': !description,
     'settings-account-item-vertical': description,
@@ -97,7 +99,7 @@ const SettingsAccountDesktopItem = ({
       >
         {canEdit && !customButton && (
           <div className="settings-account-item-button">
-            <Button color="gray">Edit</Button>
+            <Button color="gray">{t('common.edit')}</Button>
           </div>
         )}
         {customButton ? customButton : null}

@@ -3,6 +3,7 @@ import './styles.scss';
 // import dependencies
 import { Button } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import Dropdown from '../../../ui/dropdown';
@@ -30,6 +31,7 @@ const StatusConfigureMonitor = ({
   addAllMonitors,
   removeMonitor,
 }: StatusConfigureMonitorProps) => {
+  const { t } = useTranslation();
   const { allMonitors, getMonitor } = useGlobalContext();
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
 
@@ -41,9 +43,9 @@ const StatusConfigureMonitor = ({
 
   return (
     <div className="scm-container">
-      <div className="input-label">Monitors</div>
+      <div className="input-label">{t('common.monitors')}</div>
       <div className="input-short-description scm-description">
-        Select monitors to display on the status block.
+        {t('status.configure.monitor.description')}
       </div>
       {!autoAdd && dropdownOptions.length > 0 && (
         <Dropdown.Container
@@ -56,7 +58,7 @@ const StatusConfigureMonitor = ({
             toggleDropdown={toggleDropdown}
             isOpen={dropdownIsOpen}
           >
-            Select a monitor
+            {t('status.configure.monitor.selectMonitor')}
           </Dropdown.Trigger>
 
           <Dropdown.List isOpen={dropdownIsOpen} fullWidth>
@@ -91,7 +93,7 @@ const StatusConfigureMonitor = ({
       {monitors.length === 0 && !autoAdd ? (
         <div className="scmo-container">
           <div className="scmo-title">
-            Select monitors to display on the status page.
+            {t('status.configure.monitor.emptyDescription')}
           </div>
           <div className="scmo-buttons">
             <Button
@@ -99,14 +101,14 @@ const StatusConfigureMonitor = ({
               color="green"
               onClick={addAllMonitors}
             >
-              Add all monitors
+              {t('status.configure.monitor.addAll')}
             </Button>
             <Button
               id="status-configure-monitor-auto-add-button"
               color="green"
               onClick={() => updateAutoAdd(true)}
             >
-              Auto add monitors
+              {t('status.configure.monitor.autoAdd')}
             </Button>
           </div>
         </div>
@@ -115,13 +117,13 @@ const StatusConfigureMonitor = ({
       {autoAdd ? (
         <div className="scmaa-container">
           <div className="scmaa-content">
-            <div className="scmaa-title">Auto add monitors</div>
+            <div className="scmaa-title">
+              {t('status.configure.monitor.autoAdd')}
+            </div>
             <div className="scmaa-subtitle">
-              All monitors will be visible on this page. As you create more
-              monitors they will be added to this page. You can disable auto add
-              to manually select specific monitors.
+              {t('status.configure.monitor.autoAddDescription')}
               <br />
-              When using auto add, metric graphs will use the basic style.
+              {t('status.configure.monitor.autoAddBasicStyle')}
             </div>
           </div>
           <div>
@@ -129,7 +131,7 @@ const StatusConfigureMonitor = ({
               id="status-configure-monitor-disable-auto-add-button"
               onClick={() => updateAutoAdd(false)}
             >
-              Disable auto add
+              {t('status.configure.monitor.disableAutoAdd')}
             </Button>
           </div>
         </div>

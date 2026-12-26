@@ -1,9 +1,11 @@
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import submitSetup from '../../handlers/setup';
 import useSetupFormContext from '../../hooks/useSetup';
 
 const SetupTypeForm = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { inputs, page, handlePageChange, setErrors } = useSetupFormContext();
 
@@ -23,9 +25,7 @@ const SetupTypeForm = () => {
         return setErrors(error?.response?.data);
       }
 
-      return toast.error(
-        'Error occurred while creating user and setting up configuration.'
-      );
+      return toast.error(t('setup.error.userAndConfigOccurred'));
     }
   };
 
@@ -37,9 +37,11 @@ const SetupTypeForm = () => {
           className="auth-setup-type-content"
           onClick={handleSubmit}
         >
-          <div className="auth-setup-type-title">Basic Setup</div>
+          <div className="auth-setup-type-title">
+            {t('setup.type.basicTitle')}
+          </div>
           <div className="auth-setup-type-subtitle">
-            Continue with default settings. This will use SQLite for database
+            {t('setup.type.basicDescription')}
           </div>
         </div>
         <div
@@ -47,9 +49,11 @@ const SetupTypeForm = () => {
           className="auth-setup-type-content"
           onClick={() => handlePageChange(page.next)}
         >
-          <div className="auth-setup-type-title">Advanced Setup</div>
+          <div className="auth-setup-type-title">
+            {t('setup.type.advancedTitle')}
+          </div>
           <div className="auth-setup-type-subtitle">
-            Go through each settings and configure them to your liking.
+            {t('setup.type.advancedDescription')}
           </div>
         </div>
       </div>

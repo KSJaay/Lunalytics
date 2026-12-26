@@ -2,6 +2,7 @@ import '../styles.scss';
 
 // import dependencies
 import { toast } from 'react-toastify';
+import { Trans, useTranslation } from 'react-i18next';
 import { Button, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -17,6 +18,7 @@ const MemberDeclineModal = ({
   onClose: () => void;
   onSuccess?: () => void;
 }) => {
+  const { t } = useTranslation();
   const { removeUser } = useTeamContext();
 
   const handleConfirm = async () => {
@@ -28,16 +30,21 @@ const MemberDeclineModal = ({
       if (onSuccess) onSuccess();
       else removeUser(member.email);
 
-      toast.success('User request declined successfully.');
+      toast.success(t('settings.modal.manage.decline.success'));
       onClose();
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "Error declining user's request.");
+      toast.error(
+        t(
+          error.response?.data?.message ||
+            'settings.modal.manage.decline.error'
+        )
+      );
     }
   };
 
   return (
     <Modal
-      title="Decline user request?"
+      title={t('settings.modal.manage.decline.title')}
       actions={
         <>
           <Button
@@ -46,7 +53,7 @@ const MemberDeclineModal = ({
             id="manage-cancel-button"
             onClick={onClose}
           >
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             color="green"
@@ -54,15 +61,19 @@ const MemberDeclineModal = ({
             id="manage-decline-button"
             onClick={handleConfirm}
           >
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
       size="xs"
     >
-      By confirming you will be declining
-      <span className="settings-modal-member-emphasis"> {member.email}</span> request to
-      access the dashboard. Their account will be removed from the database.
+      <Trans
+        i18nKey="settings.modal.manage.decline.description"
+        values={{ email: member.email }}
+        components={{
+          highlight: <span className="settings-modal-member-emphasis" />,
+        }}
+      />
     </Modal>
   );
 };

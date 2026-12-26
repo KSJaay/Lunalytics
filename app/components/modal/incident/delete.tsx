@@ -1,4 +1,5 @@
 import { Button, Modal } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 const DeleteIncidentModal = ({
   handleDelete,
@@ -7,9 +8,11 @@ const DeleteIncidentModal = ({
   handleDelete: () => void;
   closeModal: () => void;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <Modal
-      title="Delete Incident"
+      title={t('incident.deleteModal.title')}
       actions={
         <>
           <Button
@@ -17,7 +20,7 @@ const DeleteIncidentModal = ({
             color="gray"
             onClick={closeModal}
           >
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             id="incident-delete-modal-confirm-button"
@@ -25,7 +28,7 @@ const DeleteIncidentModal = ({
             variant="flat"
             onClick={handleDelete}
           >
-            Delete
+            {t('common.delete')}
           </Button>
         </>
       }
@@ -33,9 +36,9 @@ const DeleteIncidentModal = ({
       onClose={closeModal}
     >
       <div>
-        Are you sure you want to delete this incident?
+        {t('incident.deleteModal.description')}
         <br />
-        This is an irreversible action.
+        {t('common.irreversibleAction')}
       </div>
     </Modal>
   );

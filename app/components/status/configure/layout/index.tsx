@@ -4,6 +4,7 @@ import './styles.scss';
 import { useEffect } from 'react';
 import { Button } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import StatusConfigureLayoutHeader from './header';
@@ -20,6 +21,7 @@ import useStatusPageContext from '../../../../context/status-page';
 import useModalContext from '../../../../context/modal';
 
 const StatusConfigureLayout = () => {
+  const { t } = useTranslation();
   const {
     settings: {
       font = 'Montserrat',
@@ -138,7 +140,7 @@ const StatusConfigureLayout = () => {
             );
           }}
         >
-          Reorder Blocks
+          {t('status.configure.layout.reorderBlocks')}
         </Button>
 
         <Button
@@ -154,7 +156,7 @@ const StatusConfigureLayout = () => {
             );
           }}
         >
-          Add New Block
+          {t('status.configure.layout.addNewBlock')}
         </Button>
       </div>
     </>

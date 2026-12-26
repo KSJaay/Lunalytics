@@ -15,18 +15,18 @@ export const AppriseLayout: NotificationInputLayoutType[] = [
         type: 'password',
         isDataField: false,
         key: 'token',
-        title: 'Apprise Webhook URL',
+        title: 'notification.input.appriseWebhookUrl',
         placeholder: 'https://apprise.lunalytics.xyz/notify',
       },
       {
         type: 'input',
         isDataField: true,
         key: 'urls',
-        title: 'Notification URL(s)',
+        title: 'notification.input.notificationUrls',
         placeholder:
           'discord://webhook_id/webhook_token, pushover://user_key/app_token',
         subtitle: {
-          text: 'Seperate multiple URLs with commas to send to multiple services. For more information, see the Apprise documentation: ',
+          text: 'notification.apprise.urlsDescription',
           link: 'https://github.com/caronc/apprise-api',
         },
       },

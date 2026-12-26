@@ -2,6 +2,7 @@ import './avatar.scss';
 
 // import dependencies
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, Input, Modal } from '@lunalytics/ui';
 
 const avatars = [
@@ -42,6 +43,7 @@ const SettingsAccountAvatarModal = ({
   closeModal,
   handleSubmit,
 }: SettingsAccountAvatarModalProps) => {
+  const { t } = useTranslation();
   const [avatar, setAvatar] = useState(value);
 
   const isUrl = isImageUrl(avatar);
@@ -49,18 +51,18 @@ const SettingsAccountAvatarModal = ({
 
   return (
     <Modal
-      title="Change Avatar"
+      title={t('settings.modal.account.avatar.title')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             color="green"
             variant="flat"
             onClick={() => handleSubmit(avatar)}
           >
-            Update
+            {t('common.update')}
           </Button>
         </>
       }
@@ -69,14 +71,16 @@ const SettingsAccountAvatarModal = ({
         <img src={imageUrl} className="settings-modal-avatar-image" />
       </div>
       <Input
-        title="Input Avatar URL"
+        title={t('settings.modal.account.avatar.inputUrl')}
         value={isUrl ? avatar : ''}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setAvatar(e.target.value)
         }
       />
 
-      <div className="input-label">Or select from below</div>
+      <div className="input-label">
+        {t('settings.modal.account.avatar.selectBelow')}
+      </div>
       <div className="settings-modal-avatars-container">
         {avatars.map((avatarName) => (
           <img

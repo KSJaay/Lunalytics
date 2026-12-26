@@ -3,6 +3,7 @@ import '../styles.scss';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { Alert, Button, Input, Modal } from '@lunalytics/ui';
 import { IoMdEye, IoMdEyeOff } from 'react-icons/io';
 
@@ -22,6 +23,7 @@ const SettingsAuthenticationConfigureModal = ({
   integration,
   provider,
 }: SettingsAuthenticationConfigureModalProps) => {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [values, setValues] = useState({
     clientId: provider?.clientId || '',
@@ -57,26 +59,28 @@ const SettingsAuthenticationConfigureModal = ({
       addProvider(provider.data);
       closeModal();
 
-      toast.success('Provider has been configured!');
+      toast.success(t('settings.modal.authentication.configured'));
     } catch (error: any) {
       if (error?.response?.data?.error) {
-        return toast.error(error.response.data.error);
+        return toast.error(t(error.response.data.error));
       }
 
-      toast.error('Something went wrong, please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
   return (
     <Modal
-      title={`Configure ${integration.name} OAuth Provider`}
+      title={t('settings.modal.authentication.configureTitle', {
+        name: integration.name,
+      })}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={handleSumbit}>
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
@@ -86,7 +90,7 @@ const SettingsAuthenticationConfigureModal = ({
         <>
           <Input
             id="name"
-            title="Name"
+            title={t('common.name')}
             value={values.name}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
               setValues((prev) => ({ ...prev, name: e.target.value }))
@@ -96,7 +100,7 @@ const SettingsAuthenticationConfigureModal = ({
 
           <Input
             id="auth-url"
-            title="Authorization URL"
+            title={t('settings.modal.authentication.authUrl')}
             value={values.authUrl}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
               setValues((prev) => ({ ...prev, authUrl: e.target.value }))
@@ -106,7 +110,7 @@ const SettingsAuthenticationConfigureModal = ({
 
           <Input
             id="token-url"
-            title="Token URL"
+            title={t('settings.modal.authentication.tokenUrl')}
             value={values.tokenUrl}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
               setValues((prev) => ({ ...prev, tokenUrl: e.target.value }))
@@ -116,7 +120,7 @@ const SettingsAuthenticationConfigureModal = ({
 
           <Input
             id="user-info-url"
-            title="User Info URL"
+            title={t('settings.modal.authentication.userInfoUrl')}
             value={values.userInfoUrl}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
               setValues((prev) => ({ ...prev, userInfoUrl: e.target.value }))
@@ -127,7 +131,7 @@ const SettingsAuthenticationConfigureModal = ({
       )}
       <Input
         id="client-id"
-        title="Client ID"
+        title={t('settings.modal.authentication.clientId')}
         value={values.clientId}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setValues((prev) => ({ ...prev, clientId: e.target.value }))
@@ -137,7 +141,7 @@ const SettingsAuthenticationConfigureModal = ({
 
       <Input
         id={`client-secret`}
-        title="Client Secret"
+        title={t('settings.modal.authentication.clientSecret')}
         value={values.clientSecret}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setValues((prev) => ({ ...prev, clientSecret: e.target.value }))
@@ -158,11 +162,11 @@ const SettingsAuthenticationConfigureModal = ({
       <div className="settings-modal-authentication-redirect">
         <Alert
           status="warning"
-          title="Redirect URL"
+          title={t('settings.modal.authentication.redirectUrl')}
           description={`${currentUrl}/api/auth/callback/${integration.id}`}
         />
       </div>
-      <div>Please add this url to your Oauth provider settings</div>
+      <div>{t('settings.modal.authentication.redirectUrlDescription')}</div>
     </Modal>
   );
 };

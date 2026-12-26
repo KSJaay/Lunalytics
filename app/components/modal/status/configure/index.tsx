@@ -4,6 +4,7 @@ import './add.scss';
 import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Button, Modal } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 import { TbLayoutFilled } from 'react-icons/tb';
 import { FaCog, FaPalette, FaRegEye } from 'react-icons/fa';
 
@@ -14,10 +15,10 @@ import useStatusPageContext from '../../../../context/status-page';
 import handleCreateOrEditStatusPage from '../../../../handlers/status/configure/create';
 
 const menuOptions = [
-  { id: 'Appearance', Icon: FaPalette },
-  { id: 'Settings', Icon: FaCog },
-  { id: 'Layout', Icon: TbLayoutFilled },
-  { id: 'Preview', Icon: FaRegEye },
+  { id: 'Appearance', label: 'status.tabs.appearance', Icon: FaPalette },
+  { id: 'Settings', label: 'status.tabs.settings', Icon: FaCog },
+  { id: 'Layout', label: 'status.tabs.layout', Icon: TbLayoutFilled },
+  { id: 'Preview', label: 'status.tabs.preview', Icon: FaRegEye },
 ];
 
 const StatusConfigurCreateModal = ({
@@ -25,6 +26,7 @@ const StatusConfigurCreateModal = ({
 }: {
   closeModal: () => void;
 }) => {
+  const { t } = useTranslation();
   const [activePage, setActivePage] = useState('Appearance');
   const { addStatusPage } = useStatusContext();
 
@@ -46,11 +48,11 @@ const StatusConfigurCreateModal = ({
 
   return (
     <Modal
-      title="Add New Component"
+      title={t('status.addNewComponent')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             color="green"
@@ -58,7 +60,7 @@ const StatusConfigurCreateModal = ({
             id="monitor-create-button"
             onClick={handleCreate}
           >
-            Create
+            {t('common.create')}
           </Button>
         </>
       }
@@ -66,7 +68,7 @@ const StatusConfigurCreateModal = ({
       height="xl"
     >
       <div className="smc-options">
-        {menuOptions.map(({ id, Icon }) => {
+        {menuOptions.map(({ id, label, Icon }) => {
           const isActive = activePage === id;
 
           return (
@@ -78,7 +80,7 @@ const StatusConfigurCreateModal = ({
               <div className="smc-options-item-icon">
                 <Icon />
               </div>
-              <div>{id}</div>
+              <div>{t(label)}</div>
             </div>
           );
         })}

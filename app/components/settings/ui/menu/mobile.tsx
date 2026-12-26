@@ -5,6 +5,7 @@ import type { SettingsTabNames } from '../tab/desktop';
 import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { IoArrowBack } from 'react-icons/io5';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import ManageTeam from '../../manage';
@@ -22,6 +23,7 @@ const SettingsMobile = ({
 }: {
   handleKeydown: (event: KeyboardEvent | null, flag: boolean) => void;
 }) => {
+  const { t } = useTranslation();
   const [page, setPage] = useState('homepage');
   const handleTabChange = (page: SettingsTabNames) => setPage(page);
   const { member } = useMemberContext();
@@ -45,9 +47,7 @@ const SettingsMobile = ({
         >
           <IoArrowBack className="settings-back-icon" />
         </div>
-        <div className="settings-mobile-title">
-          Settings
-        </div>
+        <div className="settings-mobile-title">{t('settings.title')}</div>
       </div>
 
       {page === 'homepage' && (

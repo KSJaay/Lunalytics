@@ -1,7 +1,11 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import StatusLayoutLineChart from './chart/line';
 
 const StatusConfigureLayoutMetricsTypePretty = ({ showPing, showTitle }) => {
+  const { t } = useTranslation();
   return (
     <div className="sclh-content">
       <div className="sclgp-container">
@@ -15,13 +19,19 @@ const StatusConfigureLayoutMetricsTypePretty = ({ showPing, showTitle }) => {
           {showPing ? (
             <div className="sclgp-stats-content">
               <div className="sclgp-stats-item">
-                <div className="sclgp-stats-title">Response Time</div>
-                <div className="sclgp-stats-subtitle">120 ms</div>
+                <div className="sclgp-stats-title">
+                  {t('common.responseTime')}
+                </div>
+                <div className="sclgp-stats-subtitle">
+                  {t('status.configure.shared.latencyMs', { latency: 120 })}
+                </div>
               </div>
 
               <div className="sclgp-stats-item">
-                <div className="sclgp-stats-title">Last Check</div>
-                <div className="sclgp-stats-subtitle">32 secs ago</div>
+                <div className="sclgp-stats-title">{t('common.lastCheck')}</div>
+                <div className="sclgp-stats-subtitle">
+                  {t('status.configure.shared.secondsAgo', { count: 32 })}
+                </div>
               </div>
             </div>
           ) : null}

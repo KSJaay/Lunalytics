@@ -1,5 +1,6 @@
 // import dependencies
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 import { FaClock } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
 import { IoWarning } from 'react-icons/io5';
@@ -24,6 +25,8 @@ const NotificationsList = ({
   selectedIncidentId,
   setActiveIncident,
 }: NotificationsListProps) => {
+  const { t } = useTranslation();
+
   if (!incidents || incidents.length === 0) {
     return <div className="navigation-list-empty"></div>;
   }
@@ -44,7 +47,11 @@ const NotificationsList = ({
           >
             <div className="content">
               <div>{incident.title}</div>
-              <span>{incident.status}</span>
+              <span>
+                {t(`incident.status.${incident.status?.toLowerCase()}`, {
+                  defaultValue: incident.status,
+                })}
+              </span>
             </div>
             <div className="icon-container">
               {incidentTypes[incident.affect]}

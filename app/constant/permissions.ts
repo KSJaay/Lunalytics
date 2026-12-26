@@ -4,62 +4,52 @@ import type { ConstantPermissionsProp } from '../../shared/types/constant';
 export const permissionsWithDescription: ConstantPermissionsProp[] = [
   {
     permission: MemberPermissionBits.VIEW_MONITORS,
-    title: 'View Monitors',
-    description:
-      'Tokens with this permission will be able to view all monitors.',
+    title: 'permissions.viewMonitors.title',
+    description: 'permissions.viewMonitors.description',
   },
   {
     permission: MemberPermissionBits.MANAGE_MONITORS,
-    title: 'Manage Monitors',
-    description:
-      'Tokens with this permission will be able to create, edit and delete monitors.',
+    title: 'permissions.manageMonitors.title',
+    description: 'permissions.manageMonitors.description',
   },
   {
     permission: MemberPermissionBits.VIEW_NOTIFICATIONS,
-    title: 'View Notifications',
-    description:
-      'Tokens with this permission will be able to view all notifications.',
+    title: 'permissions.viewNotifications.title',
+    description: 'permissions.viewNotifications.description',
   },
   {
     permission: MemberPermissionBits.MANAGE_NOTIFICATIONS,
-    title: 'Manage Notifications',
-    description:
-      'Tokens with this permission will be able to create, edit and delete notifications.',
+    title: 'permissions.manageNotifications.title',
+    description: 'permissions.manageNotifications.description',
   },
   {
     permission: MemberPermissionBits.VIEW_STATUS_PAGES,
-    title: 'View Status Pages',
-    description:
-      'Tokens with this permission will be able to view all status pages.',
+    title: 'permissions.viewStatusPages.title',
+    description: 'permissions.viewStatusPages.description',
   },
   {
     permission: MemberPermissionBits.MANAGE_STATUS_PAGES,
-    title: 'Manage Status Pages',
-    description:
-      'Tokens with this permission will be able to create, edit and delete status pages.',
+    title: 'permissions.manageStatusPages.title',
+    description: 'permissions.manageStatusPages.description',
   },
   {
     permission: MemberPermissionBits.VIEW_INCIDENTS,
-    title: 'View Incidents',
-    description:
-      'Tokens with this permission will be able to view all incidents.',
+    title: 'permissions.viewIncidents.title',
+    description: 'permissions.viewIncidents.description',
   },
   {
     permission: MemberPermissionBits.MANAGE_INCIDENTS,
-    title: 'Manage Incidents',
-    description:
-      'Tokens with this permission will be able to create, edit and delete incidents.',
+    title: 'permissions.manageIncidents.title',
+    description: 'permissions.manageIncidents.description',
   },
   {
     permission: MemberPermissionBits.MANAGE_TEAM,
-    title: 'Manage Team',
-    description:
-      'Tokens with this permission will be able to manage the team members.',
+    title: 'permissions.manageTeam.title',
+    description: 'permissions.manageTeam.description',
   },
   {
     permission: MemberPermissionBits.ADMINISTRATOR,
-    title: 'Administrator',
-    description:
-      'Tokens with this permission will have every permission and will be able to bypass any restrictions.',
+    title: 'permissions.administrator.title',
+    description: 'permissions.administrator.description',
   },
 ];

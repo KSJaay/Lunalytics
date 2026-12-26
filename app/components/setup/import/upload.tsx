@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import '../styles/pages/setup.scss';
 import { Button, Input } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 type SourceType = 'json' | 'sqlite' | 'mariadb';
 
 const SetupImportUpload = () => {
+  const { t } = useTranslation();
   const [source, setSource] = useState<SourceType>('json');
   const [file, setFile] = useState<File | null>(null);
 
@@ -22,7 +24,7 @@ const SetupImportUpload = () => {
   return (
     <div className="import-wrapper">
       <div className="import-card">
-        <h2>Import Monitoring Data</h2>
+        <h2>{t('setup.import.title')}</h2>
 
         <div className="source-switch">
           {['json', 'sqlite', 'mariadb'].map((type) => (
@@ -50,12 +52,16 @@ const SetupImportUpload = () => {
             />
 
             {!file ? (
-              <span>Upload {source === 'json' ? 'JSON' : 'SQLite'} file</span>
+              <span>
+                {t('setup.import.uploadFile', {
+                  type: source === 'json' ? 'JSON' : 'SQLite',
+                })}
+              </span>
             ) : (
               <div className="file-info">
                 <strong>{file.name}</strong>
                 <small>{formatSize(file.size)}</small>
-                <em>Click to replace</em>
+                <em>{t('setup.import.clickToReplace')}</em>
               </div>
             )}
           </label>
@@ -63,11 +69,11 @@ const SetupImportUpload = () => {
 
         {source === 'mariadb' && (
           <div className="db-form">
-            <Input placeholder="Host" />
-            <Input placeholder="Port (3306)" />
-            <Input placeholder="Database name" />
-            <Input placeholder="Username" />
-            <Input type="password" placeholder="Password" />
+            <Input placeholder={t('common.host')} />
+            <Input placeholder={t('setup.import.portPlaceholder')} />
+            <Input placeholder={t('setup.database.name')} />
+            <Input placeholder={t('common.username')} />
+            <Input type="password" placeholder={t('common.password')} />
           </div>
         )}
 
@@ -78,7 +84,7 @@ const SetupImportUpload = () => {
           variant="flat"
           as="button"
         >
-          Continue
+          {t('common.continue')}
         </Button>
       </div>
     </div>

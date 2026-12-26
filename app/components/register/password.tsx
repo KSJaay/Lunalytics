@@ -1,5 +1,6 @@
 // import dependencies
 import { ProgressBar, Input } from '@lunalytics/ui';
+import { Trans, useTranslation } from 'react-i18next';
 
 // import local files
 import RegisterChecklist from './checklist';
@@ -19,16 +20,20 @@ const RegisterPasswordForm = ({
   inputs = {},
   errors = {},
 }: RegisterPasswordFormProps) => {
+  const { t } = useTranslation();
+
   return (
     <>
-      <div className="auth-form-title">Choose a password</div>
-      <div className="auth-form-subtitle">Please enter your password</div>
+      <div className="auth-form-title">{t('register.choosePassword')}</div>
+      <div className="auth-form-subtitle">
+        {t('register.enterPassword')}
+      </div>
       <div>
         <Input
           type="password"
           id="password"
-          title="Password"
-          error={errors['password']}
+          title={t('common.password')}
+          error={errors['password'] && t(errors['password'])}
           defaultValue={inputs['password']}
           onInput={setPassword}
           onBlur={handleInput}
@@ -39,8 +44,8 @@ const RegisterPasswordForm = ({
         <Input
           type="password"
           id="confirmPassword"
-          title="Confirm password"
-          error={errors['confirmPassword']}
+          title={t('common.confirmPassword')}
+          error={errors['confirmPassword'] && t(errors['confirmPassword'])}
           defaultValue={inputs['confirmPassword']}
           onBlur={handleInput}
         />
@@ -51,16 +56,15 @@ const RegisterPasswordForm = ({
         className="auth-button"
         onClick={handleSubmit}
       >
-        Register
+        {t('common.register')}
       </button>
       <div className="auth-form-footer">
-        Already have an account?{' '}
-        <a
-          className="auth-form-footer-link"
-          href="/login"
-        >
-          Login
-        </a>
+        <Trans
+          i18nKey="register.alreadyHaveAccount"
+          components={{
+            link: <a className="auth-form-footer-link" href="/login" />,
+          }}
+        />
       </div>
 
       <ProgressBar sections={3} progress={2} />

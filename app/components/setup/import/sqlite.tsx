@@ -1,10 +1,11 @@
 import '../style.scss';
 
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import initSqlJs from 'sql.js';
 import type { QueryExecResult } from 'sql.js';
 import sqlWasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url';
-import { typeToText } from '../../home/header';
+import { typeToTextKey } from '../../home/header';
 import Loading from '../../ui/loading';
 
 function sqlJsResultToObjects<T = Record<string, any>>(
@@ -238,7 +239,13 @@ const SQL = await initSqlJs({
 
 type SourceType = 'monitors' | 'notifications';
 
+const sourceLabels: Record<SourceType, string> = {
+  monitors: 'common.monitors',
+  notifications: 'common.notifications',
+};
+
 const SetupImportSQLite = ({ file }: { file: File }) => {
+  const { t } = useTranslation();
   const [fileContent, setFileContent] = useState<any>(null);
   const [source, setSource] = useState<SourceType>('monitors');
 
@@ -290,29 +297,24 @@ const SetupImportSQLite = ({ file }: { file: File }) => {
   return (
     <div>
       <div className="source-switch">
-        {['Monitors', 'Notifications'].map((type) => (
+        {(Object.keys(sourceLabels) as SourceType[]).map((type) => (
           <button
             key={type}
-            className={source === type.toLowerCase() ? 'active' : ''}
+            className={source === type ? 'active' : ''}
             onClick={() => {
-              setSource(type.toLowerCase() as SourceType);
+              setSource(type);
             }}
           >
-            {type}
+            {t(sourceLabels[type])}
           </button>
         ))}
       </div>
       <div className="auth-setup-import-list">
         {fileContent[source].map((item: any, index: number) => (
-          <div
-            key={index}
-            className="auth-setup-import-item"
-          >
-            <div>{item?.name || 'Unknown'}</div>
+          <div key={index} className="auth-setup-import-item">
+            <div>{item?.name || t('common.unknown')}</div>
             <div className="auth-setup-import-item-subtitle">
-              {typeToText[item?.type as keyof typeof typeToText] ||
-                item?.type ||
-                'Unknown'}
+              {typeToTextKey[item?.type] || item?.type || t('common.unknown')}
             </div>
           </div>
         ))}

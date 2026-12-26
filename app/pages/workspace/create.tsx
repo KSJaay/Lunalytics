@@ -3,11 +3,13 @@ import '../../styles/pages/login.scss';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 import { createPostRequest } from '../../services/axios';
 import { observer } from 'mobx-react-lite';
 
 const WorkspaceCreatePage = observer(() => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
@@ -21,11 +23,11 @@ const WorkspaceCreatePage = observer(() => {
       ).value?.trim();
 
       if (!workspaceName) {
-        return toast.error('Please enter a workspace name.');
+        return toast.error(t('workspace.create.error.nameRequired'));
       }
 
       if (workspaceName.length > 32) {
-        return toast.error('Workspace name must be less than 32 characters.');
+        return toast.error(t('workspace.create.error.nameTooLong'));
       }
 
       await createPostRequest('/api/workspace/create', {
@@ -35,28 +37,27 @@ const WorkspaceCreatePage = observer(() => {
 
       navigate('/home');
     } catch {
-      toast.error('Unable to create workspace. Please try again.');
+      toast.error(t('workspace.create.error.failed'));
     }
   };
 
   return (
     <div className="auth-form-container">
       <div className="auth-form">
-        <div className="auth-form-title">Create Workspace</div>
+        <div className="auth-form-title">{t('workspace.create.title')}</div>
         <div className="auth-form-subtitle">
-          Workspaces can be used to organize your projects and collaborate with
-          your team.
+          {t('workspace.create.description')}
         </div>
 
         <Input
           id="workspaceName"
-          title="Workspace Name"
-          placeholder="Workspace Name"
+          title={t('workspace.create.name')}
+          placeholder={t('workspace.create.name')}
           isRequired
         />
         <Input
           id="workspaceIcon"
-          title="Workspace Icon"
+          title={t('workspace.create.icon')}
           placeholder="https://lunalytics.xyz/logo.svg"
         />
 
@@ -64,7 +65,7 @@ const WorkspaceCreatePage = observer(() => {
           className="login-text-forgot-password"
           onClick={() => navigate('/workspace/join')}
         >
-          Join Workspace
+          {t('workspace.join.title')}
         </div>
 
         <div className="workspace-create-buttons">
@@ -74,11 +75,11 @@ const WorkspaceCreatePage = observer(() => {
             fullWidth
             onClick={() => navigate('/workspace/select')}
           >
-            My workspaces
+            {t('workspace.create.myWorkspaces')}
           </Button>
 
           <Button variant="flat" fullWidth onClick={handleSubmit}>
-            Create Workspace
+            {t('workspace.create.title')}
           </Button>
         </div>
       </div>

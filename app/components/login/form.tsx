@@ -1,5 +1,6 @@
 import { Button } from '@lunalytics/ui';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface LoginFormProps {
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
@@ -10,10 +11,11 @@ interface LoginFormProps {
 
 const LoginForm = ({
   onSubmit,
-  buttonText = 'Continue',
+  buttonText,
   children,
   showForgottenPasswordCta = true,
 }: LoginFormProps) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -26,11 +28,11 @@ const LoginForm = ({
           className="login-text-forgot-password"
           onClick={() => navigate('/forgot-password')}
         >
-          Forgot password?
+          {t('login.forgotPassword')}
         </div>
       ) : null}
       <Button fullWidth variant="border" onClick={onSubmit} id="auth-button">
-        {buttonText}
+        {buttonText ?? t('common.continue')}
       </Button>
     </form>
   );

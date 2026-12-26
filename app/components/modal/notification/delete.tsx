@@ -19,7 +19,7 @@ const NotificationDeleteModal = ({
 
   return (
     <Modal
-      title="Are you absolutely sure?"
+      title={t('common.areYouSure')}
       actions={
         <>
           <Button color="gray" onClick={handleClose}>

@@ -4,8 +4,10 @@ import { StatusLogo } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { createGetRequest } from '../services/axios';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const Verify = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const checkIsVerified = async () => {
@@ -15,7 +17,7 @@ const Verify = () => {
       const user = query.data;
 
       if (!user.isVerified) {
-        return toast.error('Your account has not been verified yet.');
+        return toast.error(t('verify.notVerified'));
       }
 
       const redirectUrl = sessionStorage.getItem('redirect_url');
@@ -28,7 +30,7 @@ const Verify = () => {
       return navigate('/home');
     } catch (error) {
       console.log(error);
-      toast.error('Something went wrong while verifying your account.');
+      toast.error(t('verify.error'));
     }
   };
 
@@ -37,15 +39,13 @@ const Verify = () => {
       <div className="verify-logo">
         <StatusLogo size={150} />
       </div>
-      <div className="verify-title">Verify your account</div>
+      <div className="verify-title">{t('verify.title')}</div>
       <div className="verify-description">
-        Please contact one of the dashboard administrators to verify your
-        account. Once your account has been verified, you can continue to the
-        dashboard.
+        {t('verify.description')}
       </div>
 
       <Button onClick={checkIsVerified} variant="flat">
-        Continue
+        {t('common.continue')}
       </Button>
     </div>
   );

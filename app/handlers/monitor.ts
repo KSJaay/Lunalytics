@@ -1,5 +1,6 @@
 // import dependencies
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 
 // import local files
 import { createPostRequest } from '../services/axios';
@@ -46,14 +47,19 @@ const handleMonitor = async (
 
     setMonitor(data);
 
-    toast.success(`Monitor been ${isEdit ? 'added' : 'edited'} successfully`);
+    toast.success(
+      getI18n().t(isEdit ? 'monitor.toast.edited' : 'monitor.toast.added')
+    );
     return closeModal();
   } catch (error: any) {
     if (error.response?.status === 422) {
-      return toast.error(error.response.data);
+      const message = error.response.data;
+      return toast.error(
+        typeof message === 'string' ? getI18n().t(message) : message
+      );
     }
 
-    toast.error('Something went wrong, please try again later.');
+    toast.error(getI18n().t('common.error.somethingWentWrong'));
   }
 };
 

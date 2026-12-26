@@ -1,4 +1,5 @@
 // import dependencies
+import { useTranslation } from 'react-i18next';
 import { FaTriangleExclamation } from 'react-icons/fa6';
 
 // import local files
@@ -21,11 +22,11 @@ const statusAndText: Record<
     Outage: <RiIndeterminateCircleFill />,
   },
   Text: {
-    Operational: 'Operational',
-    Maintenance: 'Maintenance',
-    Incident: 'Incident',
-    Degraded: 'Degraded Service',
-    Outage: 'Outage',
+    Operational: 'status.configure.shared.statusText.operational',
+    Maintenance: 'status.configure.shared.statusText.maintenance',
+    Incident: 'common.incident',
+    Degraded: 'status.configure.shared.statusText.degradedService',
+    Outage: 'status.configure.shared.statusText.outage',
   },
 };
 
@@ -38,15 +39,20 @@ const StatusUptimePrettyGraph = ({
   indicator: 'Icon' | 'Text';
   incidents?: unknown[];
 }) => {
+  const { t } = useTranslation();
   const iconOrText =
     statusAndText[indicator][monitor.status ?? 'Operational'] ||
     statusAndText[indicator].Operational;
+  const indicatorContent =
+    indicator === 'Text' ? t(iconOrText as string) : iconOrText;
 
   return (
     <div className="supg-content">
       <div className="supg-header">
-        <div className="supg-title">{monitor.name || 'Monitor'}</div>
-        <div className={`supg-subtitle ${monitor.status}`}>{iconOrText}</div>
+        <div className="supg-title">{monitor.name || t('common.monitor')}</div>
+        <div className={`supg-subtitle ${monitor.status}`}>
+          {indicatorContent}
+        </div>
       </div>
       <div className={`supg-pills-container ${monitor.status}`}>
         {Array.from({ length: 90 }).map((_, i) => {
@@ -64,8 +70,8 @@ const StatusUptimePrettyGraph = ({
         })}
       </div>
       <div className="supg-footer">
-        <div>90 days ago</div>
-        <div>Today</div>
+        <div>{t('status.configure.shared.daysAgo', { count: 90 })}</div>
+        <div>{t('common.today')}</div>
       </div>
     </div>
   );

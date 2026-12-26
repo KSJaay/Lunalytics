@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { Textarea } from '@lunalytics/ui';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { FiMaximize, FiMinimize } from 'react-icons/fi';
 
 // import local files
@@ -9,6 +10,7 @@ import { FaTrashCan } from '../../../icons';
 import useStatusPageContext from '../../../../context/status-page';
 
 const StatusConfigureLayoutCustomCSS = ({ componentId }) => {
+  const { t } = useTranslation();
   const { getComponent, setComponentValue, removeComponent, layoutItems } =
     useStatusPageContext();
 
@@ -20,9 +22,11 @@ const StatusConfigureLayoutCustomCSS = ({ componentId }) => {
   return (
     <>
       <div className="scc-block">
-        <div className="scc-title">Custom CSS</div>
+        <div className="scc-title">
+          {t('status.configure.layout.customCSS.title')}
+        </div>
         <div className="scc-description">
-          CSS will be injected into the page and will apply to all components.
+          {t('status.configure.layout.customCSS.description')}
         </div>
 
         <div className="scl-menu">

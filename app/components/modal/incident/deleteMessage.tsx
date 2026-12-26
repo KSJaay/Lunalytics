@@ -1,6 +1,7 @@
 // import dependencies
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { Button, Modal } from '@lunalytics/ui';
 
 // import local files
@@ -16,6 +17,7 @@ const IncidentDeleteMessageModal = ({
   incidentPosition: number;
 }) => {
   const { closeModal } = useModalContext();
+  const { t } = useTranslation();
   const { addIncident } = useIncidentContext();
 
   const deleteIncidentMessage = async () => {
@@ -27,34 +29,34 @@ const IncidentDeleteMessageModal = ({
 
       addIncident(query.data);
       closeModal();
-      toast.success('Incident message deleted successfully!');
+      toast.success(t('incident.toast.messageDeleted'));
     } catch (error: any) {
       if (error?.response?.data?.message) {
-        return toast.error(error.response.data.message);
+        return toast.error(t(error.response.data.message));
       }
 
-      toast.error('Something went wrong! Please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
   return (
     <Modal
-      title="Delete incident message"
+      title={t('incident.deleteMessageModal.title')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button color="green" variant="flat" onClick={deleteIncidentMessage}>
-            Confirm
+            {t('common.confirm')}
           </Button>
         </>
       }
       size="xs"
     >
       <div>
-        Are you sure you want to delete this message? <br /> This is
-        irreversible.
+        {t('incident.deleteMessageModal.description')} <br />{' '}
+        {t('common.irreversibleAction')}
       </div>
     </Modal>
   );

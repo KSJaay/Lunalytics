@@ -11,11 +11,13 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import { defaultHeartbeats } from '../../../../../../../constant/status';
 
 const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
+  const { t } = useTranslation();
   const gridColor = 'rgba(255,255,255,0.1)';
 
   return (
@@ -33,7 +35,7 @@ const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
         />
         <YAxis
           label={{
-            value: 'respTime (ms)',
+            value: t('status.configure.shared.responseTimeAxis'),
             angle: -90,
             position: 'insideLeft',
             className: 'status-layout-chart-axis-label',
@@ -41,7 +43,9 @@ const StatusLayoutAreaChart = ({ heartbeats = defaultHeartbeats }) => {
         />
         <CartesianGrid vertical={false} stroke={gridColor} />
         <Tooltip
-          formatter={(value) => `${value} ms`}
+          formatter={(value) =>
+            t('status.configure.shared.latencyMs', { latency: value })
+          }
           labelFormatter={(value) => {
             if (typeof value !== 'string' && typeof value !== 'number') {
               return value;

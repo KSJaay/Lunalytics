@@ -45,7 +45,7 @@ const Navigation = ({
           <div className="navigation-sidebar">
             <div className="navigation-input-container">
               <Input
-                placeholder={t('common.search') + '...'}
+                placeholder={t('navigation.searchPlaceholder')}
                 key="search"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleSearchUpdate(e.target.value?.trim())

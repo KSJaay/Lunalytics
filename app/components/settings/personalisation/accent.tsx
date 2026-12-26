@@ -1,3 +1,6 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import { FaCircleCheck } from '../../icons';
 import classNames from 'classnames';
@@ -11,9 +14,13 @@ const SettingsPersonalisationAccent = ({
   color: string;
   setColor: (color: string) => void;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <>
-      <div className="settings-subtitle">Accent</div>
+      <div className="settings-subtitle">
+        {t('settings.personalisation.accent')}
+      </div>
       <div className="settings-personalisation-options">
         {colors.map((colorName) => {
           const classes = classNames(

@@ -1,3 +1,6 @@
+// import dependencies
+import { useTranslation } from 'react-i18next';
+
 // import local files
 import Dropdown from '../../../ui/dropdown';
 import useDropdown from '../../../../hooks/useDropdown';
@@ -11,11 +14,14 @@ const CreateInviteMaxUses = ({
   setMaxUses: (id: number | null) => void;
   maxUses: number | null;
 }) => {
+  const { t } = useTranslation();
   const { dropdownIsOpen, toggleDropdown } = useDropdown();
 
   return (
     <>
-      <label className="input-label">Max number of uses</label>
+      <label className="input-label">
+        {t('settings.modal.invite.maxUses.label')}
+      </label>
       <Dropdown.Container
         isOpen={dropdownIsOpen}
         toggleDropdown={toggleDropdown}
@@ -25,11 +31,13 @@ const CreateInviteMaxUses = ({
           isOpen={dropdownIsOpen}
           toggleDropdown={toggleDropdown}
         >
-          {!maxUses ? 'No limit' : `${maxUses} uses`}
+          {!maxUses
+            ? t('settings.modal.invite.maxUses.noLimit')
+            : t('settings.modal.invite.maxUses.uses', { count: maxUses })}
         </Dropdown.Trigger>
         <Dropdown.List isOpen={dropdownIsOpen} fullWidth>
           <Dropdown.Item onClick={() => setMaxUses(null)}>
-            No limit
+            {t('settings.modal.invite.maxUses.noLimit')}
           </Dropdown.Item>
           {limits.map((limit) => (
             <Dropdown.Item
@@ -39,7 +47,7 @@ const CreateInviteMaxUses = ({
                 toggleDropdown();
               }}
             >
-              {limit} uses
+              {t('settings.modal.invite.maxUses.uses', { count: limit })}
             </Dropdown.Item>
           ))}
         </Dropdown.List>

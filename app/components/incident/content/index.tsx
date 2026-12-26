@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { Button, Input } from '@lunalytics/ui';
 
 // import local files
@@ -15,6 +16,7 @@ import useModalContext from '../../../context/modal';
 
 const IncidentContent = () => {
   const { openModal } = useModalContext();
+  const { t } = useTranslation();
 
   const { addIncident, activeIncident: incident } = useIncidentContext();
 
@@ -33,10 +35,10 @@ const IncidentContent = () => {
       });
 
       addIncident(response.data);
-      toast.success('Incident title has been updated successfully!');
+      toast.success(t('incident.toast.titleUpdated'));
     } catch (error) {
       console.log(error);
-      toast.error('Something went wrong! Please try again later.');
+      toast.error(t('common.error.somethingWentWrong'));
     }
   };
 
@@ -46,8 +48,8 @@ const IncidentContent = () => {
 
       <div className="icp-details">
         <Input
-          title="Title"
-          subtitle="Breif description (maximum of 100 characters)"
+          title={t('common.title')}
+          subtitle={t('incident.titleDescription')}
           value={title}
           maxLength={100}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -70,7 +72,7 @@ const IncidentContent = () => {
           )
         }
       >
-        Add an update
+        {t('incident.addAnUpdate')}
       </Button>
     </div>
   );

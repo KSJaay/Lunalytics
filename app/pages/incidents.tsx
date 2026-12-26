@@ -4,6 +4,7 @@ import '../styles/pages/incidents.scss';
 // import dependencies
 
 import { observer } from 'mobx-react-lite';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@lunalytics/ui';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -20,6 +21,7 @@ import useModalContext from '../context/modal';
 
 const Notifications = () => {
   const { openModal } = useModalContext();
+  const { t } = useTranslation();
   const { allIncidents, activeIncident, setActiveIncident } =
     useIncidentContext();
 
@@ -71,14 +73,14 @@ const Notifications = () => {
           fullWidth
           onClick={() => openModal(<IncidentCreateModal />)}
         >
-          Add Incident
+          {t('incident.add')}
         </Button>
       }
       header={{ HeaderComponent: HomeIncidentHeader }}
     >
       {!activeIncident ? (
         <div className="monitor-none-exist">
-          <div>No incidents found</div>
+          <div>{t('incident.none_exist')}</div>
         </div>
       ) : (
         content

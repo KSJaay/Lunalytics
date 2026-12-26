@@ -28,21 +28,136 @@
     "incidents": "Incidents",
     "incident": "Incident",
     "search": "Search",
+    "add": "Add",
     "cancel": "Cancel",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "update": "Update",
+    "continue": "Continue",
+    "create": "Create",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "save": "Save",
+    "email": "Email",
+    "username": "Username",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "host": "Host",
+    "hostname": "Hostname",
+    "port": "Port",
+    "url": "URL",
+    "title": "Title",
+    "message": "Message",
+    "status": "Status",
+    "uptime": "Uptime",
+    "today": "Today",
+    "never": "Never",
+    "permission": "Permission",
+    "monitors": "Monitors",
+    "login": "Login",
+    "register": "Register",
+    "warning": "Warning",
+    "responseTime": "Response Time",
+    "lastCheck": "Last Check",
+    "nothingToSeeHere": "Nothing to see here, maybe there will be more stuff here in the future",
+    "areYouSure": "Are you absolutely sure?",
+    "irreversibleAction": "This is an irreversible action.",
+    "unsavedChanges": "Found some changes! Please save or cancel.",
+    "error": {
+      "somethingWentWrong": "Something went wrong, please try again later.",
+      "unknownErrorTryAgain": "Unknown error occurred. Please try again.",
+      "emailTooShort": "Email must be at least 3 characters long.",
+      "emailTooLong": "Email must be at most 254 characters long.",
+      "emailInvalid": "Email is not valid.",
+      "usernameTooShort": "Username must be at least 3 characters long.",
+      "usernameTooLong": "Username must be at most 32 characters long.",
+      "usernameInvalid": "Username can only contain letters, numbers, underscores, dashes and spaces.",
+      "passwordTooShort": "Password must be at least 8 characters long.",
+      "passwordTooLong": "Password must be at most 48 characters long.",
+      "passwordInvalid": "Password must contain at least one letter and one number or special character.",
+      "configNativeSigninInvalid": "Invalid value for native sign in.",
+      "configRegisterInvalid": "Invalid value for register.",
+      "clientIdRequired": "Client ID is required.",
+      "clientSecretRequired": "Client Secret is required.",
+      "invalidProviderId": "Please provide a valid provider ID.",
+      "customProviderNameRequired": "Please provide a name for the custom provider.",
+      "tokenNameTooLong": "Name cannot be longer than 64 characters.",
+      "invalidPermissions": "Permission is not valid.",
+      "tokenNameRequired": "Please provide a name for the token.",
+      "tokenRequired": "Please provide a token.",
+      "invalidAvatarUrl": "Avatar must be a valid image URL or one of the default avatars.",
+      "missingMessageType": "Please select a message type.",
+      "invalidMessageType": "Invalid Message Type.",
+      "invalidFriendlyName": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingFriendlyNameApprise": "Please enter a friendly name for the Apprise notification.",
+      "missingAppriseWebhookURL": "Please enter an Apprise webhook URL.",
+      "invalidAppriseWebhookURL": "Invalid Apprise Webhook URL.",
+      "missingAppriseURLs": "Please enter at least one Apprise URL.",
+      "invalidAppriseURLs": "Invalid Apprise URLs.",
+      "missingFriendlyNameDiscord": "Please enter a friendly name for the Discord notification.",
+      "missingDiscordWebhookUrl": "Please enter a Discord webhook URL.",
+      "invalidDiscordWebhookUrl": "Invalid Discord Webhook URL.",
+      "invalidDiscordWebhookUsername": "Invalid Discord Webhook Username.",
+      "missingFriendlyNameEmail": "Please enter a friendly name for the Email notification.",
+      "invalidFriendlyNameEmail": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingEmailWebhookUrl": "Please enter an Email webhook URL.",
+      "invalidEmailWebhookUrl": "Invalid Email Webhook URL.",
+      "missingUsername": "Please enter a username.",
+      "invalidUsername": "Invalid Username.",
+      "missingPassword": "Please enter a password.",
+      "invalidPassword": "Invalid Password.",
+      "missingFriendlyNameHomeAssistant": "Please enter a friendly name for the HomeAssistant notification.",
+      "invalidFriendlyNameHomeAssistant": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingAccessToken": "Please enter a long lived access token.",
+      "invalidAccessToken": "Invalid Access Token.",
+      "missingHomeAssistantUrl": "Please enter a HomeAssistant URL.",
+      "invalidHomeAssistantUrl": "Invalid HomeAssistant URL.",
+      "missingHomeAssistantNotificationService": "Please enter a HomeAssistant notification service.",
+      "invalidHomeAssistantNotificationService": "Invalid HomeAssistant Notification Service.",
+      "missingFriendlyNamePushover": "Please enter a friendly name for the Pushover notification.",
+      "invalidFriendlyNamePushover": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingPushoverApiToken": "Please enter a Pushover API token.",
+      "invalidPushoverApiToken": "Invalid Pushover API Token.",
+      "missingPushoverUserKey": "Please enter a Pushover user key.",
+      "invalidPushoverUserKey": "Invalid Pushover User Key.",
+      "invalidPushoverPriority": "Invalid Pushover Priority. Must be -2, -1, 0, 1, or 2.",
+      "invalidPushoverTtl": "Invalid Message TTL. Make sure it's a number.",
+      "missingFriendlyNameSlack": "Please enter a friendly name for the Slack notification.",
+      "invalidFriendlyNameSlack": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingSlackWebhookUrl": "Please enter a Slack webhook URL.",
+      "invalidSlackWebhookUrl": "Invalid Slack Webhook URL.",
+      "invalidChannelName": "Invalid Channel Name.",
+      "invalidSlackWebhookUsername": "Invalid Slack Webhook Username.",
+      "missingFriendlyNameTelegram": "Please enter a friendly name for the Telegram notification.",
+      "invalidFriendlyNameTelegram": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingTelegramBotToken": "Please enter a Telegram bot token.",
+      "invalidTelegramBotToken": "Invalid Telegram Bot Token.",
+      "invalidChatId": "Invalid Chat ID.",
+      "missingFriendlyNameWebhook": "Please enter a friendly name for the Webhook notification.",
+      "invalidFriendlyNameWebhook": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
+      "missingWebhookUrl": "Please enter a webhook URL.",
+      "invalidWebhookUrl": "Invalid Webhook URL.",
+      "invalidRequestType": "Invalid Request Type."
+    }
   },
   "home": {
     "search": "$t(common.search) $t(common.monitor)...",
     "header": {
-      "subtitle": "monitor for"
+      "subtitle": "monitor for",
+      "passivePushMonitor": "Passive <highlight>push</highlight> monitor"
+    },
+    "menu": {
+      "reorderMonitors": "Reorder Monitors"
     },
     "monitor": {
       "add": "Add $t(common.monitor)",
+      "passive": "Passive monitor",
       "none_exist": "No monitors found",
       "headers": {
         "response": "Response",
         "avg_response": "Avg Response",
-        "uptime": "Uptime",
         "cert_expiry": "Cert expiry",
         "latency": "Latency",
         "current": "Current",
@@ -50,16 +165,12 @@
       },
       "graph": {
         "average": "Average",
-        "uptime": "Uptime",
-        "response": "Response",
         "latest": "Latest",
         "minimum": "Minimum",
         "maximum": "Maximum"
       },
       "table": {
-        "status": "Status",
         "time": "Time",
-        "message": "Message",
         "up": "UP",
         "down": "DOWN"
       }
@@ -67,7 +178,6 @@
     "info": {
       "title": "Monitor Info",
       "monitor_id": "Monitor ID",
-      "url": "URL",
       "method": "Method",
       "valid_status_codes": "Valid Status Codes",
       "creator": "Creator",
@@ -85,10 +195,466 @@
       }
     }
   },
+  "errorPage": {
+    "notFound": "Sorry, couldn't find what you're looking for!",
+    "goHome": "Go to homepage"
+  },
+  "login": {
+    "enterDetails": "Enter details",
+    "enterDetailsSubtitle": "Enter your details to register",
+    "enterEmail": "Enter your email to sign in or register",
+    "enterPassword": "Enter password",
+    "error": {
+      "generic": "Something went wrong",
+      "submission": "An error occurred during data submission. Please try again."
+    },
+    "forgotPassword": "Forgot password?",
+    "or": "OR",
+    "signIn": "Sign in",
+    "welcomeBack": "Welcome Back"
+  },
+  "monitor": {
+    "type": {
+      "docker": "Docker",
+      "dns": "DNS",
+      "gameServer": "Game Server",
+      "httpAndHttps": "HTTP/S",
+      "json": "JSON Query",
+      "ping": "Ping",
+      "push": "Push",
+      "tcp": "TCP"
+    },
+    "options": {
+      "clone": "Clone",
+      "pause": "Pause",
+      "resume": "Resume"
+    },
+    "toast": {
+      "added": "Monitor added successfully",
+      "edited": "Monitor edited successfully",
+      "deleteError": "Error occurred while deleting monitor!",
+      "deleted": "Monitor deleted successfully!",
+      "heartbeatsError": "Failed to fetch monitor heartbeats",
+      "pauseError": "Error occurred while pausing monitor!",
+      "paused": "Monitor paused successfully!",
+      "resumed": "Monitor resumed successfully!"
+    }
+  },
+  "navigation": {
+    "adminPanel": "Admin Panel",
+    "authentication": "Authentication",
+    "logout": "Logout",
+    "manageTeam": "Manage Team",
+    "manageUsers": "Manage Users",
+    "manageWorkspaces": "Manage Workspaces",
+    "searchPlaceholder": "$t(common.search)...",
+    "settings": {
+      "about": "About",
+      "apiToken": "API Token",
+      "appearance": "Appearance",
+      "general": "General",
+      "invites": "Invites",
+      "logOut": "Log Out",
+      "myAccount": "My Account"
+    },
+    "workspaces": "Workspaces"
+  },
+  "register": {
+    "alreadyHaveAccount": "Already have an account? <link>Login</link>",
+    "checklist": {
+      "title": "Must contain at least:",
+      "eightCharacters": "Eight characters",
+      "oneLetter": "One letter",
+      "oneNumberOrSymbol": "One number or symbol"
+    },
+    "choosePassword": "Choose a password",
+    "createAccount": "Create your account",
+    "enterPassword": "Please enter your password",
+    "error": {
+      "generic": "Something went wrong!"
+    },
+    "passwordsDoNotMatch": "Passwords do not match",
+    "provideNameAndEmail": "Please provide your name and email",
+    "success": "You have been successfully registered!"
+  },
+  "permissions": {
+    "viewMonitors": {
+      "title": "View Monitors",
+      "description": "Tokens with this permission will be able to view all monitors."
+    },
+    "manageMonitors": {
+      "title": "Manage Monitors",
+      "description": "Tokens with this permission will be able to create, edit and delete monitors."
+    },
+    "viewNotifications": {
+      "title": "View Notifications",
+      "description": "Tokens with this permission will be able to view all notifications."
+    },
+    "manageNotifications": {
+      "title": "Manage Notifications",
+      "description": "Tokens with this permission will be able to create, edit and delete notifications."
+    },
+    "viewStatusPages": {
+      "title": "View Status Pages",
+      "description": "Tokens with this permission will be able to view all status pages."
+    },
+    "manageStatusPages": {
+      "title": "Manage Status Pages",
+      "description": "Tokens with this permission will be able to create, edit and delete status pages."
+    },
+    "viewIncidents": {
+      "title": "View Incidents",
+      "description": "Tokens with this permission will be able to view all incidents."
+    },
+    "manageIncidents": {
+      "title": "Manage Incidents",
+      "description": "Tokens with this permission will be able to create, edit and delete incidents."
+    },
+    "manageTeam": {
+      "title": "Manage Team",
+      "description": "Tokens with this permission will be able to manage the team members."
+    },
+    "administrator": {
+      "title": "Administrator",
+      "description": "Tokens with this permission will have every permission and will be able to bypass any restrictions."
+    }
+  },
+  "settings": {
+    "about": {
+      "version": "Version {{version}}",
+      "contribute": "Help us develop and create new features for Lunalytics"
+    },
+    "account": {
+      "changeAvatar": "Change avatar",
+      "changePassword": "Change Password",
+      "deleteAccount": "Delete Account",
+      "deleteAccountDescription": "Your account will be removed from our database",
+      "deleteAvatar": "Delete avatar",
+      "editUsername": "Edit your username",
+      "passwordMismatch": "Password does not match.",
+      "transferOwnership": "Transfer Ownership",
+      "transferOwnershipDescription": "Transfer ownership to another user",
+      "roles": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "editor": "Editor",
+        "guest": "Guest"
+      }
+    },
+    "api": {
+      "copyToken": "Copy Token",
+      "createToken": "Create Token",
+      "deleteToken": "Delete Token",
+      "editToken": "Edit Token",
+      "hideToken": "Hide Token",
+      "noTokens": "No tokens found",
+      "showToken": "Show Token",
+      "tokenCopied": "Token copied to clipboard!"
+    },
+    "authentication": {
+      "allowNativeLogin": "Allow Native Login",
+      "allowNativeLoginDescription": "Disable internal authentication and only allow SSO login",
+      "allowRegistration": "Allow Registration",
+      "allowRegistrationDescription": "Allow new users to register for an account",
+      "configure": "Configure",
+      "oauthProviders": "OAuth2 Providers"
+    },
+    "connections": {
+      "title": "Connections",
+      "description": "Connect your account to various services for easier sign-in.",
+      "noProviders": "No providers available"
+    },
+    "invite": {
+      "copyInviteCode": "Copy invite code",
+      "createInvite": "Create Invite",
+      "expires": "Expires",
+      "inviteCode": "Invite code",
+      "inviteCodeCopied": "Invite code has been copied to clipboard!",
+      "noInvites": "No invites found",
+      "uses": "Uses"
+    },
+    "manage": {
+      "inviteMember": "Invite Member",
+      "joined": "Joined",
+      "member": "Member"
+    },
+    "modal": {
+      "account": {
+        "avatar": {
+          "inputUrl": "Input Avatar URL",
+          "selectBelow": "Or select from below",
+          "title": "Change Avatar"
+        },
+        "delete": {
+          "button": "Delete account",
+          "confirmPhrase": "delete account",
+          "description": "By continuing, your account will be deleted, along with any access you have to Lunalytics.",
+          "success": "Account has been deleted!",
+          "title": "Delete Account"
+        },
+        "enterToConfirm": "Enter {{phrase}} to confirm.",
+        "irreversibleWarning": "The following action is not reversible. Please be certain before you proceed.",
+        "password": {
+          "current": "Current Password",
+          "new": "New Password",
+          "repeat": "Repeat New Password"
+        },
+        "transfer": {
+          "confirmPhrase": "transfer ownership",
+          "description": "By continuing, you acknowledge that the application will be transferred to the selected user.",
+          "fetchMembersError": "Couldn't fetch team members",
+          "selectMember": "Select member",
+          "selectMemberLabel": "Select member to transfer ownership",
+          "title": "Transfer ownership"
+        },
+        "username": {
+          "inputNotFound": "Error finding user input."
+        },
+        "verifyLabel": "To verify, type <highlight>{{phrase}}</highlight> below:"
+      },
+      "api": {
+        "createError": "Error occured while creating token",
+        "createTitle": "Create API Token",
+        "created": "Token has been created successfully",
+        "delete": {
+          "confirm": "Are you sure you want to delete <bold>{{name}}</bold> token?",
+          "error": "Error occurred while deleting token",
+          "title": "Delete API Token"
+        },
+        "editError": "Error occured while editing token",
+        "tokenName": "Token Name",
+        "tokenNameSubtitle": "This will be automatically generated if one is not provided.",
+        "tokenPermissions": "Token Permissions",
+        "tokenPermissionsDescription": "Permissions are used to restrict what the token can access.",
+        "updateTitle": "Update API Token",
+        "updated": "Token has been updated successfully"
+      },
+      "authentication": {
+        "authUrl": "Authorization URL",
+        "clientId": "Client ID",
+        "clientSecret": "Client Secret",
+        "configureTitle": "Configure {{name}} OAuth Provider",
+        "configured": "Provider has been configured!",
+        "redirectUrl": "Redirect URL",
+        "redirectUrlDescription": "Please add this URL to your OAuth provider settings",
+        "tokenUrl": "Token URL",
+        "userInfoUrl": "User Info URL"
+      },
+      "invite": {
+        "copied": "Invite code has been copied to clipboard!",
+        "createError": "Error creating invite.",
+        "created": "Invite has been created successfully.",
+        "expiry": {
+          "label": "Expire After",
+          "minutes": "{{count}} minutes",
+          "hours": "{{count}} hours",
+          "hours_one": "{{count}} hour",
+          "days": "{{count}} days",
+          "days_one": "{{count}} day"
+        },
+        "maxUses": {
+          "label": "Max number of uses",
+          "noLimit": "No limit",
+          "uses": "{{count}} uses",
+          "uses_one": "{{count}} use"
+        },
+        "permissionsDescription": "Permissions granted to users who register using this invite.",
+        "title": "Create Invite"
+      },
+      "manage": {
+        "approve": {
+          "descriptionApplication": "By continuing you will be allowing <highlight>{{email}}</highlight> to access the application.",
+          "descriptionWorkspace": "By continuing you will be allowing <highlight>{{email}}</highlight> to access your workspace.",
+          "error": "Error approving user's request.",
+          "success": "User request approved successfully.",
+          "title": "Are you sure?"
+        },
+        "decline": {
+          "description": "By confirming you will be declining <highlight>{{email}}</highlight> request to access the dashboard. Their account will be removed from the database.",
+          "error": "Error declining user's request.",
+          "success": "User request declined successfully.",
+          "title": "Decline user request?"
+        },
+        "delete": {
+          "description": "By confirming you will be removing <highlight>{{email}}</highlight> from the application. Their account will be removed from the database.",
+          "descriptionApplicationUser": "By confirming you will be removing <highlight>{{email}}</highlight> from the application. Their account will be removed from the database. Their workspace memberships and API tokens will also be removed.",
+          "error": "Error removing user.",
+          "success": "User has been removed successfully.",
+          "title": "Remove user?"
+        },
+        "permissions": {
+          "description": "Permissions are used to restrict what the user can access.",
+          "notAllowed": "You don't have permission to assign this permission.",
+          "success": "User permissions updated successfully.",
+          "title": "Change Permissions"
+        }
+      },
+      "userPermissions": "User Permissions"
+    },
+    "personalisation": {
+      "accent": "Accent",
+      "dateFormat": "Date Format",
+      "editUser": "Edit user",
+      "previewDark": "Wow, this looks so nice to my eyes",
+      "previewDescription": "Configure the appearance using the controls below",
+      "previewLight": "Why is it so bright, I can barely look at this",
+      "previewSystem": "I have no clue, might be dark, might be light",
+      "theme": "Theme",
+      "themeDark": "Dark",
+      "themeLight": "Light",
+      "themeSystem": "Sync with system",
+      "timeFormat": "Time Format",
+      "timezone": "Timezone"
+    },
+    "tabs": {
+      "general": "GENERAL",
+      "workspace": "WORKSPACE",
+      "account": "Account",
+      "appearance": "Appearance",
+      "apiToken": "API Token",
+      "authentication": "Authentication",
+      "invites": "Invites",
+      "manageTeam": "Manage Team",
+      "about": "About",
+      "generalSettings": "General Settings",
+      "workspaceSettings": "Workspace Settings"
+    },
+    "title": "Settings",
+    "toast": {
+      "authConfigUpdateFailed": "Couldn't update authentication configuration",
+      "authConfigUpdated": "Authentication configuration updated successfully",
+      "avatarUpdated": "Avatar successfully updated",
+      "fetchApiTokensFailed": "Couldn't fetch API tokens",
+      "fetchAuthConfigFailed": "Couldn't fetch authentication configuration",
+      "fetchInvitesFailed": "Couldn't fetch invites",
+      "fetchProvidersFailed": "Couldn't fetch authentication providers",
+      "fetchTeamMembersFailed": "Couldn't fetch team members",
+      "inviteDeleteFailed": "Failed to delete invite",
+      "inviteDeleted": "Invite deleted successfully",
+      "invitePauseFailed": "Failed to pause invite",
+      "invitePaused": "Invite paused successfully",
+      "ownershipTransferred": "Ownership successfully transferred!",
+      "passwordChanged": "Password changed successfully!",
+      "ssoRequiredForNativeLogin": "You must enable at least one SSO provider to disable native login",
+      "usernameChanged": "Username changed successfully!"
+    }
+  },
+  "setup": {
+    "back": "Back",
+    "complete": "Complete",
+    "database": {
+      "label": "Database",
+      "name": "Database name",
+      "select": "Select Database",
+      "postgresHost": "Postgres host",
+      "postgresPort": "Postgres port",
+      "postgresUser": "Postgres user",
+      "postgresPassword": "Postgres password"
+    },
+    "dropdown": {
+      "label": "Dropdown",
+      "placeholder": "Select from dropdown"
+    },
+    "error": {
+      "config": "Error while setting up configuration",
+      "userAndConfig": "Error while creating user and setting up configuration.",
+      "userAndConfigOccurred": "Error occurred while creating user and setting up configuration."
+    },
+    "helpText": "For any issues checkout our <link>Github</link>",
+    "import": {
+      "clickToReplace": "Click to replace",
+      "importingFrom": "Importing from {{source}}",
+      "portPlaceholder": "Port (3306)",
+      "title": "Import Monitoring Data",
+      "uploadFile": "Upload {{type}} file",
+      "uptimeKumaTitle": "Import Uptime Kuma data"
+    },
+    "pages": {
+      "email": {
+        "title": "Setup Lunalytics",
+        "subtitle": "Please provide your username and email"
+      },
+      "secrets": {
+        "title": "Website Configuration",
+        "subtitle": "Please enter the secret keys for configuration",
+        "websiteUrl": "Website URL",
+        "retentionPeriod": "Database Retention (12h, 1d, 1w, 1m, 1y)"
+      },
+      "type": {
+        "title": "Select setup type"
+      }
+    },
+    "selectOption": "Please select one of the options below",
+    "success": "Setup configuration successful",
+    "type": {
+      "basicTitle": "Basic Setup",
+      "basicDescription": "Continue with default settings. This will use SQLite for database",
+      "advancedTitle": "Advanced Setup",
+      "advancedDescription": "Go through each setting and configure them to your liking."
+    }
+  },
+  "ui": {
+    "clipboard": {
+      "copied": "Text has been copied to the clipboard!",
+      "failed": "Failed to copy text to clipboard. Try again.",
+      "notSupported": "Clipboard not supported"
+    },
+    "logoAlt": "logo",
+    "menu": {
+      "selectAnItem": "Select an item",
+      "settings": "Settings"
+    }
+  },
+  "verify": {
+    "description": "Please contact one of the dashboard administrators to verify your account. Once your account has been verified, you can continue to the dashboard.",
+    "error": "Something went wrong while verifying your account.",
+    "notVerified": "Your account has not been verified yet.",
+    "title": "Verify your account"
+  },
+  "workspace": {
+    "create": {
+      "description": "Workspaces can be used to organize your projects and collaborate with your team.",
+      "error": {
+        "failed": "Unable to create workspace. Please try again.",
+        "nameRequired": "Please enter a workspace name.",
+        "nameTooLong": "Workspace name must be less than 32 characters."
+      },
+      "icon": "Workspace Icon",
+      "myWorkspaces": "My workspaces",
+      "name": "Workspace Name",
+      "title": "Create Workspace"
+    },
+    "error": {
+      "noSession": "Unable to find user session. Please login!"
+    },
+    "join": {
+      "description": "Enter your workspace invite code to join an existing workspace.",
+      "error": {
+        "failed": "Unable to join workspace. Please try again.",
+        "inviteCodeRequired": "Please enter an invite code."
+      },
+      "inviteCode": "Invite Code",
+      "title": "Join Workspace"
+    },
+    "select": {
+      "addNew": "Add New Workspace",
+      "avatarAlt": "{{name}} avatar",
+      "createNew": "Create new workspace",
+      "description": "Choose an existing workspace or create a new one to get started.",
+      "empty": "No workspaces found.",
+      "title": "Select Workspace"
+    }
+  },
   "notification": {
     "add": "Add $t(common.notification)",
     "none_exist": "No notifications found",
     "search": "$t(common.search) $t(common.notification)...",
+    "deleted": "Notification deleted successfully!",
+    "edit": "Edit Notification",
+    "notificationType": "Notification Type",
+    "test": "Test",
+    "testFailed": "Failed to send test notification",
+    "testSuccess": "Test notification sent successfully",
     "message_type": "Message Type",
     "notification_for": "Notification for",
     "delete_modal_start": "By continuing you will be deleting",
@@ -116,20 +682,284 @@
       "protect_description": "If enabled, users cannot forward or save the bots message.",
       "request_type": "Request Type",
       "additional_headers": "Additional Headers",
-      "payload": "Payload"
+      "payload": "Payload",
+      "appriseWebhookUrl": "Apprise Webhook URL",
+      "notificationUrls": "Notification URL(s)",
+      "security": "Security",
+      "fromEmail": "From Email",
+      "toEmails": "To Email(s)",
+      "ccEmails": "CC Email(s)",
+      "bccEmails": "BCC Email(s)",
+      "userKey": "User Key",
+      "applicationToken": "Application Token",
+      "device": "Device",
+      "priority": "Priority",
+      "messageTtl": "Message TTL (Seconds)"
     },
     "discord": {
-      "token_description": "For more information about how to create a Discord webhook checkout this guide: "
+      "token_description": "For more information about how to create a Discord webhook checkout this guide: ",
+      "textMessagePlaceholder": "Alert @everyone"
+    },
+    "apprise": {
+      "urlsDescription": "Separate multiple URLs with commas to send to multiple services. For more information, see the Apprise documentation: "
+    },
+    "email": {
+      "hostnameDescription": "For more information please read nodemailer documentation: ",
+      "securityDescription": "Whether TLS (465) should be used to connect to the SMTP server"
+    },
+    "homeAssistant": {
+      "urlDescription": "The URL of your Home Assistant instance.",
+      "serviceDescription": "Notification service to use.",
+      "tokenDescription": "Long-lived access tokens can be created using the \"Long-Lived Access Tokens\" section at the bottom of a user's Home Assistant profile page."
+    },
+    "slack": {
+      "tokenDescription": "For more information about how to create a webhook checkout this guide: ",
+      "textMessagePlaceholder": "Alert @here"
+    },
+    "telegram": {
+      "tokenDescription": "For more information about how to create a bot token, check out this guide: ",
+      "chatIdDescription": "For more information about how to find the chat ID for a channel, check out this guide: ",
+      "disableNotificationDescription": "If enabled, users will receive a notification without any sound.",
+      "protectContentDescription": "If enabled, message content will be protected from forwarding and saving."
+    },
+    "webhook": {
+      "additionalHeadersDescription": "Add additional headers to be sent with the webhook request. Make sure to follow JSON key/value format."
     }
   },
   "status": {
     "add": "Add $t(common.status_page)",
     "none_exist": "No status pages found",
-    "search": "$t(common.search) $t(common.status_page)..."
+    "search": "$t(common.search) $t(common.status_page)...",
+    "reorderBlocks": "Reorder blocks",
+    "addNewComponent": "Add New Component",
+    "components": {
+      "header": "Header",
+      "metrics": "Metrics",
+      "history": "History",
+      "customHTML": "Custom HTML",
+      "customCSS": "Custom CSS"
+    },
+    "tabs": {
+      "appearance": "Appearance",
+      "settings": "Settings",
+      "layout": "Layout",
+      "preview": "Preview"
+    },
+    "configure": {
+      "appearance": {
+        "title": "Status Page Appearance",
+        "description": "Select the theme and colors to use for the status page.",
+        "theme": "Theme:",
+        "logo": "Logo",
+        "favicon": "Favicon",
+        "headerBackground": "Header background:",
+        "headerTextColor": "Header text color:",
+        "backgroundColor": "Background color:",
+        "highlightColor": "Highlight color:",
+        "fontStyle": "Font style"
+      },
+      "layout": {
+        "addNewBlock": "Add New Block",
+        "reorderBlocks": "Reorder Blocks",
+        "customCSS": {
+          "title": "Custom CSS",
+          "description": "CSS will be injected into the page and will apply to all components."
+        },
+        "customHTML": {
+          "title": "Custom HTML",
+          "description": "HTML will be injected into a div on the page and will be applied in the order it has been provided."
+        },
+        "header": {
+          "title": "Header",
+          "titleAndLogo": "Title & Logo",
+          "showLogo": "Show logo",
+          "showLogoDescription": "Whether or not the logo should be shown",
+          "showTitle": "Show title",
+          "showTitleDescription": "Whether or not the title should be shown",
+          "showServiceStatus": "Show service status",
+          "showServiceStatusDescription": "Whether or not the service status should be shown",
+          "logoSize": "Logo Size",
+          "titleSize": "Title Size",
+          "statusSize": "Status Size",
+          "rotation": "Rotation",
+          "alignment": "Alignment"
+        },
+        "history": {
+          "title": "Incidents History",
+          "description": "Will display the last 15 days, and if any incidents have occurred it'll show information about them.",
+          "pastIncidents": "PAST INCIDENTS",
+          "noIncidents": "No incidents reported."
+        },
+        "incidents": {
+          "description": "Incidents will only be visible if there is currently an ongoing incident.",
+          "sampleTitle": "Incident title"
+        },
+        "metrics": {
+          "title": "Uptime Metrics",
+          "showName": "Show name",
+          "showNameDescription": "This will show the monitor name for the graph",
+          "showPing": "Show ping",
+          "showPingDescription": "This will show the current ping for the monitor",
+          "graphTitle": "Graph title",
+          "graphTypeDescription": "Change the layout for the metrics graph",
+          "showPingOption": "Show Ping",
+          "showPingOptionDescription": "Show the last latency of the monitor on the graph"
+        },
+        "status": {
+          "showIcon": "Show icon",
+          "showIconDescription": "Show the status icon"
+        },
+        "uptime": {
+          "title": "Uptime graph",
+          "statusIndicator": "Status indicator"
+        }
+      },
+      "monitor": {
+        "description": "Select monitors to display on the status block.",
+        "selectMonitor": "Select a monitor",
+        "emptyDescription": "Select monitors to display on the status page.",
+        "addAll": "Add all monitors",
+        "autoAdd": "Auto add monitors",
+        "autoAddDescription": "All monitors will be visible on this page. As you create more monitors they will be added to this page. You can disable auto add to manually select specific monitors.",
+        "autoAddBasicStyle": "When using auto add, metric graphs will use the basic style.",
+        "disableAutoAdd": "Disable auto add"
+      },
+      "preview": {
+        "noHeartbeats": "No heartbeats available",
+        "poweredBy": "Powered by Lunalytics",
+        "sampleIncidents": {
+          "serverOnFire": "I've set my server on fire. Going to take 2 hours to fix it.",
+          "somethingBroken": "Something is broken, but not sure where 🤷🏽",
+          "allGone": "IT'S ALL GONE!! We're working on fixing it."
+        }
+      },
+      "settings": {
+        "nameAndHomepage": "Name and homepage",
+        "name": "Name of status page",
+        "nameDescription": "This will be used as the page title and friendly name for the status page.",
+        "homepageUrl": "Homepage URL",
+        "homepageUrlDescription": "URL for where the user will be redirected when they click the logo or title.",
+        "customDomain": "Custom Domain",
+        "customDomainDescription": "Custom domains will show the status page on that domain.",
+        "customDomainPlaceholder": "status.yourdomain.com",
+        "addCustomDomain": "Add custom domain",
+        "statusPageUrl": "Status page URL",
+        "statusPageUrlDescription": "URL will be prefixed with /status (Use \"default\" to use the index route)",
+        "toggleSettings": "Toggle settings",
+        "publiclyAvailable": "Publicly available",
+        "publiclyAvailableDescription": "Should the status page be visible to users who are not signed into the application.",
+        "hidePausedMonitors": "Hide paused monitors",
+        "hidePausedMonitorsDescription": "When a monitor is paused, it will not be visible on the status page."
+      },
+      "shared": {
+        "logoAlt": "logo",
+        "serviceStatus": "Service Status",
+        "lastCheckAt": "Last check: {{time}}",
+        "graphOptions": "Graph options",
+        "graphType": "Graph type",
+        "titleBlankDescription": "This can be left blank if you don't want a title",
+        "incidentColor": "Incident color",
+        "testingOnly": "This is for testing only and will not be saved",
+        "bannerSize": "Banner size",
+        "bannerSizeDescription": "Change the size of the status banner",
+        "titleSize": "Title size",
+        "design": "Design",
+        "designDescription": "Change the design of the status banner",
+        "enable": "Enable",
+        "disable": "Disable",
+        "latencyMs": "{{latency}} ms",
+        "responseTimeAxis": "respTime (ms)",
+        "outages": "Outages",
+        "outagesCount": "{{count}} outages",
+        "secondsAgo": "{{count}} secs ago",
+        "daysAgo": "{{count}} days ago",
+        "uptimePercent": "{{percent}}% uptime",
+        "statusText": {
+          "allSystemsOperational": "All Systems Operational",
+          "scheduledMaintenance": "Scheduled Maintenance",
+          "partiallyDegradedService": "Partially Degraded Service",
+          "degradedService": "Degraded Service",
+          "operational": "Operational",
+          "maintenance": "Maintenance",
+          "outage": "Outage",
+          "majorOutage": "Major Outage"
+        }
+      }
+    },
+    "created": "Status page created successfully!",
+    "updated": "Status page updated successfully!",
+    "deleted": "Status page deleted successfully!",
+    "headerTitle": "{{title}}",
+    "deleteModal": {
+      "description": "By continuing you will be deleting <name>{{name}}</name> status page, along with all data related with this status page. <warning>This action cannot be undone.</warning>"
+    },
+    "error": {
+      "noMonitors": "Unable to create status page: No monitors found. Please add at least one monitor to uptime graph or uptime metrics.",
+      "unableToCreate": "Unable to create status page: {{message}}",
+      "unableToEdit": "Unable to edit status page: {{message}}"
+    }
   },
   "incident": {
     "add": "Add $t(common.incident)",
     "none_exist": "No incidents found",
-    "search": "$t(common.search) $t(common.incidents)..."
+    "search": "$t(common.search) $t(common.incidents)...",
+    "addAnUpdate": "Add an update",
+    "addUpdate": "Add Update",
+    "affectedMonitors": "Affected Monitors",
+    "affectedMonitorsDescription": "Select the monitors that are affected by this incident.",
+    "createdAt": "Created at <date>{{date}}</date>",
+    "currentStatus": "Current status: <highlight>{{status}}</highlight>",
+    "editUpdate": "Edit update",
+    "headerTitle": " - {{title}}",
+    "impact": "Impact",
+    "messageDescription": "Information about the incident",
+    "messages": "Incident Messages",
+    "statusLabel": "Status:",
+    "statusDescription": "Current status of the incident",
+    "titleLabel": "Incident Title",
+    "titleDescription": "Brief description (maximum of 100 characters)",
+    "status": {
+      "investigating": "Investigating",
+      "identified": "Identified",
+      "monitoring": "Monitoring",
+      "resolved": "Resolved"
+    },
+    "affect": {
+      "outage": "Major Outage",
+      "incident": "Partially Degraded Service",
+      "maintenance": "Scheduled Maintenance",
+      "operational": "All Systems Operational"
+    },
+    "details": {
+      "status": "STATUS",
+      "createdAt": "CREATED AT",
+      "lastUpdate": "LAST UPDATE",
+      "isClosed": "IS CLOSED"
+    },
+    "archiveModal": {
+      "title": "Archive Incident",
+      "confirm": "Archive",
+      "description": "Are you sure you want to archive this incident?"
+    },
+    "createModal": {
+      "title": "Create an Incident"
+    },
+    "deleteMessageModal": {
+      "title": "Delete incident message",
+      "description": "Are you sure you want to delete this message?"
+    },
+    "deleteModal": {
+      "title": "Delete Incident",
+      "description": "Are you sure you want to delete this incident?"
+    },
+    "toast": {
+      "invalidType": "Invalid type provided",
+      "titleUpdated": "Incident title has been updated successfully!",
+      "deleted": "Incident deleted successfully",
+      "deleteFailed": "Failed to delete incident",
+      "archived": "Incident archived successfully",
+      "archiveFailed": "Failed to archive incident",
+      "messageDeleted": "Incident message deleted successfully!"
+    }
   }
 }

@@ -2,6 +2,7 @@ import '../../styles/pages/login.scss';
 
 import { FaPlus } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import useFetch from '../../hooks/useFetch';
 import Loading from '../../components/ui/loading';
@@ -11,6 +12,7 @@ import { MdOutlineArrowForward } from 'react-icons/md';
 import { Button } from '@lunalytics/ui';
 
 const WorkspaceSelectPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const { data, isLoading } = useFetch({
@@ -30,9 +32,9 @@ const WorkspaceSelectPage = () => {
   return (
     <div className="auth-form-container">
       <div className="auth-form">
-        <div className="auth-form-title">Select Workspace</div>
+        <div className="auth-form-title">{t('workspace.select.title')}</div>
         <div className="auth-form-subtitle">
-          Choose an existing workspace or create a new one to get started.
+          {t('workspace.select.description')}
         </div>
 
         <div className="workspace-select-content">
@@ -46,7 +48,7 @@ const WorkspaceSelectPage = () => {
                 >
                   <img
                     src={workspace.icon || '/logo.svg'}
-                    alt={`${workspace.name} avatar`}
+                    alt={t('workspace.select.avatarAlt', { name: workspace.name })}
                     className="workspace-select-item-icon"
                   />
                   <div>{workspace.name}</div>
@@ -57,7 +59,9 @@ const WorkspaceSelectPage = () => {
               ))}
             </ul>
           ) : (
-            <div className="workspace-select-empty">No workspaces found.</div>
+            <div className="workspace-select-empty">
+              {t('workspace.select.empty')}
+            </div>
           )}
           {data && data.length > 0 ? (
             <li
@@ -67,7 +71,7 @@ const WorkspaceSelectPage = () => {
               <div className="workspace-select-add-icon">
                 <FaPlus size={20} />
               </div>
-              Add New Workspace
+              {t('workspace.select.addNew')}
             </li>
           ) : (
             <Button
@@ -75,7 +79,7 @@ const WorkspaceSelectPage = () => {
               variant="flat"
               onClick={() => navigate('/workspace/create')}
             >
-              Create new workspace
+              {t('workspace.select.createNew')}
             </Button>
           )}
         </div>

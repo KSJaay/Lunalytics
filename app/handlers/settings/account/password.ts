@@ -1,5 +1,6 @@
 // import dependencies
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 
 // import local files
 import validators from '../../../../shared/validators';
@@ -20,7 +21,10 @@ const handleChangePassword = async ({
 }) => {
   try {
     if (newPassword !== repeatPassword) {
-      return handleErrors('repeat', 'Password does not match.');
+      return handleErrors(
+        'repeat',
+        getI18n().t('settings.account.passwordMismatch')
+      );
     }
 
     const isInvalid = validators.auth.password(newPassword);
@@ -35,7 +39,7 @@ const handleChangePassword = async ({
     });
 
     if (query.status === 200) {
-      toast.success('Password changed successfully!');
+      toast.success(getI18n().t('settings.toast.passwordChanged'));
       closeModal();
     }
   } catch (error) {
@@ -47,7 +51,7 @@ const handleChangePassword = async ({
       return handleErrors('new', error.response.data?.message);
     }
 
-    toast.error('Something went wrong, please try again later.');
+    toast.error(getI18n().t('common.error.somethingWentWrong'));
   }
 };
 

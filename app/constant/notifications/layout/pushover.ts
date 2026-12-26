@@ -7,27 +7,27 @@ export const PushoverLayout: NotificationInputLayoutType[] = [
       {
         type: 'input',
         key: 'friendlyName',
-        title: 'Friendly Name',
+        title: 'notification.input.friendly_name',
         placeholder: 'Lunalytics',
       },
       {
         type: 'password',
         isDataField: true,
         key: 'userKey',
-        title: 'User Key',
+        title: 'notification.input.userKey',
         placeholder: 'xxxxxxxxxxxxxxxx',
       },
       {
         type: 'password',
         key: 'token',
-        title: 'Application Token',
+        title: 'notification.input.applicationToken',
         placeholder: 'xxxxxxxxxxxxxxxx',
       },
       {
         type: 'input',
         isDataField: true,
         key: 'device',
-        title: 'Device',
+        title: 'notification.input.device',
       },
     ],
   },
@@ -35,7 +35,7 @@ export const PushoverLayout: NotificationInputLayoutType[] = [
     type: 'dropdown',
     isDataField: true,
     key: 'priority',
-    title: 'Priority',
+    title: 'notification.input.priority',
     defaultValue: '0',
     options: [
       { id: '-2' },
@@ -49,6 +49,6 @@ export const PushoverLayout: NotificationInputLayoutType[] = [
     type: 'number',
     isDataField: true,
     key: 'ttl',
-    title: 'Message TTL (Seconds)',
+    title: 'notification.input.messageTtl',
   },
 ];

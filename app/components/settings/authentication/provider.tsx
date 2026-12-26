@@ -1,6 +1,7 @@
 // import dependencies
 import { observer } from 'mobx-react-lite';
 import { Button, Switch } from '@lunalytics/ui';
+import { useTranslation } from 'react-i18next';
 
 // import local files
 import useAuthenticationContext from '../../../context/authentication';
@@ -8,6 +9,7 @@ import SettingsAuthenticationConfigureModal from '../../modal/settings/authentic
 import useModalContext from '../../../context/modal';
 
 const SettingsProviderAuthentication = ({ integration }) => {
+  const { t } = useTranslation();
   const { openModal, closeModal } = useModalContext();
 
   const { getProvider, pauseProvider } = useAuthenticationContext();
@@ -39,7 +41,7 @@ const SettingsProviderAuthentication = ({ integration }) => {
             )
           }
         >
-          Configure
+          {t('settings.authentication.configure')}
         </Button>
         <Switch
           onChange={() => {

@@ -1,5 +1,6 @@
 // import dependencies
 import { toast } from 'react-toastify';
+import { getI18n } from 'react-i18next';
 
 // import local files
 import { createPostRequest } from '../services/axios';
@@ -32,12 +33,13 @@ const submitSetup = async (
     if (errors) throw new Error('Issue occured while setting up configuration');
 
     await createPostRequest('/api/auth/setup', { ...inputs, type });
-    toast.success('Setup configuration successful');
+    toast.success(getI18n().t('setup.success'));
   } catch (error: any) {
     if (error?.response?.data) {
-      toast.error(error?.response?.data?.general);
+      const general = error?.response?.data?.general;
+      toast.error(general ? getI18n().t(general) : general);
     } else {
-      toast.error('Error while setting up configuration');
+      toast.error(getI18n().t('setup.error.config'));
     }
 
     throw error;

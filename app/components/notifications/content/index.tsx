@@ -123,9 +123,7 @@ const NotificationRender = ({ isEdit = false }: { isEdit: boolean }) => {
 
       <ActionBar position="bottom" variant="floating" show={showSaveActionBar}>
         <div className="status-action-bar-container">
-          <div className="title">
-            Found some changes! Please save or cancel.
-          </div>
+          <div className="title">{t('common.unsavedChanges')}</div>
           <div className="buttons">
             <Button
               color="red"
@@ -135,7 +133,7 @@ const NotificationRender = ({ isEdit = false }: { isEdit: boolean }) => {
               }}
               id="notification-edit-cancel-button"
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button
               color="green"
@@ -145,7 +143,7 @@ const NotificationRender = ({ isEdit = false }: { isEdit: boolean }) => {
               }}
               id="notification-edit-save-button"
             >
-              Save
+              {t('common.save')}
             </Button>
           </div>
         </div>
