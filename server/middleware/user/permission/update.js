@@ -1,6 +1,9 @@
 import Role from '../../../../shared/permissions/role.js';
 import { handleError } from '../../../utils/errors.js';
-import { updateUserPermission } from '../../../database/queries/user.js';
+import {
+  getUserByEmail,
+  updateUserPermission,
+} from '../../../database/queries/user.js';
 import { PermissionsBits } from '../../../../shared/permissions/bitFlags.js';
 import { isValidBitFlags } from '../../../../shared/permissions/isValidBitFlags.js';
 
@@ -25,6 +28,18 @@ const permissionUpdateMiddleware = async (request, response) => {
       return response
         .status(400)
         .send({ message: 'Only owner can give administrator permission' });
+    }
+
+    const targetUser = await getUserByEmail(email);
+
+    if (!targetUser) {
+      return response.status(404).send('Unable to find given user');
+    }
+
+    if (targetUser.isOwner) {
+      return response
+        .status(403)
+        .send('Unable to change this users permission');
     }
 
     await updateUserPermission(email, permission);

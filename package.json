@@ -1,6 +1,6 @@
 {
   "name": "lunalytics",
-  "version": "0.10.24",
+  "version": "0.10.25",
   "description": "Open source Node.js server/website monitoring tool",
   "private": true,
   "author": "KSJaay <ksjaay@gmail.com>",
