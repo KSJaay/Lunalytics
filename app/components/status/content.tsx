@@ -22,17 +22,21 @@ import handleCreateOrEditStatusPage from '../../handlers/status/configure/create
 const StatusConfigureContent = ({
   currentTab,
   showActionBar = true,
+  isModal = false,
 }: {
   currentTab: string;
   showActionBar?: boolean;
+  isModal?: boolean;
 }) => {
   const { t } = useTranslation();
   const { addStatusPage, activeStatusPage: statusPage } = useStatusContext();
 
-  const { resetStatusPage, settings, layoutItems } = useStatusPageContext();
+  const { resetStatusPage, settings, layoutItems } =
+    useStatusPageContext(isModal);
 
   const showSaveActionBar = useMemo(() => {
-    return Boolean(statusPage) && (
+    return (
+      Boolean(statusPage) &&
       JSON.stringify({
         settings,
         layout: layoutItems.map((item) => {
@@ -40,10 +44,10 @@ const StatusConfigureContent = ({
           return item;
         }),
       }) !==
-      JSON.stringify({
-        settings: statusPage?.settings,
-        layout: statusPage?.layout,
-      })
+        JSON.stringify({
+          settings: statusPage?.settings,
+          layout: statusPage?.layout,
+        })
     );
   }, [
     JSON.stringify(settings),
@@ -60,9 +64,15 @@ const StatusConfigureContent = ({
     <>
       <div className="sc-account-container" id="sc-account-container">
         <div className="sc-content">
-          {currentTab === 'Appearance' ? <StatusConfigureAppearance /> : null}
-          {currentTab === 'Settings' ? <StatusConfigureSettings /> : null}
-          {currentTab === 'Layout' ? <StatusConfigureLayout /> : null}
+          {currentTab === 'Appearance' ? (
+            <StatusConfigureAppearance isModal={isModal} />
+          ) : null}
+          {currentTab === 'Settings' ? (
+            <StatusConfigureSettings isModal={isModal} />
+          ) : null}
+          {currentTab === 'Layout' ? (
+            <StatusConfigureLayout isModal={isModal} />
+          ) : null}
         </div>
         {currentTab === 'Preview' ? (
           <div className="sppw-container">
@@ -89,7 +99,7 @@ const StatusConfigureContent = ({
               </div>
               <div className="sppw-content">
                 <div className="status-page-preview-content">
-                  <StatusConfigurePreview />
+                  <StatusConfigurePreview isModal={isModal} />
                 </div>
               </div>
             </div>{' '}

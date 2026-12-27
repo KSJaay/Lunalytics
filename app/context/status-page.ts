@@ -220,6 +220,9 @@ class StatusPageStore {
 
 const statusPage = new StatusPageStore();
 
-const useStatusPageContext = () => statusPage;
+const modalStatusPage = new StatusPageStore();
+
+const useStatusPageContext = (isModal: boolean) =>
+  isModal ? modalStatusPage : statusPage;
 
 export default useStatusPageContext;

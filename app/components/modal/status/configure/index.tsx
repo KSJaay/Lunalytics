@@ -30,7 +30,8 @@ const StatusConfigurCreateModal = ({
   const [activePage, setActivePage] = useState('Appearance');
   const { addStatusPage } = useStatusContext();
 
-  const { settings, layoutItems, resetFullStatusPage } = useStatusPageContext();
+  const { settings, layoutItems, resetFullStatusPage } =
+    useStatusPageContext(true);
 
   const handleCreate = async () => {
     const hasUpdated = await handleCreateOrEditStatusPage(
@@ -48,7 +49,7 @@ const StatusConfigurCreateModal = ({
 
   return (
     <Modal
-      title={t('status.addNewComponent')}
+      title={t('status.addNewStatusPage')}
       actions={
         <>
           <Button color="red" variant="flat" onClick={closeModal}>
@@ -85,7 +86,11 @@ const StatusConfigurCreateModal = ({
           );
         })}
       </div>
-      <StatusConfigureContent currentTab={activePage} showActionBar={false} />
+      <StatusConfigureContent
+        currentTab={activePage}
+        showActionBar={false}
+        isModal={true}
+      />
     </Modal>
   );
 };

@@ -780,6 +780,7 @@
     "search": "$t(common.search) $t(common.status_page)...",
     "reorderBlocks": "Reorder blocks",
     "addNewComponent": "Add New Component",
+    "addNewStatusPage": "Add New Status Page",
     "components": {
       "header": "Header",
       "metrics": "Metrics",

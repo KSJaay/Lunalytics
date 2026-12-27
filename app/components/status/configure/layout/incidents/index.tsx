@@ -22,12 +22,14 @@ import useStatusPageContext from '../../../../../context/status-page';
 
 const StatusConfigureLayoutIncidents = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
-    useStatusPageContext();
+    useStatusPageContext(isModal);
 
   const component = useMemo(
     () => getComponent(componentId),
@@ -62,11 +64,7 @@ const StatusConfigureLayoutIncidents = ({
               setComponentValue(componentId, 'isMinimized', !isMinimized)
             }
           >
-            {isMinimized ? (
-              <FiMaximize />
-            ) : (
-              <FiMinimize />
-            )}
+            {isMinimized ? <FiMaximize /> : <FiMinimize />}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>

@@ -20,7 +20,7 @@ import StatusConfigureReorderModal from '../../../modal/status/configure/reorder
 import useStatusPageContext from '../../../../context/status-page';
 import useModalContext from '../../../../context/modal';
 
-const StatusConfigureLayout = () => {
+const StatusConfigureLayout = ({ isModal }: { isModal: boolean }) => {
   const { t } = useTranslation();
   const {
     settings: {
@@ -34,7 +34,7 @@ const StatusConfigureLayout = () => {
     layoutItems,
     createComponent,
     reorderBlocks,
-  } = useStatusPageContext();
+  } = useStatusPageContext(isModal);
   const { openModal, closeModal } = useModalContext();
 
   function injectStylesheet(id: string, content = '') {
@@ -71,6 +71,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutHeader
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'status':
@@ -78,6 +79,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutStatus
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'incidents':
@@ -85,6 +87,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutIncidents
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'uptime':
@@ -92,6 +95,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutUptime
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'metrics':
@@ -99,6 +103,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutMetrics
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'history':
@@ -106,6 +111,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutHistory
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'customHTML':
@@ -113,6 +119,7 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutCustomHTML
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
           case 'customCSS':
@@ -120,45 +127,48 @@ const StatusConfigureLayout = () => {
               <StatusConfigureLayoutCustomCSS
                 key={item.id}
                 componentId={item.id}
+                isModal={isModal}
               />
             );
         }
       })}
 
-      <div className="scl-actions">
-        <Button
-          id="status-configure-layout-reorder-button"
-          fullWidth
-          color="gray"
-          onClick={() => {
-            openModal(
-              <StatusConfigureReorderModal
-                layout={layoutItems}
-                closeModal={closeModal}
-                reorderBlocks={reorderBlocks}
-              />
-            );
-          }}
-        >
-          {t('status.configure.layout.reorderBlocks')}
-        </Button>
+      {!isModal ? (
+        <div className="scl-actions">
+          <Button
+            id="status-configure-layout-reorder-button"
+            fullWidth
+            color="gray"
+            onClick={() => {
+              openModal(
+                <StatusConfigureReorderModal
+                  layout={layoutItems}
+                  closeModal={closeModal}
+                  reorderBlocks={reorderBlocks}
+                />
+              );
+            }}
+          >
+            {t('status.configure.layout.reorderBlocks')}
+          </Button>
 
-        <Button
-          id="status-configure-layout-add-component-button"
-          fullWidth
-          outline="primary"
-          onClick={() => {
-            openModal(
-              <StatusConfigureAddModal
-                closeModal={closeModal}
-                createComponent={createComponent}
-              />
-            );
-          }}
-        >
-          {t('status.configure.layout.addNewBlock')}
-        </Button>
-      </div>
+          <Button
+            id="status-configure-layout-add-component-button"
+            fullWidth
+            outline="primary"
+            onClick={() => {
+              openModal(
+                <StatusConfigureAddModal
+                  closeModal={closeModal}
+                  createComponent={createComponent}
+                />
+              );
+            }}
+          >
+            {t('status.configure.layout.addNewBlock')}
+          </Button>
+        </div>
+      ) : null}
     </>
   );
 };

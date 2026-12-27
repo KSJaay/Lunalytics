@@ -85,7 +85,15 @@ const HomeStatusPageHeader = ({
     }
   };
 
-  if (!statusPage) return null;
+  if (!statusPage) {
+    return (
+      <div className="navigation-header-content">
+        <div className="navigation-header-title">
+          <div>{t('common.status')}</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

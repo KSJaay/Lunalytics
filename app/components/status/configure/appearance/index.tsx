@@ -10,12 +10,16 @@ import StatusConfigureAppearanceColors from './color';
 import StatusConfigureAppearanceBranding from './branding';
 import useStatusPageContext from '../../../../context/status-page';
 
-const StatusConfigureAppearance = () => {
+const StatusConfigureAppearance = ({
+  isModal = false,
+}: {
+  isModal?: boolean;
+}) => {
   const { t } = useTranslation();
   const {
     settings: { theme = 'Auto' },
     changeValues,
-  } = useStatusPageContext();
+  } = useStatusPageContext(isModal);
 
   return (
     <div className="scc-block">

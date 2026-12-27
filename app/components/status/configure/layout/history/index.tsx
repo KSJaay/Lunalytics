@@ -9,9 +9,17 @@ import { FaTrashCan } from '../../../../icons';
 import StatusConfigureLayoutHistoryList from './list';
 import useStatusPageContext from '../../../../../context/status-page';
 
-const StatusConfigureLayoutHistory = ({ componentId, incidents = [] }) => {
+const StatusConfigureLayoutHistory = ({
+  componentId,
+  incidents = [],
+  isModal,
+}: {
+  componentId: string;
+  incidents?: Array<any>;
+  isModal: boolean;
+}) => {
   const { t } = useTranslation();
-  const { removeComponent } = useStatusPageContext();
+  const { removeComponent } = useStatusPageContext(isModal);
 
   return (
     <div className="scc-block">
@@ -29,10 +37,7 @@ const StatusConfigureLayoutHistory = ({ componentId, incidents = [] }) => {
       </div>
 
       <div className="sclh-content">
-        <StatusConfigureLayoutHistoryList
-          incidents={incidents}
-          size={3}
-        />
+        <StatusConfigureLayoutHistoryList incidents={incidents} size={3} />
       </div>
     </div>
   );

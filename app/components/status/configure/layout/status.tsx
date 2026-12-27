@@ -38,12 +38,14 @@ const statusText: Record<string, string> = {
 
 const StatusConfigureLayoutStatus = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
-    useStatusPageContext();
+    useStatusPageContext(isModal);
   const component = useMemo(
     () => getComponent(componentId),
     [componentId, JSON.stringify(layoutItems)]
@@ -70,11 +72,7 @@ const StatusConfigureLayoutStatus = ({
               setComponentValue(componentId, 'isMinimized', !isMinimized)
             }
           >
-            {isMinimized ? (
-              <FiMaximize />
-            ) : (
-              <FiMinimize />
-            )}
+            {isMinimized ? <FiMaximize /> : <FiMinimize />}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>

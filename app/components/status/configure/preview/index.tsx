@@ -18,7 +18,7 @@ import { defaultIncidents } from '../../../../constant/status';
 import useStatusPageContext from '../../../../context/status-page';
 import StatusConfigureLayoutHistoryList from '../layout/history/list';
 
-const StatusConfigurePreview = () => {
+const StatusConfigurePreview = ({ isModal = false }: { isModal?: boolean }) => {
   const { t } = useTranslation();
   const {
     settings: {
@@ -33,7 +33,7 @@ const StatusConfigurePreview = () => {
       title: titleText = 'Lunalytics',
     },
     layoutItems,
-  } = useStatusPageContext();
+  } = useStatusPageContext(isModal);
 
   const { allMonitors, getMonitor } = useGlobalContext();
 

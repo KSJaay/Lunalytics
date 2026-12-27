@@ -9,10 +9,16 @@ import { FiMaximize, FiMinimize } from 'react-icons/fi';
 import { FaTrashCan } from '../../../icons';
 import useStatusPageContext from '../../../../context/status-page';
 
-const StatusConfigureLayoutCustomHTML = ({ componentId }) => {
+const StatusConfigureLayoutCustomHTML = ({
+  componentId,
+  isModal,
+}: {
+  componentId: string;
+  isModal: boolean;
+}) => {
   const { t } = useTranslation();
   const { getComponent, setComponentValue, removeComponent, layoutItems } =
-    useStatusPageContext();
+    useStatusPageContext(isModal);
 
   const { isMinimized, data } = useMemo(
     () => getComponent(componentId),
@@ -36,11 +42,7 @@ const StatusConfigureLayoutCustomHTML = ({ componentId }) => {
               setComponentValue(componentId, 'isMinimized', !isMinimized)
             }
           >
-            {isMinimized ? (
-              <FiMaximize />
-            ) : (
-              <FiMinimize />
-            )}
+            {isMinimized ? <FiMaximize /> : <FiMinimize />}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>

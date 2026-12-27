@@ -27,7 +27,6 @@ const handleRegister = async (
     }
 
     if (password !== confirmPassword) {
-      console.log('2');
       return setErrors({ confirmPassword: 'register.passwordsDoNotMatch' });
     }
 

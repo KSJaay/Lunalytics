@@ -42,7 +42,6 @@ const SettingsAccountUsernameModal = ({
     }
 
     const value = inputElement.value;
-    console.log('value', value);
     const query = await handleChangeUsername(value, handleError, closeModal);
 
     if (query === true) {
