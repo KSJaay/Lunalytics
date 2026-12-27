@@ -8,6 +8,7 @@ import { handleError } from '../../../utils/errors.js';
 
 const accessRemoveMiddleware = async (request, response) => {
   try {
+    const { user } = response.locals;
     const { email } = request.body;
 
     if (!email) {
@@ -25,14 +26,21 @@ const accessRemoveMiddleware = async (request, response) => {
     }
 
     const role = new Role('targetUser', targetUser.permission);
+    const actionUserRole = new Role('actionUser', user.permission);
 
-    if (
-      role.hasPermission(PermissionsBits.ADMINISTRATOR) &&
-      !targetUser.isOwner
-    ) {
+    if (role.hasPermission(PermissionsBits.ADMINISTRATOR) && !user.isOwner) {
       return response
         .status(403)
         .send('Unable to change this users permission');
+    }
+
+    if (
+      role.hasPermission(PermissionsBits.MANAGE_TEAM) &&
+      !actionUserRole.hasPermission(PermissionsBits.ADMINISTRATOR)
+    ) {
+      return response
+        .status(403)
+        .send('Unable to remove user as they have the same permissions as you');
     }
 
     await declineAccess(email);

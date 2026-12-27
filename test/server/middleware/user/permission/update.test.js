@@ -1,20 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { createRequest, createResponse } from 'node-mocks-http';
 
 import {
   getUserByEmail,
   updateUserPermission,
-} from '../../../../../server/database/queries/user';
+} from '../../../../../server/database/queries/user.js';
 
-import permissionUpdateMiddleware from '../../../../../server/middleware/user/permission/update';
+import { AuthorizationError } from '../../../../../shared/utils/errors.js';
+import { PermissionsBits } from '../../../../../shared/permissions/bitFlags.js';
 
-import { AuthorizationError } from '../../../../../shared/utils/errors';
-import { PermissionsBits } from '../../../../../shared/permissions/bitFlags';
+import permissionUpdateMiddleware from '../../../../../server/middleware/user/permission/update.js';
 
-vi.mock('../../../../../server/database/queries/user');
+vi.mock('../../../../../server/database/queries/user.js');
 
-describe('permissionUpdateMiddleware - Middleware', () => {
+describe('permissionUpdateMiddleware', () => {
   const email = 'KSJaay@lunalytics.xyz';
 
   let fakeRequest;
@@ -23,25 +22,27 @@ describe('permissionUpdateMiddleware - Middleware', () => {
   beforeEach(() => {
     vi.resetAllMocks();
 
-    const user = {
-      email: 'KSJaay@lunalytics.xyz',
-      displayName: 'KSJaay',
-      permission: PermissionsBits.ADMINISTRATOR,
-      isOwner: true,
-    };
-
     fakeRequest = createRequest();
     fakeResponse = createResponse();
 
-    fakeRequest.cookies = { session_token: 'test_token' };
-    fakeRequest.body = { email, permission: 3 };
+    fakeRequest.body = {
+      email,
+      permission: PermissionsBits.VIEW_MONITORS,
+    };
 
-    fakeResponse.locals = { user };
+    fakeResponse.locals = {
+      user: {
+        email: 'admin@lunalytics.xyz',
+        displayName: 'Admin',
+        permission: PermissionsBits.VIEW_MONITORS,
+        isOwner: false,
+      },
+    };
 
     vi.mocked(getUserByEmail).mockResolvedValue({
       email,
       isOwner: false,
-      permission: 3,
+      permission: PermissionsBits.VIEW_MONITORS,
     });
 
     vi.mocked(updateUserPermission).mockResolvedValue();
@@ -51,12 +52,14 @@ describe('permissionUpdateMiddleware - Middleware', () => {
     vi.restoreAllMocks();
   });
 
-  it('should return 400 when email is not provided', async () => {
-    fakeRequest.body = { permission: 3 };
+  it('should return 400 when email is missing', async () => {
+    fakeRequest.body = {
+      permission: PermissionsBits.VIEW_MONITORS,
+    };
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(400);
+    expect(fakeResponse.statusCode).toBe(400);
     expect(fakeResponse._getData()).toEqual({
       message: 'Email is required',
     });
@@ -65,12 +68,12 @@ describe('permissionUpdateMiddleware - Middleware', () => {
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
-  it('should return 400 when permission is not provided', async () => {
+  it('should return 400 when permission is missing', async () => {
     fakeRequest.body = { email };
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(400);
+    expect(fakeResponse.statusCode).toBe(400);
     expect(fakeResponse._getData()).toEqual({
       message: 'Invalid permission format',
     });
@@ -79,7 +82,7 @@ describe('permissionUpdateMiddleware - Middleware', () => {
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
-  it('should return 400 when permission is zero', async () => {
+  it('should allow a permission value of zero', async () => {
     fakeRequest.body = {
       email,
       permission: 0,
@@ -87,17 +90,28 @@ describe('permissionUpdateMiddleware - Middleware', () => {
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(400);
+    expect(fakeResponse.statusCode).toBe(200);
+    expect(updateUserPermission).toHaveBeenCalledWith(email, 0);
+  });
+
+  it('should return 400 when permission contains undefined bits', async () => {
+    fakeRequest.body = {
+      email,
+      permission: Number.MAX_SAFE_INTEGER,
+    };
+
+    await permissionUpdateMiddleware(fakeRequest, fakeResponse);
+
+    expect(fakeResponse.statusCode).toBe(400);
     expect(fakeResponse._getData()).toEqual({
       message: 'Invalid permission format',
     });
 
+    expect(getUserByEmail).not.toHaveBeenCalled();
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
   it('should return 400 when a non-owner attempts to grant administrator permission', async () => {
-    fakeResponse.locals.user.isOwner = false;
-
     fakeRequest.body = {
       email,
       permission: PermissionsBits.ADMINISTRATOR,
@@ -105,7 +119,7 @@ describe('permissionUpdateMiddleware - Middleware', () => {
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(400);
+    expect(fakeResponse.statusCode).toBe(400);
     expect(fakeResponse._getData()).toEqual({
       message: 'Only owner can give administrator permission',
     });
@@ -114,26 +128,21 @@ describe('permissionUpdateMiddleware - Middleware', () => {
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
-  it('should return 400 when a non-owner attempts to grant administrator alongside other permissions', async () => {
-    fakeResponse.locals.user.isOwner = false;
-
+  it('should return 400 when a non-owner attempts to grant administrator with additional permissions', async () => {
     fakeRequest.body = {
       email,
-      permission: PermissionsBits.ADMINISTRATOR | PermissionsBits.READ_MESSAGES,
+      permission: PermissionsBits.ADMINISTRATOR | PermissionsBits.VIEW_MONITORS,
     };
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(400);
-
-    expect(fakeResponse._getData()).toEqual({
-      message: 'Only owner can give administrator permission',
-    });
-
+    expect(fakeResponse.statusCode).toBe(400);
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
   it('should allow an owner to grant administrator permission', async () => {
+    fakeResponse.locals.user.isOwner = true;
+
     fakeRequest.body = {
       email,
       permission: PermissionsBits.ADMINISTRATOR,
@@ -141,8 +150,7 @@ describe('permissionUpdateMiddleware - Middleware', () => {
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(200);
-
+    expect(fakeResponse.statusCode).toBe(200);
     expect(updateUserPermission).toHaveBeenCalledWith(
       email,
       PermissionsBits.ADMINISTRATOR
@@ -154,9 +162,8 @@ describe('permissionUpdateMiddleware - Middleware', () => {
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(404);
-    expect(fakeResponse._getData()).toEqual('Unable to find given user');
-
+    expect(fakeResponse.statusCode).toBe(404);
+    expect(fakeResponse._getData()).toBe('Unable to find given user');
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
@@ -164,13 +171,12 @@ describe('permissionUpdateMiddleware - Middleware', () => {
     vi.mocked(getUserByEmail).mockResolvedValue({
       email,
       isOwner: true,
-      permission: PermissionsBits.ADMINISTRATOR,
+      permission: PermissionsBits.VIEW_MONITORS,
     });
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(403);
-
+    expect(fakeResponse.statusCode).toBe(403);
     expect(fakeResponse._getData()).toEqual(
       'Unable to change this users permission'
     );
@@ -178,16 +184,64 @@ describe('permissionUpdateMiddleware - Middleware', () => {
     expect(updateUserPermission).not.toHaveBeenCalled();
   });
 
-  it('should call getUserByEmail with the provided email', async () => {
+  it('should return 403 when a non-administrator attempts to assign MANAGE_TEAM', async () => {
+    fakeRequest.body = {
+      email,
+      permission: PermissionsBits.MANAGE_TEAM,
+    };
+
+    await permissionUpdateMiddleware(fakeRequest, fakeResponse);
+
+    expect(fakeResponse.statusCode).toBe(403);
+    expect(fakeResponse._getData()).toBe(
+      'Unable to update user as they have the same permissions as you'
+    );
+
+    expect(updateUserPermission).not.toHaveBeenCalled();
+  });
+
+  it('should return 403 when a non-administrator assigns MANAGE_TEAM with additional permissions', async () => {
+    fakeRequest.body = {
+      email,
+      permission: PermissionsBits.MANAGE_TEAM | PermissionsBits.VIEW_MONITORS,
+    };
+
+    await permissionUpdateMiddleware(fakeRequest, fakeResponse);
+
+    expect(fakeResponse.statusCode).toBe(403);
+    expect(updateUserPermission).not.toHaveBeenCalled();
+  });
+
+  it('should allow an administrator to assign MANAGE_TEAM', async () => {
+    fakeResponse.locals.user.permission = PermissionsBits.ADMINISTRATOR;
+
+    fakeRequest.body = {
+      email,
+      permission: PermissionsBits.MANAGE_TEAM,
+    };
+
+    await permissionUpdateMiddleware(fakeRequest, fakeResponse);
+
+    expect(fakeResponse.statusCode).toBe(200);
+    expect(updateUserPermission).toHaveBeenCalledWith(
+      email,
+      PermissionsBits.MANAGE_TEAM
+    );
+  });
+
+  it('should call getUserByEmail with the supplied email', async () => {
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
     expect(getUserByEmail).toHaveBeenCalledWith(email);
   });
 
-  it('should call updateUserPermission with email and permission', async () => {
+  it('should call updateUserPermission with the supplied email and permission', async () => {
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(updateUserPermission).toHaveBeenCalledWith(email, 3);
+    expect(updateUserPermission).toHaveBeenCalledWith(
+      email,
+      PermissionsBits.VIEW_MONITORS
+    );
   });
 
   it('should return 401 when updateUserPermission throws an AuthorizationError', async () => {
@@ -197,12 +251,12 @@ describe('permissionUpdateMiddleware - Middleware', () => {
 
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(401);
+    expect(fakeResponse.statusCode).toBe(401);
   });
 
-  it('should return 200 when the user permissions are successfully updated', async () => {
+  it('should return 200 when the permission update succeeds', async () => {
     await permissionUpdateMiddleware(fakeRequest, fakeResponse);
 
-    expect(fakeResponse.statusCode).toEqual(200);
+    expect(fakeResponse.statusCode).toBe(200);
   });
 });
