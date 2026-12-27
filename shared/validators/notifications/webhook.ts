@@ -36,16 +36,7 @@ export interface WebhookInput {
   data?: WebhookData;
 }
 
-export interface WebhookOutput {
-  platform: string;
-  messageType: string;
-  token: string;
-  friendlyName: string;
-  data: {
-    additionalHeaders?: string;
-    requestType: string;
-  };
-}
+export type WebhookOutput = zod.output<typeof zodWebhook>;
 
 // const Webhook = ({
 //   friendlyName,

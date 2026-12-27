@@ -107,6 +107,7 @@
       "invalidFriendlyNameEmail": "Invalid Friendly Name. Must be alphanumeric, dashes, and underscores only.",
       "missingEmailWebhookUrl": "Please enter an Email webhook URL.",
       "invalidEmailWebhookUrl": "Invalid Email Webhook URL.",
+      "invalidEmailPort": "Port must be between 1 and 65535.",
       "missingUsername": "Please enter a username.",
       "invalidUsername": "Invalid Username.",
       "missingPassword": "Please enter a password.",

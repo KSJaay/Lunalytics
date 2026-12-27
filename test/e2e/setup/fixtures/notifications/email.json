@@ -27,11 +27,11 @@
   "port": {
     "id": "[id=\"port\"]",
     "value": "587",
-    "invalidValue": "",
+    "invalidValue": "65536",
     "type": "text",
     "error": {
       "id": "[id=\"error-port\"]",
-      "value": "Invalid Port"
+      "value": "Port must be between 1 and 65535."
     }
   },
   "username": {

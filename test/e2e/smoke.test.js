@@ -6,7 +6,7 @@
 //   §6    intercept aliases instead of cy.wait(ms)
 //   §11   one `it` per user-observable behaviour
 //
-// Run via: `npm run cy:run:smoke`
+// With the test server running: `npx cypress run --spec test/e2e/smoke.test.js`
 // =============================================================================
 
 import loginDetails from './setup/fixtures/login.json';
@@ -39,7 +39,8 @@ describe('Smoke — happy path', () => {
   it('owner can navigate to settings', () => {
     cy.visit('/home');
     cy.get('[id="nav-left-settings-button"]').click();
-    cy.url().should('include', '/settings');
+    cy.get('#my-account').should('be.visible');
+    cy.get('#delete-account-button').should('be.visible');
   });
 
   it('owner can open the create-monitor modal', () => {

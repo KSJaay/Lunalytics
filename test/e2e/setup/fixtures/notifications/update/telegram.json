@@ -16,7 +16,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-token\"]",
-      "value": "Invalid Telegram Bot Token"
+      "value": "Invalid Telegram Bot Token."
     }
   },
   "chatId": {
@@ -26,7 +26,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-chatId\"]",
-      "value": "Invalid Chat ID"
+      "value": "Invalid Chat ID."
     }
   }
 }

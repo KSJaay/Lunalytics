@@ -27,13 +27,7 @@ export interface TelegramInput {
   data?: TelegramData;
 }
 
-export interface TelegramOutput {
-  platform: string;
-  messageType: string;
-  token: string;
-  friendlyName: string;
-  data: TelegramData;
-}
+export type TelegramOutput = zod.output<typeof zodTelegram>;
 
 // const Telegram = ({
 //   friendlyName,

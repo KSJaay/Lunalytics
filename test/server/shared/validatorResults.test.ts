@@ -5,6 +5,7 @@ import setupValidators from '../../../shared/validators/setup.js';
 import ConfigValidator from '../../../shared/validators/config.js';
 import TokenValidator from '../../../shared/validators/token.js';
 import ProviderValidator from '../../../shared/validators/provider.js';
+import PushoverValidator from '../../../shared/validators/notifications/pushover.js';
 
 describe('validator result contracts', () => {
   it.each([
@@ -85,5 +86,25 @@ describe('validator result contracts', () => {
     expect(validators.user.isAvatar('invalid')).toMatchObject({
       isValidationError: true,
     });
+  });
+
+  it('validates both Pushover form values and the saved numeric values', () => {
+    const input = {
+      friendlyName: 'Pushover',
+      messageType: 'basic',
+      token: 'app-token',
+      data: { userKey: 'user-key', priority: '0', ttl: '12' },
+    };
+
+    const saved = PushoverValidator(input);
+    expect(saved.data).toEqual({ userKey: 'user-key', priority: 0, ttl: 12 });
+    expect(PushoverValidator(saved)).toEqual(saved);
+
+    expect(() =>
+      PushoverValidator({ ...input, data: { ...input.data, priority: '10' } })
+    ).toThrow(expect.objectContaining({
+      key: 'priority',
+      message: 'common.error.invalidPushoverPriority',
+    }));
   });
 });

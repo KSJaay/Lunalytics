@@ -10,7 +10,7 @@ export interface EmailInput {
   token: string;
   messageType: string;
   data?: {
-    port?: number;
+    port?: number | string;
     security?: boolean;
     username?: string;
     password?: string;
@@ -123,7 +123,17 @@ const zodEmail = zod
         message: 'common.error.invalidMessageType',
       }),
     data: zod.object({
-      port: zod.number().default(587),
+      port: zod
+        .preprocess(
+          (value) =>
+            typeof value === 'string' && /^\d+$/.test(value)
+              ? Number(value)
+              : value,
+          zod.int({ error: 'common.error.invalidEmailPort' })
+            .min(1, 'common.error.invalidEmailPort')
+            .max(65535, 'common.error.invalidEmailPort')
+        )
+        .default(587),
       security: zod.boolean().default(true),
       username: zod
         .string({ error: 'common.error.missingUsername' })

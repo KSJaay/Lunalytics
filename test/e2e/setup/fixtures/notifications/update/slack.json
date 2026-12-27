@@ -17,7 +17,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-token\"]",
-      "value": "Invalid Slack Webhook URL"
+      "value": "Invalid Slack Webhook URL."
     }
   },
   "username": {
@@ -27,7 +27,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-username\"]",
-      "value": "Invalid Slack Webhook Username"
+      "value": "Invalid Slack Webhook Username."
     }
   },
   "channel": {
@@ -37,7 +37,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-channel\"]",
-      "value": "Invalid Channel Name"
+      "value": "Invalid Channel Name."
     }
   },
   "message": {
