@@ -27,7 +27,7 @@ const Verify = () => {
         return navigate(redirectUrl);
       }
 
-      return navigate('/home');
+      return navigate('/workspace/create');
     } catch (error) {
       console.log(error);
       toast.error(t('verify.error'));
@@ -40,9 +40,7 @@ const Verify = () => {
         <StatusLogo size={150} />
       </div>
       <div className="verify-title">{t('verify.title')}</div>
-      <div className="verify-description">
-        {t('verify.description')}
-      </div>
+      <div className="verify-description">{t('verify.description')}</div>
 
       <Button onClick={checkIsVerified} variant="flat">
         {t('common.continue')}

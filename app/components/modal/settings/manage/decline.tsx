@@ -12,11 +12,9 @@ import { createPostRequest } from '../../../../services/axios';
 const MemberDeclineModal = ({
   member,
   onClose,
-  onSuccess,
 }: {
   member: any;
   onClose: () => void;
-  onSuccess?: () => void;
 }) => {
   const { t } = useTranslation();
   const { removeUser } = useTeamContext();
@@ -27,16 +25,14 @@ const MemberDeclineModal = ({
         email: member.email,
       });
 
-      if (onSuccess) onSuccess();
-      else removeUser(member.email);
+      removeUser(member.email);
 
       toast.success(t('settings.modal.manage.decline.success'));
       onClose();
     } catch (error: any) {
       toast.error(
         t(
-          error.response?.data?.message ||
-            'settings.modal.manage.decline.error'
+          error.response?.data?.message || 'settings.modal.manage.decline.error'
         )
       );
     }

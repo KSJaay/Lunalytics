@@ -28,11 +28,30 @@ export const fetchWorkspaceMembers = async (
 
   if (memberHasManageTeam) {
     return client?.('member')
-      .where({ workspaceId })
-      .select('email', 'permission', 'created_at');
+      .join('user', 'member.email', 'user.email')
+      .where({
+        'member.workspaceId': workspaceId,
+      })
+      .select(
+        'member.email',
+        'member.permission',
+        'member.created_at',
+        'user.displayName',
+        'user.avatar'
+      );
   }
 
   return client?.('member')
-    .where({ workspaceId, isVerified: true })
-    .select('email', 'permission', 'created_at');
+    .join('user', 'member.email', 'user.email')
+    .where({
+      'member.workspaceId': workspaceId,
+      'member.isVerified': true,
+    })
+    .select(
+      'member.email',
+      'member.permission',
+      'member.created_at',
+      'users.displayName',
+      'users.avatar'
+    );
 };

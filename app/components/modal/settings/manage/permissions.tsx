@@ -11,25 +11,16 @@ import { Button, Modal } from '@lunalytics/ui';
 import SwitchWithText from '../../../ui/switch';
 import useTeamContext from '../../../../context/team';
 import { createPostRequest } from '../../../../services/axios';
-import { MemberPermissionBits } from '../../../../../shared/permissions/bitFlags';
-import { permissionsWithDescription } from '../../../../constant/permissions';
+import { UserPermissionBits } from '../../../../../shared/permissions/bitFlags';
+import { userPermissionsWithDescription } from '../../../../constant/permissions';
 import useUserContext from '../../../../context/user';
-import type { ConstantPermissionsProp } from '../../../../../shared/types/constant';
 
 const MemberPermissionsModal = ({
   member,
   onClose,
-  onSuccess,
-  permissions = permissionsWithDescription,
-  canAssignAdministrator = true,
-  exclusiveAdministrator = false,
 }: {
   member: any;
   onClose: () => void;
-  onSuccess?: (permission: number) => void;
-  permissions?: ConstantPermissionsProp[];
-  canAssignAdministrator?: boolean;
-  exclusiveAdministrator?: boolean;
 }) => {
   const { t } = useTranslation();
   const [perms, setPermission] = useState(member?.permission);
@@ -43,8 +34,7 @@ const MemberPermissionsModal = ({
         permission: perms,
       });
 
-      if (onSuccess) onSuccess(perms);
-      else updateUserPermission(member.email, perms);
+      updateUserPermission(member.email, perms);
 
       toast.success(t('settings.modal.manage.permissions.success'));
       onClose();
@@ -62,14 +52,11 @@ const MemberPermissionsModal = ({
   };
 
   const changePermission = (isChecked: boolean, permission: number) => {
-    if (
-      exclusiveAdministrator &&
-      permission === MemberPermissionBits.ADMINISTRATOR
-    ) {
+    if (permission === UserPermissionBits.ADMINISTRATOR) {
       setPermission(
         isChecked
-          ? MemberPermissionBits.ADMINISTRATOR
-          : perms & ~MemberPermissionBits.ADMINISTRATOR
+          ? UserPermissionBits.ADMINISTRATOR
+          : perms & ~UserPermissionBits.ADMINISTRATOR
       );
       return;
     }
@@ -106,7 +93,7 @@ const MemberPermissionsModal = ({
             {t('settings.modal.manage.permissions.description')}
           </div>
           <div className="settings-modal-permissions-list">
-            {permissions.map((permission) => (
+            {userPermissionsWithDescription.map((permission) => (
               <div
                 key={permission.title}
                 className="settings-modal-permissions-item"
@@ -114,7 +101,9 @@ const MemberPermissionsModal = ({
                 <SwitchWithText
                   key={permission.title}
                   label={t(permission.title)}
-                  shortDescription={t(permission.description)}
+                  shortDescription={t(permission.description, {
+                    type: t('common.users'),
+                  })}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     changePermission(
                       event.target.checked,
@@ -123,16 +112,16 @@ const MemberPermissionsModal = ({
                   }
                   checked={
                     perms & permission.permission ||
-                    perms === MemberPermissionBits.ADMINISTRATOR ||
-                    perms & MemberPermissionBits.ADMINISTRATOR
+                    perms === UserPermissionBits.ADMINISTRATOR ||
+                    perms & UserPermissionBits.ADMINISTRATOR
                   }
                   disabled={
                     !hasPermission(permission.permission) ||
-                    (permission.permission === MemberPermissionBits.ADMINISTRATOR &&
-                      !canAssignAdministrator) ||
-                    (exclusiveAdministrator &&
-                      permission.permission !== MemberPermissionBits.ADMINISTRATOR &&
-                      !!(perms & MemberPermissionBits.ADMINISTRATOR))
+                    permission.permission ===
+                      UserPermissionBits.ADMINISTRATOR ||
+                    (permission.permission !==
+                      UserPermissionBits.ADMINISTRATOR &&
+                      !!(perms & UserPermissionBits.ADMINISTRATOR))
                   }
                 />
               </div>

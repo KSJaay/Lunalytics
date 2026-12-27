@@ -8,7 +8,7 @@ import { FaPaperPlane, FaUserCircle, FaUsers } from 'react-icons/fa';
 
 // import local files
 import Menu from '../../ui/menu';
-import ManageTeam from '../../settings/manage';
+import ManageTeam from '../../settings/workspace/members';
 import SettingAbout from '../../settings/about';
 import ManageApiTokens from '../../settings/api';
 import ManageInvites from '../../settings/invite';

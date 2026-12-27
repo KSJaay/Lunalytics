@@ -12,7 +12,7 @@ import useTokensContext from '../../../../context/tokens';
 import { createPostRequest } from '../../../../services/axios';
 import TokenValidator from '../../../../../shared/validators/token';
 import { MemberPermissionBits } from '../../../../../shared/permissions/bitFlags';
-import { permissionsWithDescription } from '../../../../constant/permissions';
+import { memberPermissionsWithDescription } from '../../../../constant/permissions';
 
 interface SettingsApiConfigureModalProps {
   closeModal: () => void;
@@ -145,7 +145,7 @@ const SettingsApiConfigureModal = ({
             {t('settings.modal.api.tokenPermissionsDescription')}
           </div>
           <div className="settings-modal-permissions-list">
-            {permissionsWithDescription.map((permission) => (
+            {memberPermissionsWithDescription.map((permission) => (
               <div
                 key={permission.title}
                 className="settings-modal-permissions-item"
@@ -153,7 +153,9 @@ const SettingsApiConfigureModal = ({
                 <SwitchWithText
                   key={permission.title}
                   label={t(permission.title)}
-                  shortDescription={t(permission.description)}
+                  shortDescription={t(permission.description, {
+                    type: t('common.tokens'),
+                  })}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     changePermission(
                       event.target.checked,

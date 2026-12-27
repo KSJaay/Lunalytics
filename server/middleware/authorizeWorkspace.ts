@@ -35,6 +35,7 @@ const authorizeWorkspace = async (
 
   setClientSideCookie(response, WORKSPACE_ID_COOKIE, workspace?.id);
   response.locals.workspaceId = workspace?.id;
+  response.locals.workspace = workspace;
 
   const member = await fetchMember(response.locals.user.email, workspace.id);
 

@@ -65,6 +65,9 @@
     "areYouSure": "Are you absolutely sure?",
     "irreversibleAction": "This is an irreversible action.",
     "unsavedChanges": "Found some changes! Please save or cancel.",
+    "members": "Members",
+    "users": "Users",
+    "tokens": "Tokens",
     "error": {
       "somethingWentWrong": "Something went wrong, please try again later.",
       "unknownErrorTryAgain": "Unknown error occurred. Please try again.",
@@ -241,12 +244,33 @@
     }
   },
   "navigation": {
+    "admin": {
+      "title": "Invite User",
+      "modal": {
+        "permissions": {
+          "success": "Member permissions updated successfully",
+          "description": "Permissions are used to restrict what the members can access."
+        },
+        "memberPermissions": "Member Permissions"
+      }
+    },
     "adminPanel": "Admin Panel",
     "authentication": "Authentication",
     "logout": "Logout",
     "manageTeam": "Manage Team",
     "manageUsers": "Manage Users",
     "manageWorkspaces": "Manage Workspaces",
+    "modal": {
+      "workspace": {
+        "delete": {
+          "description": "By confirming you will be removing <highlight>{{email}}</highlight> from the workspace.",
+          "descriptionApplicationUser": "By confirming you will be removing <highlight>{{email}}</highlight> from the workspace. No will no longer be able to access anything within this workspace.",
+          "error": "Error removing member.",
+          "success": "Member has been removed successfully.",
+          "title": "Remove member?"
+        }
+      }
+    },
     "searchPlaceholder": "$t(common.search)...",
     "settings": {
       "about": "About",
@@ -256,6 +280,9 @@
       "invites": "Invites",
       "logOut": "Log Out",
       "myAccount": "My Account"
+    },
+    "toast": {
+      "fetchUsersFailed": "Unable to fetch users"
     },
     "workspaces": "Workspaces"
   },
@@ -278,45 +305,65 @@
     "success": "You have been successfully registered!"
   },
   "permissions": {
-    "viewMonitors": {
-      "title": "View Monitors",
-      "description": "Tokens with this permission will be able to view all monitors."
+    "member": {
+      "viewMonitors": {
+        "title": "View Monitors",
+        "description": "{{type}} with this permission will be able to view all monitors."
+      },
+      "manageMonitors": {
+        "title": "Manage Monitors",
+        "description": "{{type}} with this permission will be able to create, edit and delete monitors."
+      },
+      "viewNotifications": {
+        "title": "View Notifications",
+        "description": "{{type}} with this permission will be able to view all notifications."
+      },
+      "manageNotifications": {
+        "title": "Manage Notifications",
+        "description": "{{type}} with this permission will be able to create, edit and delete notifications."
+      },
+      "viewStatusPages": {
+        "title": "View Status Pages",
+        "description": "{{type}} with this permission will be able to view all status pages."
+      },
+      "manageStatusPages": {
+        "title": "Manage Status Pages",
+        "description": "{{type}} with this permission will be able to create, edit and delete status pages."
+      },
+      "viewIncidents": {
+        "title": "View Incidents",
+        "description": "{{type}} with this permission will be able to view all incidents."
+      },
+      "manageIncidents": {
+        "title": "Manage Incidents",
+        "description": "{{type}} with this permission will be able to create, edit and delete incidents."
+      },
+      "manageTeam": {
+        "title": "Manage Team",
+        "description": "{{type}} with this permission will be able to manage the team members."
+      },
+      "administrator": {
+        "title": "Administrator",
+        "description": "{{type}} with this permission will have every permission and will be able to bypass any restrictions."
+      }
     },
-    "manageMonitors": {
-      "title": "Manage Monitors",
-      "description": "Tokens with this permission will be able to create, edit and delete monitors."
-    },
-    "viewNotifications": {
-      "title": "View Notifications",
-      "description": "Tokens with this permission will be able to view all notifications."
-    },
-    "manageNotifications": {
-      "title": "Manage Notifications",
-      "description": "Tokens with this permission will be able to create, edit and delete notifications."
-    },
-    "viewStatusPages": {
-      "title": "View Status Pages",
-      "description": "Tokens with this permission will be able to view all status pages."
-    },
-    "manageStatusPages": {
-      "title": "Manage Status Pages",
-      "description": "Tokens with this permission will be able to create, edit and delete status pages."
-    },
-    "viewIncidents": {
-      "title": "View Incidents",
-      "description": "Tokens with this permission will be able to view all incidents."
-    },
-    "manageIncidents": {
-      "title": "Manage Incidents",
-      "description": "Tokens with this permission will be able to create, edit and delete incidents."
-    },
-    "manageTeam": {
-      "title": "Manage Team",
-      "description": "Tokens with this permission will be able to manage the team members."
-    },
-    "administrator": {
-      "title": "Administrator",
-      "description": "Tokens with this permission will have every permission and will be able to bypass any restrictions."
+    "user": {
+      "manageInvites": {
+        "title": "Manage Invites",
+        "description": "{{type}} with this permission will be able to manage invites."
+      },
+      "manageTeam": {
+        "title": "Manage Team",
+        "description": "{{type}} with this permission will be able to manage the team members."
+      },
+      "manageWorkspace": {
+        "title": "Manage Workspace",
+        "description": "{{type}} with this permission will be able to manage workspaces."
+      },
+      "administrator": {
+        "title": "Administrator",
+        "description": "{{type}} with this permission will have every permission and will be able to bypass any restrictions."
+      }
     }
   },
   "settings": {

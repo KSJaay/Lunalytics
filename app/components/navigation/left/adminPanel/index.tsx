@@ -9,11 +9,8 @@ import Menu from '../../../ui/menu';
 import ManageWorkspaces from './workspaces';
 import useUserContext from '../../../../context/user';
 import SettingsAuthentication from '../../../settings/authentication';
-import {
-  MemberPermissionBits,
-  UserPermissionBits,
-} from '../../../../../shared/permissions/bitFlags';
-import ManageUsers from './users';
+import { UserPermissionBits } from '../../../../../shared/permissions/bitFlags';
+import ManageUsers from '../../../../components/settings/manage';
 import useMemberContext from '../../../../context/member';
 
 const LeftNavigationAdminPanel = observer(() => {
@@ -48,7 +45,7 @@ const LeftNavigationAdminPanel = observer(() => {
         {
           id: 'manage-team',
           title: t('navigation.manageUsers'),
-          permission: MemberPermissionBits.MANAGE_TEAM,
+          permission: UserPermissionBits.MANAGE_TEAM,
           component: ManageUsers,
           icon: <FaUsers />,
           needsMemberPermissions: true,
