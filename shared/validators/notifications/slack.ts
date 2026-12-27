@@ -28,13 +28,7 @@ export interface SlackInput {
   data?: SlackData;
 }
 
-export interface SlackOutput {
-  platform: string;
-  messageType: string;
-  token: string;
-  friendlyName: string;
-  data: SlackData;
-}
+export type SlackOutput = zod.output<typeof zodSlack>;
 
 // const Slack = ({
 //   friendlyName,

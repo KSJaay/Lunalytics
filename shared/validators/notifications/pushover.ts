@@ -15,8 +15,8 @@ const messageTypes = ['basic', 'pretty', 'nerdy'];
 export interface PushoverData {
   device?: string;
   userKey?: string;
-  priority?: string;
-  ttl?: string;
+  priority?: string | number;
+  ttl?: string | number;
 }
 
 export interface PushoverInput {
@@ -124,29 +124,31 @@ const zodPushover = zod
         }),
       device: zod.string().optional(),
       priority: zod
-        .string()
-        .refine((val) => val === undefined || /^-2|-1|0|1|2$/.test(val), {
-          message:
-            'common.error.invalidPushoverPriority' /* Invalid Pushover Priority. Must be -2, -1 0, 1, or 2. */,
-        })
+        .preprocess(
+          (value) =>
+            typeof value === 'string' && /^(-[12]|[012])$/.test(value)
+              ? Number(value)
+              : value,
+          zod.literal([-2, -1, 0, 1, 2], {
+            error: 'common.error.invalidPushoverPriority',
+          })
+        )
         .optional(),
       ttl: zod
-        .string()
-        .refine((val) => val === undefined || /^\d+$/.test(val), {
-          message:
-            'common.error.invalidPushoverTtl' /* Invalid Message TTL. Make sure it's a number. */,
-        })
+        .preprocess(
+          (value) =>
+            typeof value === 'string' && /^\d+$/.test(value)
+              ? Number(value)
+              : value,
+          zod.int({ error: 'common.error.invalidPushoverTtl' })
+            .nonnegative('common.error.invalidPushoverTtl')
+        )
         .optional(),
     }),
   })
   .transform((input) => ({
     platform: 'Pushover',
     ...input,
-    data: {
-      ...input.data,
-      priority: input.data.priority ? parseInt(input.data.priority) : undefined,
-      ttl: input.data.ttl ? parseInt(input.data.ttl) : undefined,
-    },
   }));
 
 const Pushover = (input: PushoverInput): PushoverOutput =>

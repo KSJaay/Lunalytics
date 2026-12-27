@@ -28,7 +28,7 @@ const NotificationsList = ({
   const { t } = useTranslation();
 
   if (!incidents || incidents.length === 0) {
-    return <div className="navigation-list-empty"></div>;
+    return <div style={{ flex: 1 }}></div>;
   }
 
   return (

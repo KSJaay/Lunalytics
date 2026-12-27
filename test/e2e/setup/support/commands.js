@@ -35,7 +35,7 @@ Cypress.Commands.add('registerUser', (email, username, password) => {
   cy.typeText('[id="confirmPassword"]', password).clickOutside();
 
   cy.get('[id="auth-button"]').click();
-  cy.wait('@registerUser');
+  return cy.wait('@registerUser');
 });
 
 Cypress.Commands.add('loginUser', (email, password) => {
@@ -52,37 +52,14 @@ Cypress.Commands.add('loginUser', (email, password) => {
   cy.typeText('[id="password"]', password).clickOutside();
 
   cy.get('[id="auth-button"]').click();
-  cy.wait('@loginUser');
+  return cy.wait('@loginUser');
 });
 
-Cypress.Commands.add('deleteUserAccount', (email, password) => {
-  cy.loginUser(email, password);
-
-  cy.visit('/settings');
-
-  cy.get('[id="delete-account-button"]').click();
-
-  cy.typeText(
-    '[id="settings-delete-account-confirm"]',
-    'delete account'
-  ).clickOutside();
-
-  cy.get('[id="delete-account-confirm-button"]').click();
-});
-
-Cypress.Commands.add('verifyUser', (email, password, verifyUsername) => {
-  cy.loginUser(email, password);
-
+Cypress.Commands.add('openManageUsers', () => {
   cy.visit('/home');
-
   cy.get('[id="nav-left-avatar-button"]').click();
   cy.contains('Admin Panel').should('be.visible').click();
-
-  cy.get(`[id="manage-team"]`);
-
-  cy.get(`[id="accept-${verifyUsername}"]`).click();
-
-  cy.get('[id="manage-approve-button"]').click();
+  cy.contains('#manage-team', 'Manage Users').click();
 });
 
 Cypress.Commands.add('apiLogin', (email, password) => {
@@ -183,19 +160,17 @@ Cypress.Commands.add('seedIncident', (incident) => {
 
 Cypress.Commands.add('apiDeleteMonitor', (monitorId) => {
   return cy.request({
-    method: 'POST',
+    method: 'GET',
     url: API('/monitor/delete'),
-    body: { monitorId },
-    failOnStatusCode: false,
+    qs: { monitorId },
   });
 });
 
 Cypress.Commands.add('apiDeleteNotification', (notificationId) => {
   return cy.request({
-    method: 'POST',
+    method: 'GET',
     url: API('/notification/delete'),
-    body: { notificationId },
-    failOnStatusCode: false,
+    qs: { notificationId },
   });
 });
 
@@ -233,7 +208,7 @@ Cypress.Commands.add('createMonitor', (details = {}) => {
 
   cy.interceptApi('POST', '/monitor/add', 'createMonitor');
   cy.get('[id="monitor-configure-submit-button"]').click();
-  cy.wait('@createMonitor');
+  cy.wait('@createMonitor').its('response.statusCode').should('eq', 200);
 });
 
 Cypress.Commands.add('createNotification', (details = {}) => {
@@ -274,7 +249,7 @@ Cypress.Commands.add('createNotification', (details = {}) => {
 
   cy.interceptApi('POST', '/notification/create', 'createNotification');
   cy.get('[id="notification-create-button"]').click();
-  cy.wait('@createNotification');
+  cy.wait('@createNotification').its('response.statusCode').should('eq', 201);
 });
 
 Cypress.Commands.add('editNotification', (details = {}) => {
@@ -284,6 +259,7 @@ Cypress.Commands.add('editNotification', (details = {}) => {
 
     if (invalidValue) {
       if (type === 'text') {
+        cy.clearText(id);
         cy.typeText(id, invalidValue).clickOutside();
       } else if (type === 'dropdown') {
         cy.get(id).click();
@@ -315,14 +291,15 @@ Cypress.Commands.add('editNotification', (details = {}) => {
 
   cy.interceptApi('POST', '/notification/edit', 'editNotification');
   cy.get('[id="notification-edit-save-button"]').click();
-  cy.wait('@editNotification');
+  cy.wait('@editNotification').its('response.statusCode').should('eq', 200);
 
   cy.get('[class="status-action-bar-container"]').should('not.be.visible');
 });
 
 Cypress.Commands.add('deleteNotification', () => {
-  cy.interceptApi('POST', '/notification/delete', 'deleteNotification');
+  cy.interceptApi('GET', '/notification/delete*', 'deleteNotification');
   cy.get(`[id="notification-header-delete-button"]`).click();
   cy.get('[id="notification-delete-confirm"]').click();
-  cy.wait('@deleteNotification');
+  cy.wait('@deleteNotification').its('response.statusCode').should('eq', 200);
+  cy.get('#notification-header-delete-button').should('not.exist');
 });

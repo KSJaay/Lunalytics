@@ -16,7 +16,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-token\"]",
-      "value": "Invalid Discord Webhook URL"
+      "value": "Invalid Discord Webhook URL."
     }
   },
   "username": {
@@ -26,7 +26,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-username\"]",
-      "value": "Invalid Discord Webhook Username"
+      "value": "Invalid Discord Webhook Username."
     }
   },
   "message": {

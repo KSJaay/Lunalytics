@@ -17,8 +17,6 @@ const validateStatusLayout = (layout: ContextStatusPageLayoutProps[] = []) => {
     return item;
   });
 
-  console.log(filteredLayout);
-
   filteredLayout.forEach((item) => {
     const { type } = item;
 

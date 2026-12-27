@@ -18,7 +18,6 @@ const SettingsLogout = observer(() => {
             color="green"
             variant="flat"
             onClick={() => {
-              console.log('Hello there sir');
               closeModal();
             }}
           >

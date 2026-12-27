@@ -10,10 +10,14 @@ import { useEffect, useMemo, useState } from 'react';
 import Switch from '../../../ui/switch';
 import useStatusPageContext from '../../../../context/status-page';
 
-const StatusConfigureSettings = () => {
+const StatusConfigureSettings = ({
+  isModal = false,
+}: {
+  isModal?: boolean;
+}) => {
   const { t } = useTranslation();
   const [domainSize, setDomainSize] = useState(1);
-  const { changeValues, settings } = useStatusPageContext();
+  const { changeValues, settings } = useStatusPageContext(isModal);
   const domains = useMemo(
     () => settings.customDomains || [],
     [settings.customDomains]
@@ -42,14 +46,8 @@ const StatusConfigureSettings = () => {
               {t('status.configure.settings.statusPageUrlDescription')}
             </div>
 
-            <div
-              className="text-input-container sc-settings-url"
-            >
-              <div
-                className="text-input sc-settings-url-prefix"
-              >
-                /status/
-              </div>
+            <div className="text-input-container sc-settings-url">
+              <div className="text-input sc-settings-url-prefix">/status/</div>
               <input
                 type="text"
                 className="text-input sc-settings-url-input"
@@ -100,10 +98,7 @@ const StatusConfigureSettings = () => {
 
         <div className="sc-settings-domains">
           {Array.from({ length: domainSize }).map((_, index) => (
-            <div
-              className="sc-settings-domain"
-              key={index}
-            >
+            <div className="sc-settings-domain" key={index}>
               <Input
                 key={index}
                 value={domains[index] || ''}

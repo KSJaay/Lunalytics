@@ -10,11 +10,13 @@ import useStatusPageContext from '../../../../../context/status-page';
 
 const StatusConfigureLayoutHeaderStatus = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
-  const { getComponent, layoutItems } = useStatusPageContext();
+  const { getComponent, layoutItems } = useStatusPageContext(isModal);
 
   const component = useMemo(
     () => getComponent(componentId),

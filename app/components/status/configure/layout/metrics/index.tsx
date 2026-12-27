@@ -54,13 +54,15 @@ const getGraphWithType = (
 
 const StatusConfigureLayoutMetrics = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
   const { allMonitors, getMonitor } = useGlobalContext();
   const { setComponentValue, getComponent, removeComponent, layoutItems } =
-    useStatusPageContext();
+    useStatusPageContext(isModal);
 
   const component = useMemo(
     () => getComponent(componentId),
@@ -125,11 +127,7 @@ const StatusConfigureLayoutMetrics = ({
               setComponentValue(componentId, 'isMinimized', !isMinimized)
             }
           >
-            {isMinimized ? (
-              <FiMaximize />
-            ) : (
-              <FiMinimize />
-            )}
+            {isMinimized ? <FiMaximize /> : <FiMinimize />}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>

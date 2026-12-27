@@ -21,7 +21,7 @@
     "type": "text",
     "error": {
       "id": "[id=\"error-token\"]",
-      "value": "Invalid Webhook URL"
+      "value": "Invalid Webhook URL."
     }
   }
 }

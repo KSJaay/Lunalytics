@@ -25,14 +25,16 @@ import useGlobalContext from '../../../../../context/global';
 
 const StatusConfigureLayoutUptime = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
   const { getMonitor, allMonitors } = useGlobalContext();
 
   const { getComponent, setComponentValue, removeComponent, layoutItems } =
-    useStatusPageContext();
+    useStatusPageContext(isModal);
 
   const component = useMemo(
     () => getComponent(componentId),
@@ -104,11 +106,7 @@ const StatusConfigureLayoutUptime = ({
               setComponentValue(componentId, 'isMinimized', !isMinimized)
             }
           >
-            {isMinimized ? (
-              <FiMaximize />
-            ) : (
-              <FiMinimize />
-            )}
+            {isMinimized ? <FiMaximize /> : <FiMinimize />}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
@@ -117,11 +115,7 @@ const StatusConfigureLayoutUptime = ({
         </div>
 
         <div className={graphClass}>
-          {graphTitle && (
-            <div className="scl-uptime-title">
-              {graphTitle}
-            </div>
-          )}
+          {graphTitle && <div className="scl-uptime-title">{graphTitle}</div>}
           <div>
             {monitors.length === 0 && (
               <StatusUptimeBasicGraph indicator={statusIndicator} />

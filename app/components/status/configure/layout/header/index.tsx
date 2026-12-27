@@ -17,14 +17,16 @@ import useStatusPageContext from '../../../../../context/status-page';
 
 const StatusConfigureLayoutHeader = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
   const container = useRef<HTMLDivElement | null>(null);
 
   const { getComponent, removeComponent, setComponentValue, layoutItems } =
-    useStatusPageContext();
+    useStatusPageContext(isModal);
 
   const component = useMemo(
     () => getComponent(componentId),
@@ -75,11 +77,7 @@ const StatusConfigureLayoutHeader = ({
               setComponentValue(componentId, 'isMinimized', !isMinimized)
             }
           >
-            {isMinimized ? (
-              <FiMaximize />
-            ) : (
-              <FiMinimize />
-            )}
+            {isMinimized ? <FiMaximize /> : <FiMinimize />}
           </div>
 
           <div className="scl-bin" onClick={() => removeComponent(componentId)}>
@@ -89,19 +87,29 @@ const StatusConfigureLayoutHeader = ({
 
         <div className="sclh-content" ref={container}>
           <div className="sclh-item" data-swapy-slot="Left">
-            <StatusConfigureLayoutHeaderLogo componentId={componentId} />
+            <StatusConfigureLayoutHeaderLogo
+              componentId={componentId}
+              isModal={isModal}
+            />
           </div>
           <div className="sclh-item" data-swapy-slot="Center"></div>
           <div className="sclh-item" data-swapy-slot="Right">
-            <StatusConfigureLayoutHeaderStatus componentId={componentId} />
+            <StatusConfigureLayoutHeaderStatus
+              componentId={componentId}
+              isModal={isModal}
+            />
           </div>
         </div>
 
         {!isMinimized && (
           <div className="sclh-options">
-            <StatusConfigureLayoutHeaderLogoOptions componentId={componentId} />
+            <StatusConfigureLayoutHeaderLogoOptions
+              componentId={componentId}
+              isModal={isModal}
+            />
             <StatusConfigureLayoutHeaderStatusOptions
               componentId={componentId}
+              isModal={isModal}
             />
           </div>
         )}

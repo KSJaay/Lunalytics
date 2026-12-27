@@ -9,15 +9,17 @@ import useStatusPageContext from '../../../../../context/status-page';
 
 const StatusConfigureLayoutHeaderLogo = ({
   componentId,
+  isModal,
 }: {
   componentId: string;
+  isModal: boolean;
 }) => {
   const { t } = useTranslation();
   const {
     settings: { textColor, title = 'Lunalytics', logo = '/logo.svg' },
     getComponent,
     layoutItems,
-  } = useStatusPageContext();
+  } = useStatusPageContext(isModal);
 
   const component = useMemo(
     () => getComponent(componentId),

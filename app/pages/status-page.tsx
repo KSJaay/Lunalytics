@@ -20,11 +20,12 @@ import useScreenSize from '../hooks/useScreenSize';
 import useStatusContext from '../context/status';
 import useModalContext from '../context/modal';
 
-const Notifications = () => {
+const StatusPage = () => {
   const { openModal, closeModal } = useModalContext();
   const { allStatusPages, activeStatusPage, setActiveStatusPage } =
     useStatusContext();
-  const { setData } = useStatusPageContext();
+  const { setData } = useStatusPageContext(false);
+  const { resetFullStatusPage } = useStatusPageContext(true);
   const { t } = useTranslation();
 
   const [search, setSearch] = useState<string | null>(null);
@@ -41,6 +42,8 @@ const Notifications = () => {
     if (activeStatusPage) {
       setData(toJS(activeStatusPage));
     }
+
+    resetFullStatusPage();
   }, [allStatusPages, activeStatusPage, isDesktop]);
 
   const handleSearchUpdate = (search = '') => {
@@ -106,6 +109,6 @@ const Notifications = () => {
   );
 };
 
-Notifications.displayName = 'Notifications';
+StatusPage.displayName = 'StatusPage';
 
-export default observer(Notifications);
+export default observer(StatusPage);
