@@ -125,6 +125,12 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
           },
         },
         {
+          id: 'change_workspace',
+          text: t('navigation.changeWorkspace'),
+          type: 'item',
+          onClick: () => navigate('/workspace/select'),
+        },
+        {
           id: 'logout',
           text: t('navigation.logout'),
           type: 'item',
@@ -132,6 +138,12 @@ const LeftNavigation = observer(({ activeUrl }: { activeUrl: string }) => {
         },
       ]
     : [
+        {
+          id: 'change_workspace',
+          text: t('navigation.changeWorkspace'),
+          type: 'item',
+          onClick: () => navigate('/workspace/select'),
+        },
         {
           id: 'logout',
           text: t('navigation.logout'),

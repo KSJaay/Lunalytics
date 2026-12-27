@@ -257,6 +257,7 @@
     },
     "adminPanel": "Admin Panel",
     "authentication": "Authentication",
+    "changeWorkspace": "Change Workspace",
     "logout": "Logout",
     "manageTeam": "Manage Team",
     "manageUsers": "Manage Users",
