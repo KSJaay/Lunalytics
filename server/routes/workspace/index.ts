@@ -1,3 +1,4 @@
+import initialiseMemberRemoveRoute from './member-remove.js';
 import { Router } from 'express';
 import initialiseApiTokensRoute from './api-tokens.js';
 import initialiseStatusPagesRoute from './status-pages.js';
@@ -11,6 +12,7 @@ import initialiseJoinRoute from './join.js';
 
 const workspaceRouter = Router();
 
+initialiseMemberRemoveRoute(workspaceRouter);
 initialiseApiTokensRoute(workspaceRouter);
 initialiseCreateRoute(workspaceRouter);
 initialiseIncidentsRoute(workspaceRouter);

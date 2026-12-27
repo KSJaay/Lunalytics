@@ -4,7 +4,6 @@ import './row.scss';
 
 // import type definitions
 import type { ContextTeamProps } from '../../../../../shared/types/context/team';
-import type { ConstantPermissionsProp } from '../../../../../shared/types/constant';
 
 // import dependencies
 import classNames from 'classnames';
@@ -21,22 +20,9 @@ import useModalContext from '../../../../context/modal';
 const MemberRowActions = ({
   member = {} as ContextTeamProps,
   canManage = false,
-  canEditPermissions = canManage,
-  permissions,
-  canAssignAdministrator,
-  applicationUser = false,
-  onChange,
 }: {
   member?: ContextTeamProps;
   canManage: boolean;
-  canEditPermissions?: boolean;
-  permissions?: ConstantPermissionsProp[];
-  canAssignAdministrator?: boolean;
-  applicationUser?: boolean;
-  onChange?: (
-    change: 'removed' | 'approved' | 'permissions',
-    permission?: number
-  ) => void;
 }) => {
   const classes = classNames({
     'member-row-icon-disabled': !canManage,
@@ -53,11 +39,7 @@ const MemberRowActions = ({
           onClick={() => {
             if (canManage) {
               openModal(
-                <MemberDeclineModal
-                  member={member}
-                  onClose={closeModal}
-                  onSuccess={onChange ? () => onChange('removed') : undefined}
-                />
+                <MemberDeclineModal member={member} onClose={closeModal} />
               );
             }
           }}
@@ -70,12 +52,7 @@ const MemberRowActions = ({
           onClick={() => {
             if (canManage) {
               openModal(
-                <MemberApproveModal
-                  member={member}
-                  onClose={closeModal}
-                  applicationUser={applicationUser}
-                  onSuccess={onChange ? () => onChange('approved') : undefined}
-                />
+                <MemberApproveModal member={member} onClose={closeModal} />
               );
             }
           }}
@@ -89,22 +66,11 @@ const MemberRowActions = ({
   return (
     <>
       <div
-        className={`member-row-body-icon-edit ${classNames({ 'member-row-icon-disabled': !canEditPermissions })}`}
+        className={`member-row-body-icon-edit ${classNames({ 'member-row-icon-disabled': !canManage })}`}
         onClick={() => {
-          if (canEditPermissions) {
+          if (canManage) {
             openModal(
-              <MemberPermissionsModal
-                member={member}
-                onClose={closeModal}
-                permissions={permissions}
-                canAssignAdministrator={canAssignAdministrator}
-                exclusiveAdministrator={applicationUser}
-                onSuccess={
-                  onChange
-                    ? (permission) => onChange('permissions', permission)
-                    : undefined
-                }
-              />
+              <MemberPermissionsModal member={member} onClose={closeModal} />
             );
           }
         }}
@@ -117,12 +83,7 @@ const MemberRowActions = ({
         onClick={() => {
           if (canManage) {
             openModal(
-              <MemberDeleteModal
-                member={member}
-                onClose={closeModal}
-                applicationUser={applicationUser}
-                onSuccess={onChange ? () => onChange('removed') : undefined}
-              />
+              <MemberDeleteModal member={member} onClose={closeModal} />
             );
           }
         }}

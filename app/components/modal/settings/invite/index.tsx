@@ -16,7 +16,7 @@ import useInvitesContext from '../../../../context/invites';
 import useCurrentUrl from '../../../../hooks/useCurrentUrl';
 import { createPostRequest } from '../../../../services/axios';
 import { MemberPermissionBits } from '../../../../../shared/permissions/bitFlags';
-import { permissionsWithDescription } from '../../../../constant/permissions';
+import { memberPermissionsWithDescription } from '../../../../constant/permissions';
 
 const CreateInviteModal = ({ closeModal }: { closeModal: () => void }) => {
   const { t } = useTranslation();
@@ -93,12 +93,14 @@ const CreateInviteModal = ({ closeModal }: { closeModal: () => void }) => {
             {t('settings.modal.invite.permissionsDescription')}
           </div>
           <div className="settings-invite-permissions-container">
-            {permissionsWithDescription.map((permission) => (
+            {memberPermissionsWithDescription.map((permission) => (
               <div key={permission.title}>
                 <SwitchWithText
                   key={permission.title}
                   label={t(permission.title)}
-                  shortDescription={t(permission.description)}
+                  shortDescription={t(permission.description, {
+                    type: t('common.members'),
+                  })}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     changePermission(
                       event.target.checked,

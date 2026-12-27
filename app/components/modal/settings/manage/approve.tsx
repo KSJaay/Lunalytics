@@ -13,13 +13,9 @@ import useTeamContext from '../../../../context/team';
 const MemberApproveModal = ({
   member,
   onClose,
-  onSuccess,
-  applicationUser = false,
 }: {
   member: any;
   onClose: () => void;
-  onSuccess?: () => void;
-  applicationUser?: boolean;
 }) => {
   const { t } = useTranslation();
   const { updateUserVerified } = useTeamContext();
@@ -30,8 +26,7 @@ const MemberApproveModal = ({
         email: member.email,
       });
 
-      if (onSuccess) onSuccess();
-      else updateUserVerified(member.email);
+      updateUserVerified(member.email);
 
       toast.success(t('settings.modal.manage.approve.success'));
       onClose();
@@ -68,11 +63,7 @@ const MemberApproveModal = ({
       size="xs"
     >
       <Trans
-        i18nKey={
-          applicationUser
-            ? 'settings.modal.manage.approve.descriptionApplication'
-            : 'settings.modal.manage.approve.descriptionWorkspace'
-        }
+        i18nKey={'settings.modal.manage.approve.descriptionApplication'}
         values={{ email: member.email }}
         components={{
           highlight: <span className="settings-modal-member-emphasis" />,

@@ -12,13 +12,9 @@ import { createPostRequest } from '../../../../services/axios';
 const MemberDeleteModal = ({
   member,
   onClose,
-  onSuccess,
-  applicationUser = false,
 }: {
   member: any;
   onClose: () => void;
-  onSuccess?: () => void;
-  applicationUser?: boolean;
 }) => {
   const { t } = useTranslation();
   const { removeUser } = useTeamContext();
@@ -29,8 +25,7 @@ const MemberDeleteModal = ({
         email: member.email,
       });
 
-      if (onSuccess) onSuccess();
-      else removeUser(member.email);
+      removeUser(member.email);
 
       toast.success(t('settings.modal.manage.delete.success'));
       onClose();
@@ -57,11 +52,7 @@ const MemberDeleteModal = ({
       size="xs"
     >
       <Trans
-        i18nKey={
-          applicationUser
-            ? 'settings.modal.manage.delete.descriptionApplicationUser'
-            : 'settings.modal.manage.delete.description'
-        }
+        i18nKey={'settings.modal.manage.delete.descriptionApplicationUser'}
         values={{ email: member.email }}
         components={{
           highlight: <span className="settings-modal-member-emphasis" />,

@@ -18,3 +18,8 @@ export const createMember = async (data: {
     permission: data.permission || 0,
   });
 };
+
+export const removeMember = async (email: string, workspaceId: string) => {
+  const client = await database.connect();
+  return client?.('member').where({ email, workspaceId }).del();
+};

@@ -13,6 +13,7 @@ import useMemberContext from '../context/member';
 import useConfigContext from '../context/config';
 import useUserContext from '../context/user';
 import useModalContext from '../context/modal';
+import { WORKSPACE_ERRORS } from '../../shared/constants/errors/workspace';
 
 const GlobalLayout = () => {
   const { isOpen, content, isSettingsOpen, settings } = useModalContext();
@@ -47,6 +48,16 @@ const GlobalLayout = () => {
             navigate('/workspace/select');
             return true;
           }
+
+          if (
+            error.response?.data?.code === WORKSPACE_ERRORS.W001.code ||
+            error.response?.data?.code === WORKSPACE_ERRORS.W003.code ||
+            error.response?.data?.code === WORKSPACE_ERRORS.W004.code
+          ) {
+            navigate('/workspace/select');
+            return true;
+          }
+
           return false;
         },
       },
